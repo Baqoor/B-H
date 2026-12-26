@@ -1165,7 +1165,7 @@
       </div>
 
       <p class="text-center text-[11px] font-bold text-sec pt-2 pb-4">
-        سلة البيت • الإصدار 3.2 • خاص بباقر وهدى
+        سلة البيت • الإصدار 3.3 • خاص بباقر وهدى
       </p>
     </div>
   </div>
@@ -1678,6 +1678,8 @@
       role: storageGet('sb_role', 'باقر'),
       prefs: { ...DEFAULT_PREFS, ...savedPrefs },
       geminiKey: storageGet('sb_gemini_key', ''),
+      geminiModel: storageGet('sb_gemini_model', ''),
+      geminiModels: storageGet('sb_gemini_models', []),
       firebaseConfig: storageGet('sb_fb_config', DEFAULT_FIREBASE_CONFIG),
       tab: 'list',
       listFilter: 'all',
@@ -1871,7 +1873,13 @@
       const gInput = document.getElementById('gemini-key-input');
       if (document.activeElement !== gInput) gInput.value = state.geminiKey || '';
       const gStatus = document.getElementById('gemini-key-status');
-      gStatus.textContent = state.geminiKey ? '🟢 مضاف وجاهز لقراءة الصور والترجمة' : 'غير مضاف — مطلوب لقراءة الصور والترجمة';
+      if (state.geminiKey) {
+        gStatus.textContent = state.geminiModel
+          ? `🟢 متصل وجاهز — الموديل: ${state.geminiModel}`
+          : '🟢 مضاف وجاهز لقراءة الصور والترجمة';
+      } else {
+        gStatus.textContent = 'غير مضاف — مطلوب لقراءة الصور والترجمة';
+      }
 
       ['auto', 'dark', 'light', 'navy'].forEach(v => document.getElementById(`pref-theme-${v}`)?.classList.toggle('active', p.theme === v));
       Object.entries(ACCENT_PRESETS).forEach(([hex, info]) => {
@@ -2292,8 +2300,85 @@
       });
     }
 
+    function cleanGeminiKey(raw) {
+      return String(raw || '').replace(/\s+/g, '').trim();
+    }
+
+    async function discoverGeminiModels(rawKey) {
+      const key = cleanGeminiKey(rawKey);
+      if (!key) throw new Error('الرجاء إدخال مفتاح Gemini API أولاً');
+
+      const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`, {
+        method: 'GET'
+      });
+
+      if (!res.ok) {
+        const errJson = await res.json().catch(() => ({}));
+        const apiMsg = errJson.error?.message || res.statusText || 'خطأ غير معروف';
+        throw new Error(`HTTP ${res.status}: ${apiMsg}`);
+      }
+
+      const data = await res.json();
+      const available = (data.models || [])
+        .filter(m => Array.isArray(m.supportedGenerationMethods) && m.supportedGenerationMethods.includes('generateContent'))
+        .map(m => String(m.name || '').replace(/^models\//, ''))
+        .filter(Boolean);
+
+      if (!available.length) {
+        throw new Error('لم يتم العثور على موديلات تدعم generateContent لهذا المفتاح');
+      }
+
+      const preferredOrder = [
+        'gemini-2.5-flash',
+        'gemini-2.5-flash-lite',
+        'gemini-2.0-flash',
+        'gemini-2.0-flash-lite',
+        'gemini-1.5-flash'
+      ];
+
+      const prioritized = [];
+      preferredOrder.forEach(p => {
+        if (available.includes(p) && !prioritized.includes(p)) prioritized.push(p);
+      });
+
+      available.forEach(m => {
+        const low = m.toLowerCase();
+        if (low.includes('flash') && !low.includes('tts') && !low.includes('audio') && !prioritized.includes(m)) {
+          prioritized.push(m);
+        }
+      });
+
+      available.forEach(m => {
+        if (!prioritized.includes(m)) prioritized.push(m);
+      });
+
+      const bestModel = prioritized[0];
+      state.geminiModel = bestModel;
+      state.geminiModels = prioritized.slice(0, 6);
+      storageSet('sb_gemini_model', state.geminiModel);
+      storageSet('sb_gemini_models', state.geminiModels);
+      return { bestModel, models: state.geminiModels };
+    }
+
     async function parseInvoiceWithGemini(file) {
-      if (!state.geminiKey) throw new Error('مفتاح Gemini API غير مضاف في الإعدادات');
+      const key = cleanGeminiKey(state.geminiKey);
+      if (!key) throw new Error('مفتاح Gemini API غير مضاف في الإعدادات');
+
+      // Auto-discover available models if not cached yet
+      let models = [];
+      if (state.geminiModel) models.push(state.geminiModel);
+      if (Array.isArray(state.geminiModels)) {
+        state.geminiModels.forEach(m => { if (m && !models.includes(m)) models.push(m); });
+      }
+      if (!models.length) {
+        try {
+          const discovered = await discoverGeminiModels(key);
+          models = discovered.models;
+        } catch (discErr) {
+          models = ['gemini-2.5-flash', 'gemini-2.5-flash-lite', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+        }
+      }
+
       const isPdf = file.type === 'application/pdf' || file.name.toLowerCase().endsWith('.pdf');
       const inlineData = isPdf ? await fileToBase64(file) : await compressImageToBase64(file);
 
@@ -2321,12 +2406,11 @@ RULES:
 - Unify all BHD amounts to 3 decimal places.
 - Return ONLY JSON.`;
 
-      const models = ['gemini-2.5-flash', 'gemini-2.0-flash'];
       let lastErr = null;
 
       for (const model of models) {
         try {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(state.geminiKey)}`, {
+          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
@@ -2336,7 +2420,8 @@ RULES:
           });
           if (!res.ok) {
             const errJson = await res.json().catch(() => ({}));
-            throw new Error(errJson.error?.message || `HTTP ${res.status}`);
+            const apiMsg = errJson.error?.message || res.statusText || 'خطأ غير معروف';
+            throw new Error(`HTTP ${res.status}: ${apiMsg}`);
           }
           const data = await res.json();
           const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
@@ -2357,6 +2442,13 @@ RULES:
           }).filter(i => i.totalFils > 0);
 
           if (!items.length) throw new Error('لم يتم استخراج أصناف من الفاتورة');
+
+          if (state.geminiModel !== model) {
+            state.geminiModel = model;
+            storageSet('sb_gemini_model', model);
+            syncSettingsUI();
+          }
+
           return {
             store: String(parsed.store || 'مشتريات السوبرماركت').trim(),
             invoiceNo: String(parsed.invoiceNo || '').trim(),
@@ -3202,7 +3294,7 @@ RULES:
 
     function exportJSONBackup() {
       const payload = {
-        version: '3.2',
+        version: '3.3',
         exportedAt: new Date().toISOString(),
         pin: state.pin,
         items: state.items,
@@ -3352,28 +3444,32 @@ RULES:
         inp.type = inp.type === 'password' ? 'text' : 'password';
       }
       else if (action === 'save-gemini-key') {
-        state.geminiKey = document.getElementById('gemini-key-input').value.trim();
+        const cleaned = cleanGeminiKey(document.getElementById('gemini-key-input').value);
+        document.getElementById('gemini-key-input').value = cleaned;
+        state.geminiKey = cleaned;
         storageSet('sb_gemini_key', state.geminiKey);
+        if (!cleaned) {
+          state.geminiModel = '';
+          state.geminiModels = [];
+          storageSet('sb_gemini_model', '');
+          storageSet('sb_gemini_models', []);
+        }
         syncSettingsUI();
         showToast(state.geminiKey ? 'تم حفظ مفتاح Gemini بنجاح ✓' : 'تم مسح مفتاح Gemini');
       }
       else if (action === 'test-gemini-key') {
-        const key = document.getElementById('gemini-key-input').value.trim();
+        const key = cleanGeminiKey(document.getElementById('gemini-key-input').value);
+        document.getElementById('gemini-key-input').value = key;
         if (!key) { showToast('أدخل مفتاح Gemini أولاً'); return; }
-        showToast('جاري اختبار المفتاح...');
+        showToast('جاري فحص المفتاح واكتشاف الموديلات المتاحة...');
         try {
-          const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ contents: [{ parts: [{ text: 'Reply OK' }] }] })
-          });
-          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const { bestModel } = await discoverGeminiModels(key);
           state.geminiKey = key;
           storageSet('sb_gemini_key', key);
           syncSettingsUI();
-          showToast('المفتاح يعمل بنجاح وتم حفظه 🟢');
+          showToast(`✅ تم الاتصال بنجاح — الموديل: ${bestModel}`, [], 5000);
         } catch (err) {
-          showToast('تعذر الاتصال بالمفتاح، تأكد من نسخه بشكل صحيح');
+          showToast(`تعذر الاتصال: ${err.message || 'خطأ غير معروف'}`, [], 6500);
         }
       }
       // Invoice Importer Actions
