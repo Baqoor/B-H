@@ -446,8 +446,13 @@
             <span>+</span>
             <span>إضافة مصروف جديد</span>
           </button>
+          <button type="button" data-action="open-price-memory" aria-label="ذاكرة الأسعار"
+            class="min-h-[48px] px-3.5 rounded-2xl surface font-extrabold text-xs active:scale-95 transition flex items-center gap-1">
+            <span>🧠</span>
+            <span>الأسعار</span>
+          </button>
           <button type="button" data-action="share-expenses-wa" aria-label="مشاركة تقرير المصروفات"
-            class="min-h-[48px] px-4 rounded-2xl surface font-extrabold text-xs active:scale-95 transition flex items-center gap-1.5">
+            class="min-h-[48px] px-3.5 rounded-2xl surface font-extrabold text-xs active:scale-95 transition flex items-center gap-1">
             <span>📤</span>
             <span>تقرير</span>
           </button>
@@ -557,6 +562,13 @@
         <span>🏷️ فحص السعر في أسواق الحلي (alhelli.com)</span>
         <span>↗</span>
       </button>
+
+      <!-- Smart Price Memory & Reference Hint -->
+      <div id="edit-price-hint-box" class="hidden elevated rounded-2xl p-3 flex items-center justify-between gap-2 text-xs font-bold">
+        <span id="edit-price-hint-text" class="truncate"></span>
+        <button type="button" id="edit-price-hint-apply" data-action="apply-price-hint"
+          class="px-2.5 py-1.5 rounded-xl accent-bg text-[11px] font-black shrink-0">استخدام</button>
+      </div>
 
       <div class="flex items-center gap-2 pt-1">
         <button type="button" data-action="delete-from-edit" aria-label="حذف الغرض"
@@ -672,6 +684,12 @@
 
       <!-- Actions -->
       <div class="space-y-2">
+        <button type="button" data-action="open-price-memory"
+          class="w-full min-h-[48px] px-4 rounded-2xl elevated font-extrabold text-sm flex items-center justify-between">
+          <span>🧠 ذاكرة الأسعار الذكية</span>
+          <span id="settings-memory-count" class="text-xs font-black accent-soft px-2 py-0.5 rounded-full tabular-nums">0</span>
+        </button>
+
         <button type="button" data-action="share-list-wa"
           class="w-full min-h-[48px] px-4 rounded-2xl accent-soft font-extrabold text-sm flex items-center justify-between">
           <span>📤 مشاركة القائمة عبر واتساب</span>
@@ -705,6 +723,27 @@
         <button type="button" data-action="close-modal" data-modal="confirm-modal" class="flex-1 h-11 rounded-2xl elevated text-xs font-extrabold">إلغاء</button>
         <button type="button" id="confirm-ok-btn" data-action="confirm-proceed" class="flex-1 h-11 rounded-2xl bg-rose-500 text-white text-xs font-extrabold">تأكيد</button>
       </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SMART PRICE MEMORY MANAGER ==================== -->
+  <div id="price-memory-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-end justify-center" data-backdrop="price-memory-modal">
+    <div class="w-full max-w-md surface rounded-t-[28px] p-5 modal-bottom-safe space-y-3.5 sheet-in max-h-[88vh] flex flex-col">
+      <div class="w-11 h-1.5 rounded-full elevated mx-auto shrink-0"></div>
+      <div class="flex items-center justify-between shrink-0">
+        <div class="flex items-center gap-2">
+          <h3 class="text-lg font-black">🧠 ذاكرة الأسعار الذكية</h3>
+          <span id="pm-count-badge" class="px-2 py-0.5 rounded-full accent-soft text-xs font-black tabular-nums">0</span>
+        </div>
+        <button type="button" data-action="close-modal" data-modal="price-memory-modal" class="w-9 h-9 rounded-full elevated flex items-center justify-center font-bold">✕</button>
+      </div>
+      <p class="text-xs text-sec font-medium shrink-0">يحفظ التطبيق آخر سعر دفعته لكل غرض وينزله تلقائياً عند الشراء.</p>
+      <div class="relative shrink-0">
+        <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm pointer-events-none">🔍</span>
+        <input id="pm-search-input" type="text" placeholder="ابحث في الأسعار المحفوظة..."
+          class="w-full h-11 pr-10 pl-3 rounded-2xl elevated font-bold focus:outline-none" />
+      </div>
+      <div id="pm-list-container" class="flex-1 overflow-y-auto space-y-2 py-1"></div>
     </div>
   </div>
 
@@ -843,6 +882,9 @@
       items: LS.get('sb_items', []),
       expenses: LS.get('sb_expenses', []),
       stats: LS.get('sb_stats', {}),
+      priceMemory: LS.get('sb_price_memory', {}),
+      pmSearch: '',
+      editHintPrice: 0,
       expYear: now.getFullYear(),
       expMonth: now.getMonth(), // 0-11
       expShowAll: false,
@@ -853,8 +895,48 @@
       fbDb: null,
       unsubItems: null,
       unsubExpenses: null,
-      unsubStats: null
+      unsubStats: null,
+      unsubPriceMemory: null
     };
+
+    // Optional Al-Helli reference prices (fallback hints only)
+    const ALHELLI_REF_PRICES = {
+      'بيض': 1.890,
+      'دجاج طازج': 1.350,
+      'صدور دجاج': 1.430,
+      'ارز بسمتي': 12.750,
+      'حليب مبخر': 3.250,
+      'معجون طماطم': 1.080,
+      'ماء شرب': 0.450,
+      'مناديل وجه': 1.200,
+      'صابون صحون': 0.850
+    };
+
+    function normalizeItemKey(name) {
+      return String(name || '')
+        .trim()
+        .replace(/[\u064B-\u065F\u0670]/g, '')
+        .replace(/[أإآ]/g, 'ا')
+        .replace(/ة/g, 'ه')
+        .replace(/ى/g, 'ي')
+        .replace(/\s+/g, ' ')
+        .toLowerCase();
+    }
+
+    function getRememberedPrice(name) {
+      const key = normalizeItemKey(name);
+      if (!key) return null;
+      return state.priceMemory[key] || null;
+    }
+
+    function getAlhelliRefPrice(name) {
+      const key = normalizeItemKey(name);
+      if (!key) return 0;
+      for (const [refKey, price] of Object.entries(ALHELLI_REF_PRICES)) {
+        if (key.includes(refKey) || refKey.includes(key)) return price;
+      }
+      return 0;
+    }
 
     // ==================== NUMBER & CURRENCY HELPERS (BHD 0.000) ====================
     function normalizeDigits(str) {
@@ -1006,6 +1088,7 @@
       LS.set('sb_items', state.items);
       LS.set('sb_expenses', state.expenses);
       LS.set('sb_stats', state.stats);
+      LS.set('sb_price_memory', state.priceMemory);
     }
 
     // ==================== FIREBASE BACKGROUND SYNC (NON-BLOCKING) ====================
@@ -1055,7 +1138,8 @@
       try { if (state.unsubItems) state.unsubItems(); } catch (e) {}
       try { if (state.unsubExpenses) state.unsubExpenses(); } catch (e) {}
       try { if (state.unsubStats) state.unsubStats(); } catch (e) {}
-      state.unsubItems = state.unsubExpenses = state.unsubStats = null;
+      try { if (state.unsubPriceMemory) state.unsubPriceMemory(); } catch (e) {}
+      state.unsubItems = state.unsubExpenses = state.unsubStats = state.unsubPriceMemory = null;
     }
 
     function attachFirestoreListeners() {
@@ -1092,6 +1176,18 @@
             state.stats = snap.data() || {};
             saveLocal();
             if (state.tab === 'essentials') renderEssentials();
+          }
+        }, () => {});
+
+        const pmRef = doc(state.fbDb, 'households', state.pin, 'meta', 'priceMemory');
+        state.unsubPriceMemory = onSnapshot(pmRef, snap => {
+          if (snap.exists()) {
+            state.priceMemory = snap.data() || {};
+            saveLocal();
+            renderList();
+            if (!document.getElementById('price-memory-modal').classList.contains('hidden')) {
+              renderPriceMemoryModal();
+            }
           }
         }, () => {});
       } catch (e) {
@@ -1149,6 +1245,57 @@
           await setDoc(doc(state.fbDb, 'households', state.pin, 'meta', 'stats'), state.stats, { merge: true });
         } catch (e) {}
       }
+    }
+
+    async function savePriceMemory(name, price) {
+      const key = normalizeItemKey(name);
+      const val = parseBHD(price);
+      if (!key || val <= 0) return;
+      state.priceMemory[key] = {
+        name: String(name).trim(),
+        price: val,
+        updatedAt: Date.now(),
+        updatedBy: state.role
+      };
+      saveLocal();
+      if (state.fbReady && state.fbDb && fbMod) {
+        try {
+          const { doc, setDoc } = fbMod.fsMod;
+          await setDoc(doc(state.fbDb, 'households', state.pin, 'meta', 'priceMemory'), state.priceMemory);
+        } catch (e) {}
+      }
+    }
+
+    async function deletePriceMemory(key) {
+      if (!state.priceMemory[key]) return;
+      const backup = state.priceMemory[key];
+      delete state.priceMemory[key];
+      saveLocal();
+      renderPriceMemoryModal();
+      renderList();
+      if (state.fbReady && state.fbDb && fbMod) {
+        try {
+          const { doc, setDoc } = fbMod.fsMod;
+          await setDoc(doc(state.fbDb, 'households', state.pin, 'meta', 'priceMemory'), state.priceMemory);
+        } catch (e) {}
+      }
+      showToast(`تم حذف سعر "${backup.name}" من الذاكرة`, [
+        {
+          label: 'تراجع',
+          onClick: async () => {
+            state.priceMemory[key] = backup;
+            saveLocal();
+            renderPriceMemoryModal();
+            renderList();
+            if (state.fbReady && state.fbDb && fbMod) {
+              try {
+                const { doc, setDoc } = fbMod.fsMod;
+                await setDoc(doc(state.fbDb, 'households', state.pin, 'meta', 'priceMemory'), state.priceMemory);
+              } catch (e) {}
+            }
+          }
+        }
+      ]);
     }
 
     async function upsertExpense(exp) {
@@ -1368,15 +1515,15 @@
       const progCard = document.getElementById('list-progress-card');
       if (total > 0) {
         progCard.classList.remove('hidden');
-        const pct = Math.round((bought.length / total) * 100);
-        document.getElementById('progress-text').textContent = `تم شراء ${bought.length} من ${total} (المتبقي ${unbought.length})`;
-        document.getElementById('progress-pct').textContent = `${pct}%`;
-        document.getElementById('progress-bar').style.width = `${pct}%`;
-
-        const estSum = state.items.reduce((s, i) => s + (Number(i.price) || 0), 0);
+        const estSum = state.items.reduce((s, i) => {
+          const manual = Number(i.price) || 0;
+          if (manual > 0) return s + manual;
+          const mem = getRememberedPrice(i.name);
+          return s + (mem ? Number(mem.price) || 0 : 0);
+        }, 0);
         const estEl = document.getElementById('list-est-total');
         if (estSum > 0) {
-          estEl.textContent = formatBHD(estSum);
+          estEl.textContent = `التقدير: ${formatBHD(estSum)}`;
           estEl.classList.remove('hidden');
         } else {
           estEl.classList.add('hidden');
@@ -1479,6 +1626,7 @@
 
     function renderItemRow(item) {
       const addedBadgeColor = item.addedBy === 'هدى' ? 'text-pink-600 dark:text-pink-400' : 'text-emerald-600 dark:text-emerald-400';
+      const mem = Number(item.price) > 0 ? null : getRememberedPrice(item.name);
       return `
         <div class="item-row-card ${item.urgent ? 'urgent-card' : 'surface'} rounded-2xl p-3 flex items-center gap-2.5 transition">
           <button type="button" data-action="toggle-bought" data-id="${item.id}" aria-label="تحديد كمشتراة"
@@ -1492,6 +1640,7 @@
               <span class="px-2 py-0.5 rounded-lg elevated text-[11px] font-black tabular-nums">${item.qty || 1} ${escapeHtml(item.unit || 'حبة')}</span>
               ${item.urgent ? `<span class="px-1.5 py-0.5 rounded-lg bg-rose-500/15 text-rose-500 text-[10px] font-black">⚡ مستعجل</span>` : ''}
               ${Number(item.price) > 0 ? `<span class="px-2 py-0.5 rounded-lg accent-soft text-[11px] font-black tabular-nums">${formatBHD(item.price)}</span>` : ''}
+              ${mem ? `<span class="px-2 py-0.5 rounded-lg elevated text-sec text-[11px] font-black tabular-nums">🧠 ${formatBHD(mem.price)}</span>` : ''}
             </div>
             <div class="text-[11px] font-bold mt-1 flex items-center gap-2 flex-wrap">
               <span class="${addedBadgeColor}">${genderAdded(item.addedBy)}</span>
@@ -1502,7 +1651,7 @@
           <div class="hide-in-shopping flex items-center gap-1 shrink-0">
             <button type="button" data-action="open-edit-item" data-id="${item.id}" aria-label="السعر وتعديل"
               class="w-10 h-10 rounded-xl elevated flex items-center justify-center text-sm active:scale-90 transition">
-              💰
+              🏷️
             </button>
             <button type="button" data-action="delete-item" data-id="${item.id}" aria-label="حذف الغرض"
               class="w-10 h-10 rounded-xl bg-rose-500/12 text-rose-500 flex items-center justify-center text-sm active:scale-90 transition">
@@ -1679,7 +1828,62 @@
       document.getElementById('edit-item-note').value = item.note || '';
       state.editUrgent = !!item.urgent;
       syncEditUrgentUI();
+
+      // Smart Price Memory or Al-Helli Reference Hint
+      const hintBox = document.getElementById('edit-price-hint-box');
+      const hintText = document.getElementById('edit-price-hint-text');
+      const mem = getRememberedPrice(item.name);
+      const refPrice = getAlhelliRefPrice(item.name);
+      if (mem && mem.price > 0) {
+        state.editHintPrice = mem.price;
+        hintText.textContent = `🧠 آخر سعر محفوظ: ${formatBHD(mem.price)}`;
+        hintBox.classList.remove('hidden');
+      } else if (refPrice > 0) {
+        state.editHintPrice = refPrice;
+        hintText.textContent = `🏷️ سعر مرجعي (الحلي): ${formatBHD(refPrice)}`;
+        hintBox.classList.remove('hidden');
+      } else {
+        state.editHintPrice = 0;
+        hintBox.classList.add('hidden');
+      }
+
       openModal('edit-item-modal');
+    }
+
+    function renderPriceMemoryModal() {
+      const entries = Object.entries(state.priceMemory);
+      document.getElementById('pm-count-badge').textContent = entries.length;
+      const settingsCount = document.getElementById('settings-memory-count');
+      if (settingsCount) settingsCount.textContent = entries.length;
+
+      const q = normalizeItemKey(state.pmSearch);
+      const filtered = entries
+        .filter(([k, v]) => !q || k.includes(q) || normalizeItemKey(v.name).includes(q))
+        .sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0));
+
+      const container = document.getElementById('pm-list-container');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="py-10 text-center text-xs font-bold text-sec">لا توجد أسعار محفوظة بعد.<br/>أدخل سعر أي غرض عند الشراء وسيُحفظ هنا تلقائياً.</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(([key, entry]) => `
+        <div class="elevated rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-extrabold truncate">${escapeHtml(entry.name)}</div>
+            <div class="text-[11px] text-sec font-bold">${entry.updatedBy ? `آخر تحديث: ${escapeHtml(entry.updatedBy)}` : 'محفوظ تلقائياً'}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <input type="text" inputmode="decimal" value="${Number(entry.price).toFixed(3)}"
+              data-pm-edit-key="${escapeHtml(key)}"
+              class="w-20 h-9 px-2 rounded-xl surface text-center text-xs font-black tabular-nums focus:outline-none" />
+            <button type="button" data-action="save-pm-inline" data-key="${escapeHtml(key)}" aria-label="حفظ"
+              class="w-9 h-9 rounded-xl accent-soft font-black text-xs active:scale-90">✓</button>
+            <button type="button" data-action="delete-pm-entry" data-key="${escapeHtml(key)}" aria-label="حذف"
+              class="w-9 h-9 rounded-xl bg-rose-500/12 text-rose-500 text-xs active:scale-90">🗑️</button>
+          </div>
+        </div>
+      `).join('');
     }
 
     function syncEditUrgentUI() {
@@ -1854,7 +2058,39 @@
       }
 
       else if (action === 'open-settings') {
+        const settingsCount = document.getElementById('settings-memory-count');
+        if (settingsCount) settingsCount.textContent = Object.keys(state.priceMemory).length;
         openModal('settings-modal');
+      }
+
+      else if (action === 'open-price-memory') {
+        closeModal('settings-modal');
+        state.pmSearch = '';
+        document.getElementById('pm-search-input').value = '';
+        renderPriceMemoryModal();
+        openModal('price-memory-modal');
+      }
+
+      else if (action === 'save-pm-inline') {
+        const key = btn.dataset.key;
+        const input = document.querySelector(`[data-pm-edit-key="${CSS.escape(key)}"]`);
+        if (!input || !state.priceMemory[key]) return;
+        const val = parseBHD(input.value);
+        if (val <= 0) { showToast('الرجاء إدخال سعر صحيح'); return; }
+        await savePriceMemory(state.priceMemory[key].name, val);
+        renderPriceMemoryModal();
+        renderList();
+        showToast(`تم تحديث السعر إلى ${formatBHD(val)} ✓`);
+      }
+
+      else if (action === 'delete-pm-entry') {
+        await deletePriceMemory(btn.dataset.key);
+      }
+
+      else if (action === 'apply-price-hint') {
+        if (state.editHintPrice > 0) {
+          document.getElementById('edit-item-price').value = Number(state.editHintPrice).toFixed(3);
+        }
       }
 
       else if (action === 'close-modal') {
@@ -1886,16 +2122,34 @@
         const item = state.items.find(i => i.id === id);
         if (!item) return;
         const nowBought = !item.bought;
+        let autoFilledPrice = 0;
         const updated = { ...item, bought: nowBought, boughtBy: nowBought ? state.role : '' };
+
+        if (nowBought && !(Number(item.price) > 0)) {
+          const mem = getRememberedPrice(item.name);
+          if (mem && Number(mem.price) > 0) {
+            autoFilledPrice = Number(mem.price);
+            updated.price = autoFilledPrice;
+          }
+        }
+
         await upsertItem(updated);
         if (nowBought) {
           playChime();
           const allDone = state.items.length > 0 && state.items.every(i => i.bought);
           if (allDone) launchConfetti();
-          showToast('تم الشراء ✓', [
-            { label: '💵 إضافة السعر', onClick: () => openEditItemModal(id) },
-            { label: 'تراجع', cls: 'px-2.5 py-1 rounded-xl bg-slate-700 text-white font-bold text-xs', onClick: () => upsertItem(item) }
-          ], 4500);
+
+          if (autoFilledPrice > 0) {
+            showToast(`تم الشراء • نزل السعر المحفوظ: ${formatBHD(autoFilledPrice)}`, [
+              { label: 'تعديل السعر', onClick: () => openEditItemModal(id) },
+              { label: 'تراجع', cls: 'px-2.5 py-1 rounded-xl bg-slate-700 text-white font-bold text-xs', onClick: () => upsertItem(item) }
+            ], 5000);
+          } else {
+            showToast('تم الشراء ✓', [
+              { label: '💵 إضافة السعر', onClick: () => openEditItemModal(id) },
+              { label: 'تراجع', cls: 'px-2.5 py-1 rounded-xl bg-slate-700 text-white font-bold text-xs', onClick: () => upsertItem(item) }
+            ], 4500);
+          }
         }
       }
 
@@ -1930,19 +2184,23 @@
         if (!item) return;
         const name = document.getElementById('edit-item-name').value.trim();
         if (!name) return;
+        const parsedPrice = parseBHD(document.getElementById('edit-item-price').value);
         const updated = {
           ...item,
           name,
           qty: parseInt(document.getElementById('edit-item-qty').textContent, 10) || 1,
           unit: document.getElementById('edit-item-unit').value,
           cat: document.getElementById('edit-item-cat').value,
-          price: parseBHD(document.getElementById('edit-item-price').value),
+          price: parsedPrice,
           note: document.getElementById('edit-item-note').value.trim(),
           urgent: state.editUrgent
         };
         await upsertItem(updated);
+        if (parsedPrice > 0) {
+          await savePriceMemory(name, parsedPrice);
+        }
         closeModal('edit-item-modal');
-        showToast('تم حفظ التعديلات ✓');
+        showToast(parsedPrice > 0 ? `تم الحفظ في القائمة وذاكرة الأسعار (${formatBHD(parsedPrice)}) ✓` : 'تم حفظ التعديلات ✓');
       }
 
       else if (action === 'delete-from-edit') {
@@ -2134,6 +2392,15 @@
     document.getElementById('essentials-search').addEventListener('input', (e) => {
       state.essSearch = e.target.value;
       renderEssentials();
+    });
+    document.getElementById('pm-search-input').addEventListener('input', (e) => {
+      state.pmSearch = e.target.value;
+      renderPriceMemoryModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        ['edit-item-modal', 'expense-modal', 'settings-modal', 'confirm-modal', 'price-memory-modal'].forEach(closeModal);
+      }
     });
 
     // ==================== INSTANT BOOTSTRAP (ZERO BLOCKING) ====================
