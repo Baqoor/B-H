@@ -20,63 +20,60 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
 
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
   <style>
     :root {
-      --bg-app: #f6f7f5;
+      --bg-app: #f4f6f4;
       --bg-surface: #ffffff;
-      --bg-elevated: #eff2ef;
-      --bg-glass: rgba(255, 255, 255, 0.9);
+      --bg-elevated: #edf1ee;
+      --bg-glass: rgba(255, 255, 255, 0.92);
       --text-primary: #111827;
-      --text-secondary: #5b6472;
-      --border: #e5e8e5;
+      --text-secondary: #5a6573;
+      --border: #e3e8e4;
       --accent: #059669;
       --accent-soft: rgba(5, 150, 105, 0.12);
       --accent-text: #047857;
       --urgent-bg: rgba(244, 63, 94, 0.06);
-      --urgent-border: rgba(244, 63, 94, 0.3);
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08);
+      --urgent-border: rgba(244, 63, 94, 0.35);
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 10px 26px -6px rgba(15, 23, 42, 0.09);
     }
 
     [data-theme="dark"] {
-      --bg-app: #000000;
-      --bg-surface: #121417;
-      --bg-elevated: #1c2026;
-      --bg-glass: rgba(18, 20, 23, 0.92);
+      --bg-app: #090b0d;
+      --bg-surface: #13161a;
+      --bg-elevated: #1e2329;
+      --bg-glass: rgba(19, 22, 26, 0.92);
       --text-primary: #f8fafc;
       --text-secondary: #94a3b8;
-      --border: #242932;
+      --border: #262c36;
       --accent: #10b981;
       --accent-soft: rgba(16, 185, 129, 0.16);
       --accent-text: #34d399;
       --urgent-bg: rgba(244, 63, 94, 0.1);
-      --urgent-border: rgba(244, 63, 94, 0.38);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-      --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.6);
+      --urgent-border: rgba(244, 63, 94, 0.4);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.45);
+      --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.6);
     }
 
     [data-theme="navy"] {
       --bg-app: #060f1e;
       --bg-surface: #0d1b33;
-      --bg-elevated: #152747;
+      --bg-elevated: #16294a;
       --bg-glass: rgba(13, 27, 51, 0.92);
       --text-primary: #f1f5f9;
-      --text-secondary: #93a8c8;
-      --border: #1d355c;
+      --text-secondary: #94aac9;
+      --border: #1e3761;
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.16);
       --accent-text: #7dd3fc;
       --urgent-bg: rgba(251, 113, 133, 0.1);
-      --urgent-border: rgba(251, 113, 133, 0.38);
-      --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-      --shadow-md: 0 10px 28px -6px rgba(0, 0, 0, 0.55);
+      --urgent-border: rgba(251, 113, 133, 0.4);
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 12px 28px -6px rgba(0, 0, 0, 0.55);
     }
 
     * {
-      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-family: 'Tajawal', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
       -webkit-tap-highlight-color: transparent;
       box-sizing: border-box;
     }
@@ -84,19 +81,21 @@
     html, body {
       margin: 0;
       padding: 0;
+      width: 100%;
       overflow-x: hidden;
       background-color: var(--bg-app);
       color: var(--text-primary);
-      transition: background-color 0.25s ease, color 0.25s ease;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
+    /* Prevent iOS Safari auto-zoom on focus */
     input, textarea, select {
-      font-size: 16px !important; /* Prevents iOS Safari auto-zoom */
+      font-size: 16px !important;
     }
 
-    button:focus-visible, input:focus-visible, select:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
+    button {
+      cursor: pointer;
+      touch-action: manipulation;
     }
 
     .tabular-nums { font-variant-numeric: tabular-nums; }
@@ -111,37 +110,37 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .top-safe { padding-top: calc(0.75rem + env(safe-area-inset-top)); }
+    .top-safe { padding-top: calc(0.65rem + env(safe-area-inset-top)); }
     .bottom-nav-safe { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)); }
-    .modal-bottom-safe { padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
+    .modal-bottom-safe { padding-bottom: calc(1.75rem + env(safe-area-inset-bottom)); }
 
     @keyframes sheetIn {
-      from { transform: translateY(100%); opacity: 0.5; }
+      from { transform: translateY(36px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
     }
-    .sheet-in { animation: sheetIn 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+    .sheet-in { animation: sheetIn 0.2s cubic-bezier(0.16, 1, 0.3, 1); }
 
-    @keyframes pulseRing {
-      0% { transform: scale(0.92); opacity: 0.75; }
-      75% { transform: scale(1.4); opacity: 0; }
-      100% { transform: scale(1.4); opacity: 0; }
+    @keyframes pulseMic {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
+      50% { box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
     }
-    .voice-active::before {
-      content: '';
-      position: absolute;
-      inset: -4px;
-      border-radius: 9999px;
-      background-color: #ef4444;
-      animation: pulseRing 1.2s ease-out infinite;
-      z-index: -1;
+    .mic-listening {
+      background-color: #ef4444 !important;
+      color: #ffffff !important;
+      animation: pulseMic 1.1s infinite;
     }
 
     #confetti-canvas {
       position: fixed;
       inset: 0;
       pointer-events: none;
-      z-index: 100;
+      z-index: 90;
     }
+
+    /* Shopping Mode overrides */
+    body.shopping-mode .hide-in-shopping { display: none !important; }
+    body.shopping-mode .item-row-card { padding: 14px 14px !important; }
+    body.shopping-mode .item-title-text { font-size: 1.08rem !important; }
   </style>
 </head>
 <body data-theme="light" class="min-h-screen">
@@ -150,28 +149,28 @@
 
   <div class="max-w-md mx-auto min-h-screen relative flex flex-col">
 
-    <!-- ==================== SETUP / LOGIN SCREEN ==================== -->
-    <section id="auth-screen" class="min-h-screen flex flex-col justify-center px-5 py-8">
-      <div class="text-center mb-7">
-        <div class="w-20 h-20 mx-auto rounded-[26px] accent-bg flex items-center justify-center shadow-lg shadow-emerald-600/25 mb-4">
-          <i data-lucide="shopping-basket" class="w-10 h-10"></i>
+    <!-- ==================== WELCOME / PIN SETUP (ONLY ON FIRST VISIT) ==================== -->
+    <section id="welcome-screen" class="hidden min-h-screen flex flex-col justify-center px-5 py-8">
+      <div class="text-center mb-6">
+        <div class="w-20 h-20 mx-auto rounded-[26px] accent-bg flex items-center justify-center shadow-lg mb-4 text-4xl">
+          🧺
         </div>
         <h1 class="text-3xl font-black tracking-tight">سلة البيت</h1>
-        <p class="text-sm text-sec mt-1 font-medium">مشتريات باقر وهدى لحظة بلحظة</p>
+        <p class="text-sm text-sec mt-1 font-medium">مشتريات ومصروفات باقر وهدى لحظة بلحظة</p>
       </div>
 
       <div class="surface rounded-[28px] p-5 space-y-5" style="box-shadow: var(--shadow-md);">
         <div>
           <label class="block text-xs font-bold text-sec mb-2">من يستخدم التطبيق على هذا الجهاز؟</label>
           <div class="grid grid-cols-2 gap-3">
-            <button type="button" id="auth-role-baqer" onclick="selectAuthRole('باقر')"
-              class="min-h-[76px] rounded-2xl border-2 border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 flex flex-col items-center justify-center gap-1.5 font-extrabold transition active:scale-95">
-              <span class="w-9 h-9 rounded-full bg-emerald-600 text-white text-sm font-black flex items-center justify-center shadow-sm">ب</span>
+            <button type="button" id="welcome-role-baqer" data-action="welcome-role" data-role="باقر"
+              class="min-h-[78px] rounded-2xl border-2 border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 flex flex-col items-center justify-center gap-1.5 font-extrabold transition active:scale-95">
+              <span class="w-9 h-9 rounded-full bg-emerald-500 text-white text-sm font-black flex items-center justify-center shadow-sm">ب</span>
               <span class="text-sm">باقر</span>
             </button>
-            <button type="button" id="auth-role-huda" onclick="selectAuthRole('هدى')"
-              class="min-h-[76px] rounded-2xl border-2 border-transparent elevated flex flex-col items-center justify-center gap-1.5 font-extrabold transition active:scale-95">
-              <span class="w-9 h-9 rounded-full bg-rose-500 text-white text-sm font-black flex items-center justify-center shadow-sm">هـ</span>
+            <button type="button" id="welcome-role-huda" data-action="welcome-role" data-role="هدى"
+              class="min-h-[78px] rounded-2xl border-2 border-transparent elevated flex flex-col items-center justify-center gap-1.5 font-extrabold transition active:scale-95">
+              <span class="w-9 h-9 rounded-full bg-pink-500 text-white text-sm font-black flex items-center justify-center shadow-sm">هـ</span>
               <span class="text-sm">هدى</span>
             </button>
           </div>
@@ -179,1703 +178,1993 @@
 
         <div>
           <div class="flex items-center justify-between mb-1.5">
-            <label for="auth-pin-input" class="text-xs font-bold text-sec">رمز البيت المشترك (4 أرقام فأكثر)</label>
-            <button type="button" onclick="generateQuickPin()" class="text-xs font-extrabold text-emerald-600 hover:underline">
-              رمز عشوائي
-            </button>
+            <label for="welcome-pin-input" class="text-xs font-bold text-sec">رمز البيت المشترك (PIN)</label>
+            <button type="button" data-action="random-pin" class="text-xs font-extrabold text-emerald-600">رمز عشوائي</button>
           </div>
-          <input id="auth-pin-input" type="tel" inputmode="numeric" maxlength="8" value="2026" placeholder="2026"
-            class="w-full h-14 px-4 rounded-2xl elevated border border-transparent focus:border-emerald-500 text-center text-2xl font-black tracking-[0.35em] tabular-nums" />
-          <p class="text-[11px] text-sec text-center mt-2">أدخلا نفس الرمز في جواليكما لتتزامن القائمة فوراً</p>
+          <input id="welcome-pin-input" type="tel" inputmode="numeric" maxlength="8" value="2026" placeholder="2026"
+            class="w-full h-14 px-4 rounded-2xl elevated border border-transparent focus:border-emerald-500 text-center text-2xl font-black tracking-[0.3em] tabular-nums" />
+          <p class="text-[11px] text-sec text-center mt-2">أدخلا نفس الرمز في جواليكما لتتزامن القائمة والمصروفات فوراً</p>
         </div>
 
-        <button type="button" onclick="enterHousehold()"
-          class="w-full min-h-[52px] rounded-2xl accent-bg font-extrabold text-base shadow-lg shadow-emerald-600/25 active:scale-[0.98] transition flex items-center justify-center gap-2">
+        <button type="button" data-action="enter-app"
+          class="w-full min-h-[52px] rounded-2xl accent-bg font-extrabold text-base shadow-lg active:scale-[0.98] transition flex items-center justify-center gap-2">
           <span>دخول سلة البيت</span>
-          <i data-lucide="arrow-left" class="w-5 h-5"></i>
+          <span>←</span>
         </button>
       </div>
     </section>
 
     <!-- ==================== MAIN APP SHELL ==================== -->
-    <div id="main-shell" class="hidden flex-1 flex flex-col pb-28">
+    <div id="app-shell" class="hidden flex-1 flex flex-col pb-24">
 
-      <!-- Sticky Top Header -->
-      <header class="sticky top-0 z-30 glass border-b border-[var(--border)] px-4 top-safe pb-3">
+      <!-- Sticky Glassmorphic Header -->
+      <header class="sticky top-0 z-30 glass border-b border-[var(--border)] px-3.5 top-safe pb-2.5">
         <div class="flex items-center justify-between gap-2">
-          <!-- Brand + Live Connection Pill -->
-          <div class="flex items-center gap-2.5 min-w-0">
-            <div class="w-10 h-10 rounded-2xl accent-bg flex items-center justify-center shrink-0 shadow-sm">
-              <i data-lucide="shopping-basket" class="w-5 h-5"></i>
-            </div>
+          <!-- Brand + Sync Badge -->
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-10 h-10 rounded-2xl accent-bg flex items-center justify-center text-xl shrink-0 shadow-sm">🧺</div>
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
                 <h1 class="text-base font-black leading-none truncate">سلة البيت</h1>
-                <span id="conn-pill" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold elevated text-sec shrink-0">
-                  <span id="conn-dot" class="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse"></span>
-                  <span id="conn-text">جاري الاتصال...</span>
+                <span id="sync-badge" class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-extrabold elevated text-sec shrink-0">
+                  🟡 محلي
                 </span>
               </div>
-              <p id="header-meta" class="text-[11px] text-sec font-bold mt-1 tabular-nums">رمز البيت: 2026</p>
+              <p id="header-pin-label" class="text-[11px] text-sec font-bold mt-1 tabular-nums">رمز البيت: 2026</p>
             </div>
           </div>
 
           <!-- Header Actions -->
           <div class="flex items-center gap-1.5 shrink-0">
-            <button type="button" id="shopping-mode-btn" onclick="toggleShoppingMode()" aria-label="وضع التسوق"
-              class="h-10 px-2.5 rounded-2xl elevated border border-[var(--border)] flex items-center gap-1 text-xs font-extrabold transition active:scale-95">
-              <i data-lucide="shopping-cart" class="w-4 h-4"></i>
-              <span>التسوق</span>
+            <button type="button" id="shopping-mode-btn" data-action="toggle-shopping-mode" aria-label="وضع التسوق"
+              class="min-h-[40px] px-2.5 rounded-2xl elevated border border-[var(--border)] flex items-center gap-1 text-xs font-extrabold transition active:scale-95">
+              <span>🛒</span>
+              <span class="hidden sm:inline">التسوق</span>
             </button>
 
-            <button type="button" onclick="quickSwitchRole()" aria-label="تبديل بين باقر وهدى"
-              class="h-10 px-2.5 rounded-2xl elevated border border-[var(--border)] flex items-center gap-1.5 text-xs font-extrabold transition active:scale-95">
-              <span id="header-role-badge" class="w-6 h-6 rounded-full bg-emerald-600 text-white text-[11px] font-black flex items-center justify-center leading-none">ب</span>
-              <span id="header-role-label">باقر</span>
+            <button type="button" id="role-switch-btn" data-action="quick-switch-role" aria-label="تبديل المستخدم"
+              class="min-h-[40px] px-2.5 rounded-2xl elevated border border-[var(--border)] flex items-center gap-1.5 text-xs font-extrabold transition active:scale-95">
+              <span id="header-role-dot" class="w-6 h-6 rounded-full bg-emerald-500 text-white text-[11px] font-black flex items-center justify-center">ب</span>
+              <span id="header-role-name">باقر</span>
             </button>
 
-            <button type="button" onclick="openSettingsModal()" aria-label="الإعدادات"
-              class="w-10 h-10 rounded-2xl elevated border border-[var(--border)] flex items-center justify-center text-sec transition active:scale-95">
-              <i data-lucide="settings" class="w-4 h-4"></i>
+            <button type="button" data-action="open-settings" aria-label="الإعدادات"
+              class="w-10 h-10 rounded-2xl elevated border border-[var(--border)] flex items-center justify-center text-base transition active:scale-95">
+              ⚙️
             </button>
           </div>
         </div>
 
-        <!-- Helpful Firebase Setup Banner (Only shown if permission-denied or auth/operation-not-allowed) -->
-        <div id="firebase-help-banner" class="hidden mt-2.5 p-2.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-[11px] font-bold text-amber-800 dark:text-amber-200 flex items-center gap-2">
-          <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 text-amber-500"></i>
-          <span id="firebase-help-text">لتفعيل المزامنة السحابية: فعّل Anonymous Auth و Firestore (Test Mode) في Firebase Console. التطبيق يعمل محلياً الآن.</span>
-        </div>
-
-        <!-- Progress Bar -->
-        <div id="progress-wrapper" class="mt-3 hidden">
-          <div class="flex items-center justify-between text-xs font-extrabold mb-1.5">
-            <span id="progress-label" class="text-sec tabular-nums">تم شراء 0 من 0</span>
-            <span id="progress-pct" class="accent-soft px-2 py-0.5 rounded-full text-[11px] tabular-nums">0%</span>
-          </div>
-          <div class="w-full h-2.5 rounded-full elevated overflow-hidden">
-            <div id="progress-fill" class="h-full accent-bg rounded-full transition-all duration-500" style="width: 0%"></div>
-          </div>
+        <!-- Shopping Mode Active Banner -->
+        <div id="shopping-mode-banner" class="hidden mt-2 px-3 py-1.5 rounded-xl accent-soft text-xs font-extrabold flex items-center justify-between">
+          <span>🛒 وضع التسوق مفعل (الشاشة مضاءة)</span>
+          <button type="button" data-action="toggle-shopping-mode" class="underline font-black">إنهاء</button>
         </div>
       </header>
 
-      <!-- ==================== TAB 1: ACTIVE LIST (القائمة) ==================== -->
-      <main id="tab-list" class="flex-1 px-4 pt-3 space-y-4">
+      <!-- ==================== TAB 1: 🛒 القائمة (SHOPPING LIST) ==================== -->
+      <main id="tab-list" class="flex-1 px-3.5 pt-3 space-y-3.5">
 
         <!-- Smart Omni-Input Bar -->
-        <div id="omni-input-wrapper" class="relative z-20">
+        <div class="hide-in-shopping relative z-20">
           <div class="surface rounded-[22px] p-1.5 flex items-center gap-1.5" style="box-shadow: var(--shadow-md);">
-            <button type="button" id="voice-btn" onclick="startVoiceInput()" aria-label="إدخال صوتي بالعربي"
-              class="relative w-11 h-11 rounded-2xl elevated flex items-center justify-center text-emerald-600 active:scale-95 transition shrink-0">
-              <i data-lucide="mic" class="w-5 h-5"></i>
+            <button type="button" id="voice-btn" data-action="voice-input" aria-label="إدخال صوتي"
+              class="w-11 h-11 rounded-2xl elevated flex items-center justify-center text-lg active:scale-95 transition shrink-0">
+              🎙️
             </button>
 
             <input id="omni-input" type="text" autocomplete="off"
-              oninput="handleOmniInput()"
-              onkeydown="if(event.key==='Enter'){ event.preventDefault(); submitOmniInput(); }"
-              placeholder="أضف غرضاً (مثال: طماط 2 كيلو، خبز، 3 حليب!)"
-              class="flex-1 bg-transparent px-2 py-2.5 font-bold focus:outline-none min-w-0 placeholder:text-slate-400 placeholder:font-medium" />
+              placeholder="أضف غرضاً (طماط 2 كيلو، خبز، 3 حليب!)"
+              class="flex-1 bg-transparent px-2 py-2 font-bold focus:outline-none min-w-0 placeholder:text-slate-400 placeholder:font-medium" />
 
-            <button type="button" onclick="submitOmniInput()" aria-label="إضافة للقائمة"
-              class="w-11 h-11 rounded-2xl accent-bg flex items-center justify-center shadow-md shadow-emerald-600/20 active:scale-95 transition shrink-0">
-              <i data-lucide="plus" class="w-6 h-6"></i>
+            <button type="button" data-action="submit-omni" aria-label="إضافة"
+              class="w-11 h-11 rounded-2xl accent-bg flex items-center justify-center text-2xl font-black shadow-md active:scale-95 transition shrink-0">
+              +
             </button>
           </div>
 
-          <div id="autocomplete-dropdown" class="hidden absolute left-0 right-0 top-[62px] surface rounded-2xl overflow-hidden shadow-2xl z-30 divide-y divide-[var(--border)]"></div>
-
-          <p class="text-[11px] text-sec font-medium mt-1.5 px-2">
-            💡 اكتب عدة أغراض بفاصلة، أو أضف <span class="font-bold">!</span> للمستعجل (مثال: <span class="font-bold">2 كرتون ماء، بيض!</span>)
-          </p>
+          <!-- Autocomplete Dropdown -->
+          <div id="autocomplete-box" class="hidden absolute left-0 right-0 top-[62px] surface rounded-2xl overflow-hidden shadow-2xl z-30 divide-y divide-[var(--border)]"></div>
         </div>
 
-        <!-- Urgent Pinned Section -->
-        <div id="urgent-section" class="hidden space-y-2">
-          <div class="flex items-center justify-between px-1">
-            <h2 class="text-xs font-black text-rose-500 flex items-center gap-1.5">
-              <span>⚡</span>
-              <span>ضروري / مستعجل</span>
-            </h2>
-            <span id="urgent-count" class="text-[11px] font-black px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500 tabular-nums">0</span>
+        <!-- Progress & Estimated Value Card -->
+        <div id="list-progress-card" class="hidden surface rounded-2xl p-3 space-y-2">
+          <div class="flex items-center justify-between text-xs font-extrabold">
+            <span id="progress-text" class="text-sec tabular-nums">تم شراء 0 من 0</span>
+            <div class="flex items-center gap-2">
+              <span id="list-est-total" class="hidden accent-soft px-2 py-0.5 rounded-full text-[11px] font-black tabular-nums">0.000 د.ب</span>
+              <span id="progress-pct" class="accent-soft px-2 py-0.5 rounded-full text-[11px] font-black tabular-nums">0%</span>
+            </div>
           </div>
-          <div id="urgent-list" class="space-y-2"></div>
+          <div class="w-full h-2.5 rounded-full elevated overflow-hidden">
+            <div id="progress-bar" class="h-full accent-bg rounded-full transition-all duration-300" style="width: 0%"></div>
+          </div>
         </div>
 
-        <!-- Grouped Categories List -->
-        <div id="departments-list" class="space-y-3.5"></div>
+        <!-- Quick Filter Chips -->
+        <div id="list-filter-chips" class="hide-in-shopping flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
+
+        <!-- Active Unbought Items Grouped by Category -->
+        <div id="active-items-container" class="space-y-3"></div>
 
         <!-- Empty State -->
-        <div id="empty-list-state" class="hidden py-12 text-center space-y-4">
+        <div id="list-empty-state" class="hidden py-10 text-center space-y-3.5">
           <div class="w-20 h-20 mx-auto rounded-[28px] elevated flex items-center justify-center text-4xl">🧺</div>
           <div>
             <h3 class="text-lg font-black">القائمة فاضية حالياً</h3>
             <p class="text-xs text-sec mt-1 max-w-[260px] mx-auto leading-relaxed">
-              اكتب أغراضك بالأعلى، أو اختر بضغطة زر من كتالوج الأساسيات (أكثر من 120 غرضاً جاهزاً).
+              اكتب أغراضك بالأعلى، أو أضفها بضغطة زر من تبويب الأساسيات.
             </p>
           </div>
-          <div class="flex items-center justify-center gap-2.5 pt-1">
-            <button type="button" onclick="switchTab('essentials')"
-              class="min-h-[44px] px-5 rounded-2xl accent-bg text-xs font-extrabold shadow-md active:scale-95 transition">
-              تصفح الأساسيات
+          <div class="flex items-center justify-center gap-2 pt-1">
+            <button type="button" data-action="switch-tab" data-tab="essentials"
+              class="min-h-[44px] px-4 rounded-2xl accent-bg text-xs font-extrabold shadow-md active:scale-95 transition">
+              📦 تصفح الأساسيات
             </button>
-            <button type="button" onclick="applyBundle('breakfast')"
+            <button type="button" data-action="apply-bundle" data-bundle="breakfast"
               class="min-h-[44px] px-4 rounded-2xl surface text-xs font-extrabold active:scale-95 transition">
               🍳 باقة الفطور
             </button>
           </div>
         </div>
+
+        <!-- Collapsible Bought Items Section -->
+        <div id="bought-section" class="hidden pt-2 space-y-2.5">
+          <div class="surface rounded-2xl p-3 space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <button type="button" data-action="toggle-bought-collapse" class="flex items-center gap-2 text-sm font-black">
+                <span id="bought-chevron">▾</span>
+                <span>✅ تم شراؤها</span>
+                <span id="bought-count-badge" class="text-[11px] font-black px-2 py-0.5 rounded-full elevated text-sec tabular-nums">0</span>
+              </button>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-action="open-transfer-expense"
+                  class="min-h-[36px] px-2.5 rounded-xl accent-soft text-[11px] font-extrabold active:scale-95 transition">
+                  💰 ترحيل للمصروفات
+                </button>
+                <button type="button" data-action="confirm-clear-bought"
+                  class="min-h-[36px] px-2.5 rounded-xl bg-rose-500/12 text-rose-500 text-[11px] font-extrabold active:scale-95 transition">
+                  🗑️ حذف
+                </button>
+              </div>
+            </div>
+            <div id="bought-items-list" class="space-y-2 pt-1"></div>
+          </div>
+        </div>
       </main>
 
-      <!-- ==================== TAB 2: ESSENTIALS CATALOG (الأساسيات) ==================== -->
-      <section id="tab-essentials" class="hidden flex-1 px-4 pt-3 space-y-4">
-        <div class="flex items-center gap-2">
-          <div class="relative flex-1">
-            <i data-lucide="search" class="w-4 h-4 text-sec absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
-            <input id="essentials-search" type="text" oninput="debouncedEssentialsRender()"
-              placeholder="ابحث في 120+ غرض أساسي..."
-              class="w-full h-11 pr-10 pl-3 rounded-2xl surface font-bold focus:outline-none focus:border-emerald-500" />
-          </div>
-          <button type="button" onclick="openCustomEssentialModal()" aria-label="إضافة أساسي جديد"
-            class="h-11 px-3.5 rounded-2xl accent-bg text-xs font-extrabold flex items-center gap-1 shrink-0 active:scale-95 transition">
-            <i data-lucide="plus" class="w-4 h-4"></i>
-            <span>جديد</span>
-          </button>
+      <!-- ==================== TAB 2: 📦 الأساسيات (120+ ESSENTIALS) ==================== -->
+      <section id="tab-essentials" class="hidden flex-1 px-3.5 pt-3 space-y-3.5">
+        <!-- Search -->
+        <div class="relative">
+          <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-sm pointer-events-none">🔍</span>
+          <input id="essentials-search" type="text" placeholder="ابحث في أكثر من 120 غرضاً أساسياً..."
+            class="w-full h-11 pr-10 pl-3 rounded-2xl surface font-bold focus:outline-none focus:border-emerald-500" />
         </div>
 
         <!-- 4 Smart Bundles -->
         <div class="space-y-2">
           <h2 class="text-xs font-black text-sec px-1">باقات سريعة (إضافة بضغطة زر)</h2>
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="applyBundle('breakfast')"
-              class="surface rounded-2xl p-3 flex items-center gap-2.5 text-right active:scale-95 transition hover:border-emerald-500">
-              <div class="text-2xl leading-none shrink-0">🍳</div>
+            <button type="button" data-action="apply-bundle" data-bundle="breakfast"
+              class="surface rounded-2xl p-3 flex items-center gap-2.5 text-right active:scale-95 transition">
+              <span class="text-2xl">🍳</span>
               <div class="min-w-0">
-                <div class="text-xs font-extrabold leading-tight truncate">أساسيات الفطور</div>
-                <div class="text-[10px] text-sec font-bold mt-0.5">6 أغراض</div>
+                <div class="text-xs font-extrabold truncate">أساسيات الفطور</div>
+                <div class="text-[10px] text-sec font-bold">6 أغراض</div>
               </div>
             </button>
-            <button type="button" onclick="applyBundle('cooking')"
-              class="surface rounded-2xl p-3 flex items-center gap-2.5 text-right active:scale-95 transition hover:border-emerald-500">
-              <div class="text-2xl leading-none shrink-0">🍲</div>
+            <button type="button" data-action="apply-bundle" data-bundle="cooking"
+              class="surface rounded-2xl p-3 flex items-center gap-2.5 text-right active:scale-95 transition">
+              <span class="text-2xl">🍲</span>
               <div class="min-w-0">
-                <div class="text-xs font-extrabold leading-tight truncate">الطبخ اليومي</div>
-                <div class="text-[10px] text-sec font-bold mt-0.5">6 أغراض</div>
+                <div class="text-xs font-extrabold truncate">الطبخ اليومي</div>
+                <div class="text-[10px] text-sec font-bold">6 أغراض</div>
               </div>
             </button>
-            <button type="button" onclick="applyBundle('salad')"
-              class="surface rounded-2xl p-3 flex items-center gap-2.5 text-right active:scale-95 transition hover:border-emerald-500">
-              <div class="text-2xl leading-none shrink-0">🥗</div>
+            <button type="button" data-action="apply-bundle" data-bundle="salad"
+              class="surface rounded-2xl p-3 flex items-center gap-2.5 text-right active:scale-95 transition">
+              <span class="text-2xl">🥗</span>
               <div class="min-w-0">
-                <div class="text-xs font-extrabold leading-tight truncate">السلطات والخضار</div>
-                <div class="text-[10px] text-sec font-bold mt-0.5">6 أغراض</div>
+                <div class="text-xs font-extrabold truncate">سلطات وخضار</div>
+                <div class="text-[10px] text-sec font-bold">6 أغراض</div>
               </div>
             </button>
-            <button type="button" onclick="applyBundle('cleaning')"
-              class="surface rounded-2xl p-3 flex items-center gap-2.5 text-right active:scale-95 transition hover:border-emerald-500">
-              <div class="text-2xl leading-none shrink-0">🧹</div>
+            <button type="button" data-action="apply-bundle" data-bundle="cleaning"
+              class="surface rounded-2xl p-3 flex items-center gap-2.5 text-right active:scale-95 transition">
+              <span class="text-2xl">🧹</span>
               <div class="min-w-0">
-                <div class="text-xs font-extrabold leading-tight truncate">تنظيف البيت</div>
-                <div class="text-[10px] text-sec font-bold mt-0.5">5 أغراض</div>
+                <div class="text-xs font-extrabold truncate">تنظيف البيت</div>
+                <div class="text-[10px] text-sec font-bold">5 أغراض</div>
               </div>
             </button>
           </div>
         </div>
 
         <!-- Category Filter Pills -->
-        <div id="essentials-dept-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1"></div>
+        <div id="essentials-filter-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5"></div>
 
         <!-- Essentials Grid -->
-        <div id="essentials-grid" class="grid grid-cols-2 gap-2.5 pb-4"></div>
+        <div id="essentials-grid" class="grid grid-cols-2 gap-2 pb-4"></div>
       </section>
 
-      <!-- ==================== TAB 3: PURCHASED (تم شراؤها) ==================== -->
-      <section id="tab-purchased" class="hidden flex-1 px-4 pt-3 space-y-4">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-lg font-black">تم شراؤها</h2>
-            <p class="text-xs text-sec font-medium">اضغط "إعادة" لإرجاع أي غرض للقائمة</p>
+      <!-- ==================== TAB 3: 💰 المصروفات (EXPENSES & VALUES) ==================== -->
+      <section id="tab-expenses" class="hidden flex-1 px-3.5 pt-3 space-y-3.5">
+
+        <!-- Monthly Dashboard Card -->
+        <div class="surface rounded-[26px] p-4 space-y-4" style="box-shadow: var(--shadow-md);">
+          <!-- Month Selector -->
+          <div class="flex items-center justify-between gap-2">
+            <button type="button" data-action="exp-prev-month" aria-label="الشهر السابق"
+              class="w-10 h-10 rounded-xl elevated flex items-center justify-center font-black active:scale-95">‹</button>
+            <div class="text-center">
+              <div id="exp-month-label" class="text-sm font-black">ديسمبر 2026</div>
+              <button type="button" id="exp-toggle-all-btn" data-action="exp-toggle-all"
+                class="text-[11px] font-extrabold text-emerald-600 mt-0.5">عرض الكل</button>
+            </div>
+            <button type="button" data-action="exp-next-month" aria-label="الشهر التالي"
+              class="w-10 h-10 rounded-xl elevated flex items-center justify-center font-black active:scale-95">›</button>
           </div>
-          <button type="button" id="clear-purchased-btn" onclick="confirmClearPurchased()"
-            class="min-h-[40px] px-3.5 rounded-2xl bg-rose-500/12 text-rose-500 text-xs font-extrabold flex items-center gap-1.5 active:scale-95 transition">
-            <i data-lucide="trash-2" class="w-4 h-4"></i>
-            <span>تصفية المشتريات</span>
+
+          <!-- Big Monthly Total -->
+          <div class="text-center py-1">
+            <p class="text-xs font-bold text-sec">إجمالي المصروفات</p>
+            <p id="exp-total-bhd" class="text-3xl font-black tracking-tight tabular-nums mt-1 text-emerald-600 dark:text-emerald-400">0.000 د.ب</p>
+          </div>
+
+          <!-- 4 Mini Stat Cards -->
+          <div class="grid grid-cols-2 gap-2">
+            <div class="elevated rounded-2xl p-2.5 text-center">
+              <p class="text-[11px] font-bold text-sec">مصروف اليوم</p>
+              <p id="exp-today-bhd" class="text-sm font-black tabular-nums mt-0.5">0.000 د.ب</p>
+            </div>
+            <div class="elevated rounded-2xl p-2.5 text-center">
+              <p class="text-[11px] font-bold text-sec">عدد العمليات</p>
+              <p id="exp-count-val" class="text-sm font-black tabular-nums mt-0.5">0</p>
+            </div>
+            <div class="elevated rounded-2xl p-2.5 text-center">
+              <p class="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">دفع باقر</p>
+              <p id="exp-baqer-bhd" class="text-sm font-black tabular-nums mt-0.5">0.000 د.ب</p>
+            </div>
+            <div class="elevated rounded-2xl p-2.5 text-center">
+              <p class="text-[11px] font-bold text-pink-600 dark:text-pink-400">دفعت هدى</p>
+              <p id="exp-huda-bhd" class="text-sm font-black tabular-nums mt-0.5">0.000 د.ب</p>
+            </div>
+          </div>
+
+          <!-- Category Breakdown -->
+          <div id="exp-breakdown-wrap" class="hidden pt-1 border-t border-[var(--border)] space-y-2">
+            <p class="text-xs font-black text-sec">توزيع المصروفات حسب القسم</p>
+            <div id="exp-breakdown-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- Action Buttons: Add Expense & Share Report -->
+        <div class="flex items-center gap-2">
+          <button type="button" data-action="open-expense-modal"
+            class="flex-1 min-h-[48px] px-4 rounded-2xl accent-bg font-extrabold text-sm shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2">
+            <span>+</span>
+            <span>إضافة مصروف جديد</span>
+          </button>
+          <button type="button" data-action="share-expenses-wa" aria-label="مشاركة تقرير المصروفات"
+            class="min-h-[48px] px-4 rounded-2xl surface font-extrabold text-xs active:scale-95 transition flex items-center gap-1.5">
+            <span>📤</span>
+            <span>تقرير</span>
           </button>
         </div>
 
-        <div id="purchased-list" class="space-y-2"></div>
+        <!-- Expenses History List -->
+        <div id="expenses-list" class="space-y-2 pb-4"></div>
 
-        <div id="empty-purchased-state" class="hidden py-14 text-center space-y-3">
-          <div class="w-16 h-16 mx-auto rounded-3xl elevated flex items-center justify-center text-3xl">✅</div>
-          <p class="text-sm font-extrabold text-sec">لا توجد أغراض مشتراة حالياً</p>
+        <!-- Empty Expenses State -->
+        <div id="expenses-empty-state" class="hidden py-10 text-center space-y-2.5">
+          <div class="w-16 h-16 mx-auto rounded-3xl elevated flex items-center justify-center text-3xl">💰</div>
+          <h3 class="text-base font-black">لا توجد مصروفات مسجلة</h3>
+          <p class="text-xs text-sec max-w-[250px] mx-auto">أضف مصروفك الأول أو رحّل المشتريات من القائمة بضغطة زر.</p>
         </div>
       </section>
 
-      <!-- ==================== BOTTOM NAVIGATION ==================== -->
-      <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto glass border-t border-[var(--border)] px-4 pt-2 bottom-nav-safe flex items-center justify-around z-40">
-        <button type="button" id="nav-list" onclick="switchTab('list')"
-          class="min-w-[84px] min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-emerald-600 font-extrabold transition">
-          <div class="relative">
-            <i data-lucide="list-checks" class="w-6 h-6"></i>
-            <span id="nav-list-badge" class="hidden absolute -top-1.5 -left-2.5 min-w-[18px] h-[18px] px-1 rounded-full accent-bg text-[10px] font-black flex items-center justify-center tabular-nums">0</span>
+      <!-- ==================== BOTTOM NAVIGATION (3 TABS) ==================== -->
+      <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto glass border-t border-[var(--border)] px-3 pt-1.5 bottom-nav-safe flex items-center justify-around z-40">
+        <button type="button" id="nav-btn-list" data-action="switch-tab" data-tab="list"
+          class="min-w-[92px] min-h-[50px] flex flex-col items-center justify-center gap-0.5 text-emerald-600 font-black transition">
+          <div class="relative text-xl leading-none">
+            <span>🛒</span>
+            <span id="nav-badge-list" class="hidden absolute -top-1.5 -left-3 min-w-[18px] h-[18px] px-1 rounded-full accent-bg text-[10px] font-black flex items-center justify-center tabular-nums">0</span>
           </div>
           <span class="text-[11px]">القائمة</span>
         </button>
 
-        <button type="button" id="nav-essentials" onclick="switchTab('essentials')"
-          class="min-w-[84px] min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-sec font-bold transition">
-          <i data-lucide="layout-grid" class="w-6 h-6"></i>
+        <button type="button" id="nav-btn-essentials" data-action="switch-tab" data-tab="essentials"
+          class="min-w-[92px] min-h-[50px] flex flex-col items-center justify-center gap-0.5 text-sec font-bold transition">
+          <span class="text-xl leading-none">📦</span>
           <span class="text-[11px]">الأساسيات</span>
         </button>
 
-        <button type="button" id="nav-purchased" onclick="switchTab('purchased')"
-          class="min-w-[84px] min-h-[48px] flex flex-col items-center justify-center gap-0.5 text-sec font-bold transition">
-          <div class="relative">
-            <i data-lucide="check-circle-2" class="w-6 h-6"></i>
-            <span id="nav-purchased-badge" class="hidden absolute -top-1.5 -left-2.5 min-w-[18px] h-[18px] px-1 rounded-full elevated text-sec text-[10px] font-black flex items-center justify-center tabular-nums">0</span>
-          </div>
-          <span class="text-[11px]">تم شراؤها</span>
+        <button type="button" id="nav-btn-expenses" data-action="switch-tab" data-tab="expenses"
+          class="min-w-[92px] min-h-[50px] flex flex-col items-center justify-center gap-0.5 text-sec font-bold transition">
+          <span class="text-xl leading-none">💰</span>
+          <span class="text-[11px]">المصروفات</span>
         </button>
       </nav>
     </div>
   </div>
 
-  <!-- ==================== MODAL: EDIT ITEM ==================== -->
-  <div id="edit-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-end justify-center" onclick="if(event.target===this) closeEditModal()">
-    <div class="w-full max-w-md surface rounded-t-[30px] p-5 pb-8 space-y-4 sheet-in max-h-[90vh] overflow-y-auto">
+  <!-- ==================== MODAL: EDIT ITEM & PRICE ==================== -->
+  <div id="edit-item-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-end justify-center" data-backdrop="edit-item-modal">
+    <div class="w-full max-w-md surface rounded-t-[28px] p-5 modal-bottom-safe space-y-3.5 sheet-in max-h-[90vh] overflow-y-auto">
       <div class="w-11 h-1.5 rounded-full elevated mx-auto"></div>
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-black">تعديل الغرض</h3>
-        <button type="button" onclick="closeEditModal()" aria-label="إغلاق" class="w-9 h-9 rounded-full elevated flex items-center justify-center text-sec">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <h3 class="text-lg font-black">تعديل الغرض والسعر</h3>
+        <button type="button" data-action="close-modal" data-modal="edit-item-modal" class="w-9 h-9 rounded-full elevated flex items-center justify-center font-bold">✕</button>
       </div>
 
-      <input type="hidden" id="edit-id" />
+      <input type="hidden" id="edit-item-id" />
 
       <div>
-        <label for="edit-name" class="block text-xs font-bold text-sec mb-1">اسم الغرض</label>
-        <input id="edit-name" type="text" class="w-full h-12 px-4 rounded-2xl elevated font-bold focus:outline-none" />
+        <label for="edit-item-name" class="block text-xs font-bold text-sec mb-1">اسم الغرض</label>
+        <input id="edit-item-name" type="text" class="w-full h-12 px-3.5 rounded-2xl elevated font-bold focus:outline-none" />
       </div>
 
-      <div class="grid grid-cols-5 gap-2.5">
+      <div class="grid grid-cols-5 gap-2">
         <div class="col-span-2">
           <label class="block text-xs font-bold text-sec mb-1">الكمية</label>
           <div class="flex items-center justify-between elevated rounded-2xl p-1 h-12">
-            <button type="button" onclick="stepEditQty(-1)" aria-label="إنقاص" class="w-10 h-10 rounded-xl surface font-black text-lg">-</button>
-            <span id="edit-qty-val" class="text-base font-black tabular-nums">1</span>
-            <button type="button" onclick="stepEditQty(1)" aria-label="زيادة" class="w-10 h-10 rounded-xl surface font-black text-lg">+</button>
+            <button type="button" data-action="edit-qty-step" data-delta="-1" class="w-9 h-9 rounded-xl surface font-black text-lg">-</button>
+            <span id="edit-item-qty" class="text-base font-black tabular-nums">1</span>
+            <button type="button" data-action="edit-qty-step" data-delta="1" class="w-9 h-9 rounded-xl surface font-black text-lg">+</button>
           </div>
         </div>
         <div class="col-span-3">
-          <label for="edit-unit" class="block text-xs font-bold text-sec mb-1">الوحدة</label>
-          <select id="edit-unit" class="w-full h-12 px-3 rounded-2xl elevated font-bold focus:outline-none">
+          <label for="edit-item-unit" class="block text-xs font-bold text-sec mb-1">الوحدة</label>
+          <select id="edit-item-unit" class="w-full h-12 px-3 rounded-2xl elevated font-bold focus:outline-none">
             <option value="حبة">حبة</option>
             <option value="كيلو">كيلو</option>
-            <option value="كرتون">كرتون</option>
             <option value="علبة">علبة</option>
-            <option value="كيس">كيس</option>
-            <option value="لتر">لتر</option>
+            <option value="كرتون">كرتون</option>
             <option value="ربطة">ربطة</option>
+            <option value="لتر">لتر</option>
+            <option value="كيس">كيس</option>
           </select>
         </div>
       </div>
 
-      <div>
-        <label for="edit-dept" class="block text-xs font-bold text-sec mb-1">القسم</label>
-        <select id="edit-dept" class="w-full h-12 px-3 rounded-2xl elevated font-bold focus:outline-none"></select>
-      </div>
-
-      <div>
-        <label for="edit-note" class="block text-xs font-bold text-sec mb-1">ملاحظة (اختياري)</label>
-        <input id="edit-note" type="text" placeholder="مثال: قليل الدسم، طازج، حجم عائلي..." class="w-full h-12 px-4 rounded-2xl elevated font-semibold focus:outline-none" />
-      </div>
-
-      <button type="button" id="edit-urgent-btn" onclick="toggleEditUrgent()"
-        class="w-full min-h-[54px] px-4 rounded-2xl elevated border-2 border-transparent flex items-center justify-between transition">
-        <div class="flex items-center gap-2.5">
-          <span class="text-xl">⚡</span>
-          <span class="text-sm font-extrabold">مستعجل / ضروري اليوم</span>
+      <div class="grid grid-cols-2 gap-2">
+        <div>
+          <label for="edit-item-cat" class="block text-xs font-bold text-sec mb-1">القسم</label>
+          <select id="edit-item-cat" class="w-full h-12 px-3 rounded-2xl elevated font-bold focus:outline-none"></select>
         </div>
-        <span id="edit-urgent-indicator" class="w-6 h-6 rounded-full border-2 border-slate-400 flex items-center justify-center"></span>
+        <div>
+          <label for="edit-item-price" class="block text-xs font-bold text-sec mb-1">السعر (د.ب اختياري)</label>
+          <input id="edit-item-price" type="text" inputmode="decimal" placeholder="0.000"
+            class="w-full h-12 px-3.5 rounded-2xl elevated font-black tabular-nums focus:outline-none" />
+        </div>
+      </div>
+
+      <div>
+        <label for="edit-item-note" class="block text-xs font-bold text-sec mb-1">ملاحظة (اختياري)</label>
+        <input id="edit-item-note" type="text" placeholder="مثال: قليل الدسم، طازج..." class="w-full h-12 px-3.5 rounded-2xl elevated font-semibold focus:outline-none" />
+      </div>
+
+      <button type="button" id="edit-item-urgent-btn" data-action="toggle-edit-urgent"
+        class="w-full min-h-[48px] px-4 rounded-2xl elevated border-2 border-transparent flex items-center justify-between font-extrabold text-sm">
+        <span>⚡ مستعجل / ضروري اليوم</span>
+        <span id="edit-item-urgent-check" class="w-6 h-6 rounded-full border-2 border-slate-400 flex items-center justify-center text-xs"></span>
       </button>
 
-      <div class="flex items-center gap-2.5 pt-1">
-        <button type="button" onclick="deleteEditItem()" aria-label="حذف الغرض"
-          class="h-12 px-4 rounded-2xl bg-rose-500/12 text-rose-500 font-extrabold active:scale-95 transition">
-          <i data-lucide="trash-2" class="w-5 h-5"></i>
+      <button type="button" data-action="check-alhelli-price"
+        class="w-full min-h-[44px] px-4 rounded-2xl accent-soft font-extrabold text-xs flex items-center justify-between active:scale-[0.98]">
+        <span>🏷️ فحص السعر في أسواق الحلي (alhelli.com)</span>
+        <span>↗</span>
+      </button>
+
+      <div class="flex items-center gap-2 pt-1">
+        <button type="button" data-action="delete-from-edit" aria-label="حذف الغرض"
+          class="h-12 px-4 rounded-2xl bg-rose-500/12 text-rose-500 font-extrabold active:scale-95">
+          🗑️
         </button>
-        <button type="button" onclick="saveEditItem()"
-          class="flex-1 h-12 rounded-2xl accent-bg font-extrabold text-base shadow-md active:scale-[0.98] transition">
+        <button type="button" data-action="save-edit-item"
+          class="flex-1 h-12 rounded-2xl accent-bg font-extrabold text-base shadow-md active:scale-[0.98]">
           حفظ التعديلات
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== MODAL: ADD CUSTOM ESSENTIAL ==================== -->
-  <div id="custom-essential-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-end justify-center" onclick="if(event.target===this) closeCustomEssentialModal()">
-    <div class="w-full max-w-md surface rounded-t-[30px] p-5 pb-8 space-y-4 sheet-in">
+  <!-- ==================== MODAL: ADD / EDIT EXPENSE ==================== -->
+  <div id="expense-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-end justify-center" data-backdrop="expense-modal">
+    <div class="w-full max-w-md surface rounded-t-[28px] p-5 modal-bottom-safe space-y-3.5 sheet-in max-h-[90vh] overflow-y-auto">
+      <div class="w-11 h-1.5 rounded-full elevated mx-auto"></div>
       <div class="flex items-center justify-between">
-        <h3 class="text-lg font-black">إضافة غرض لكتالوج الأساسيات</h3>
-        <button type="button" onclick="closeCustomEssentialModal()" aria-label="إغلاق" class="w-9 h-9 rounded-full elevated flex items-center justify-center text-sec">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <h3 id="expense-modal-title" class="text-lg font-black">إضافة مصروف جديد</h3>
+        <button type="button" data-action="close-modal" data-modal="expense-modal" class="w-9 h-9 rounded-full elevated flex items-center justify-center font-bold">✕</button>
       </div>
+
+      <input type="hidden" id="exp-edit-id" />
+
       <div>
-        <label for="custom-ess-name" class="block text-xs font-bold text-sec mb-1">اسم الغرض</label>
-        <input id="custom-ess-name" type="text" placeholder="مثال: جبن حلوم" class="w-full h-12 px-4 rounded-2xl elevated font-bold focus:outline-none" />
+        <label for="exp-title-input" class="block text-xs font-bold text-sec mb-1">الوصف / الغرض</label>
+        <input id="exp-title-input" type="text" placeholder="مثال: مشتريات السوبرماركت، خضار وفواكه..."
+          class="w-full h-12 px-3.5 rounded-2xl elevated font-bold focus:outline-none" />
       </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label for="exp-amount-input" class="block text-xs font-bold text-sec mb-1">القيمة (د.ب)</label>
+          <input id="exp-amount-input" type="text" inputmode="decimal" placeholder="0.000"
+            class="w-full h-12 px-3.5 rounded-2xl elevated font-black text-lg tabular-nums focus:outline-none" />
+        </div>
+        <div>
+          <label for="exp-date-input" class="block text-xs font-bold text-sec mb-1">التاريخ</label>
+          <input id="exp-date-input" type="date"
+            class="w-full h-12 px-3 rounded-2xl elevated font-bold focus:outline-none" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div>
+          <label for="exp-cat-input" class="block text-xs font-bold text-sec mb-1">القسم</label>
+          <select id="exp-cat-input" class="w-full h-12 px-3 rounded-2xl elevated font-bold focus:outline-none"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-sec mb-1">الدافع</label>
+          <div class="grid grid-cols-2 gap-1.5 h-12">
+            <button type="button" id="exp-payer-baqer" data-action="select-exp-payer" data-payer="باقر"
+              class="rounded-xl border-2 border-emerald-500 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-extrabold text-xs">باقر</button>
+            <button type="button" id="exp-payer-huda" data-action="select-exp-payer" data-payer="هدى"
+              class="rounded-xl border-2 border-transparent elevated font-extrabold text-xs">هدى</button>
+          </div>
+        </div>
+      </div>
+
       <div>
-        <label for="custom-ess-dept" class="block text-xs font-bold text-sec mb-1">القسم</label>
-        <select id="custom-ess-dept" class="w-full h-12 px-3 rounded-2xl elevated font-bold focus:outline-none"></select>
+        <label for="exp-note-input" class="block text-xs font-bold text-sec mb-1">ملاحظة (اختياري)</label>
+        <input id="exp-note-input" type="text" placeholder="مثال: أسواق الحلي، لولو..."
+          class="w-full h-12 px-3.5 rounded-2xl elevated font-semibold focus:outline-none" />
       </div>
-      <button type="button" onclick="saveCustomEssential()" class="w-full h-12 rounded-2xl accent-bg font-extrabold text-base">
-        حفظ في الأساسيات
+
+      <button type="button" data-action="save-expense"
+        class="w-full h-12 rounded-2xl accent-bg font-extrabold text-base shadow-md active:scale-[0.98]">
+        حفظ المصروف
       </button>
     </div>
   </div>
 
   <!-- ==================== MODAL: SETTINGS ==================== -->
-  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-end justify-center" onclick="if(event.target===this) closeSettingsModal()">
-    <div class="w-full max-w-md surface rounded-t-[30px] p-5 pb-8 space-y-4 sheet-in max-h-[88vh] overflow-y-auto">
+  <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-end justify-center" data-backdrop="settings-modal">
+    <div class="w-full max-w-md surface rounded-t-[28px] p-5 modal-bottom-safe space-y-4 sheet-in max-h-[88vh] overflow-y-auto">
       <div class="w-11 h-1.5 rounded-full elevated mx-auto"></div>
       <div class="flex items-center justify-between">
         <h3 class="text-lg font-black">الإعدادات والمشاركة</h3>
-        <button type="button" onclick="closeSettingsModal()" aria-label="إغلاق" class="w-9 h-9 rounded-full elevated flex items-center justify-center text-sec">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
+        <button type="button" data-action="close-modal" data-modal="settings-modal" class="w-9 h-9 rounded-full elevated flex items-center justify-center font-bold">✕</button>
       </div>
 
-      <div class="elevated rounded-2xl p-4 flex items-center justify-between">
+      <!-- House PIN -->
+      <div class="elevated rounded-2xl p-3.5 flex items-center justify-between gap-2">
         <div>
-          <p class="text-xs font-bold text-sec">رمز البيت المشترك</p>
-          <p id="settings-pin-display" class="text-2xl font-black tracking-widest tabular-nums mt-0.5">2026</p>
+          <p class="text-xs font-bold text-sec">رمز البيت المشترك (PIN)</p>
+          <p id="settings-pin-val" class="text-xl font-black tracking-widest tabular-nums mt-0.5">2026</p>
         </div>
-        <div class="flex items-center gap-2">
-          <button type="button" onclick="copyHousePin()" class="h-10 px-3.5 rounded-xl accent-soft text-xs font-extrabold">نسخ</button>
-          <button type="button" onclick="changeHousePin()" class="h-10 px-3 rounded-xl bg-rose-500/12 text-rose-500 text-xs font-extrabold">تغيير</button>
+        <div class="flex items-center gap-1.5">
+          <button type="button" data-action="copy-pin" class="h-10 px-3 rounded-xl accent-soft text-xs font-extrabold">نسخ</button>
+          <button type="button" data-action="change-pin" class="h-10 px-3 rounded-xl bg-rose-500/12 text-rose-500 text-xs font-extrabold">تغيير</button>
         </div>
       </div>
 
+      <!-- Themes -->
       <div>
         <p class="text-xs font-bold text-sec mb-2">مظهر التطبيق</p>
         <div class="grid grid-cols-3 gap-2">
-          <button type="button" id="theme-light" onclick="setTheme('light')" class="h-16 rounded-2xl elevated border-2 border-emerald-500 flex flex-col items-center justify-center gap-1 font-extrabold text-xs">
-            <span class="text-base">☀️</span><span>نهاري</span>
+          <button type="button" id="theme-btn-light" data-action="set-theme" data-theme="light"
+            class="h-14 rounded-2xl elevated border-2 border-emerald-500 flex flex-col items-center justify-center gap-0.5 text-xs font-extrabold">
+            <span>☀️</span><span>النهاري</span>
           </button>
-          <button type="button" id="theme-dark" onclick="setTheme('dark')" class="h-16 rounded-2xl elevated border-2 border-transparent flex flex-col items-center justify-center gap-1 font-extrabold text-xs">
-            <span class="text-base">🌙</span><span>ليلي OLED</span>
+          <button type="button" id="theme-btn-dark" data-action="set-theme" data-theme="dark"
+            class="h-14 rounded-2xl elevated border-2 border-transparent flex flex-col items-center justify-center gap-0.5 text-xs font-extrabold">
+            <span>🌙</span><span>الليلي</span>
           </button>
-          <button type="button" id="theme-navy" onclick="setTheme('navy')" class="h-16 rounded-2xl elevated border-2 border-transparent flex flex-col items-center justify-center gap-1 font-extrabold text-xs">
-            <span class="text-base">🌌</span><span>كحلي فاخر</span>
+          <button type="button" id="theme-btn-navy" data-action="set-theme" data-theme="navy"
+            class="h-14 rounded-2xl elevated border-2 border-transparent flex flex-col items-center justify-center gap-0.5 text-xs font-extrabold">
+            <span>🌌</span><span>الكحلي</span>
           </button>
         </div>
       </div>
 
+      <!-- Actions -->
       <div class="space-y-2">
-        <button type="button" onclick="toggleSound()" class="w-full min-h-[52px] px-4 rounded-2xl elevated flex items-center justify-between">
-          <span class="text-sm font-extrabold">🔊 نغمة واهتزاز الشراء</span>
-          <span id="sound-status-pill" class="text-xs font-black accent-soft px-2.5 py-1 rounded-full">مفعل</span>
+        <button type="button" data-action="share-list-wa"
+          class="w-full min-h-[48px] px-4 rounded-2xl accent-soft font-extrabold text-sm flex items-center justify-between">
+          <span>📤 مشاركة القائمة عبر واتساب</span>
+          <span>←</span>
         </button>
 
-        <button type="button" onclick="shareToWhatsApp()" class="w-full min-h-[52px] px-4 rounded-2xl accent-soft flex items-center justify-between font-extrabold text-sm">
-          <span class="flex items-center gap-2"><i data-lucide="share-2" class="w-4 h-4"></i> مشاركة القائمة عبر واتساب</span>
-          <i data-lucide="chevron-left" class="w-4 h-4"></i>
+        <button type="button" data-action="confirm-clear-bought"
+          class="w-full min-h-[46px] px-4 rounded-2xl elevated font-extrabold text-xs flex items-center justify-between">
+          <span>🧹 حذف الأغراض المشتراة فقط</span>
+          <span>🗑️</span>
+        </button>
+
+        <button type="button" data-action="confirm-clear-all"
+          class="w-full min-h-[46px] px-4 rounded-2xl bg-rose-500/12 text-rose-500 font-extrabold text-xs flex items-center justify-between">
+          <span>⚠️ تفريغ القائمة بالكامل</span>
+          <span>🗑️</span>
         </button>
       </div>
     </div>
   </div>
 
   <!-- ==================== MODAL: CONFIRMATION ==================== -->
-  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-6">
+  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-black/55 backdrop-blur-[2px] flex items-center justify-center p-5" data-backdrop="confirm-modal">
     <div class="w-full max-w-xs surface rounded-3xl p-5 text-center space-y-4 shadow-2xl">
-      <div class="w-12 h-12 mx-auto rounded-2xl bg-rose-500/12 text-rose-500 flex items-center justify-center">
-        <i data-lucide="trash-2" class="w-6 h-6"></i>
-      </div>
+      <div class="text-3xl">🗑️</div>
       <div>
-        <h3 id="confirm-title" class="text-base font-black">تأكيد</h3>
+        <h3 id="confirm-title" class="text-base font-black">تأكيد الحذف</h3>
         <p id="confirm-desc" class="text-xs text-sec mt-1"></p>
       </div>
       <div class="flex gap-2">
-        <button type="button" onclick="closeConfirmModal()" class="flex-1 h-11 rounded-2xl elevated text-xs font-extrabold">إلغاء</button>
-        <button type="button" id="confirm-ok-btn" class="flex-1 h-11 rounded-2xl bg-rose-500 text-white text-xs font-extrabold">تأكيد</button>
+        <button type="button" data-action="close-modal" data-modal="confirm-modal" class="flex-1 h-11 rounded-2xl elevated text-xs font-extrabold">إلغاء</button>
+        <button type="button" id="confirm-ok-btn" data-action="confirm-proceed" class="flex-1 h-11 rounded-2xl bg-rose-500 text-white text-xs font-extrabold">تأكيد</button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== TOAST CONTAINER ==================== -->
-  <div id="toast-container" class="fixed top-4 left-4 right-4 max-w-md mx-auto z-50 pointer-events-none flex flex-col items-center gap-2"></div>
+  <!-- ==================== NON-BLOCKING BOTTOM TOAST ==================== -->
+  <div id="toast-bar" class="hidden fixed bottom-20 left-3.5 right-3.5 max-w-md mx-auto z-50 pointer-events-auto">
+    <div class="bg-slate-900 dark:bg-slate-800 text-white rounded-2xl px-4 py-3 shadow-2xl flex items-center justify-between gap-2 text-xs font-extrabold">
+      <span id="toast-msg" class="truncate"></span>
+      <div id="toast-actions" class="flex items-center gap-2 shrink-0"></div>
+    </div>
+  </div>
 
-  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <!-- ==================== MAIN APPLICATION SCRIPT ==================== -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js";
-    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-auth.js";
-    import {
-      getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, setDoc, onSnapshot, serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.6.0/firebase-firestore.js";
-
-    // ==================== DYNAMIC PWA MANIFEST ====================
-    try {
-      const iconUrl = new URL('./apple-touch-icon.png', window.location.href).href;
-      const manifest = {
-        name: "سلة البيت",
-        short_name: "سلة البيت",
-        start_url: ".",
-        display: "standalone",
-        background_color: "#f6f7f5",
-        theme_color: "#059669",
-        dir: "rtl",
-        lang: "ar",
-        icons: [
-          { src: iconUrl, sizes: "180x180", type: "image/png", purpose: "any maskable" },
-          { src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      const link = document.createElement("link");
-      link.rel = "manifest";
-      link.href = URL.createObjectURL(blob);
-      document.head.appendChild(link);
-    } catch (e) {}
-
-    // ==================== EXACT FIREBASE CONFIG (baqerhuda) ====================
-    const firebaseConfig = {
-      apiKey: "AIzaSyBTSTRGiJ9SvLHLZIiT6i8_S3SkGN4rAGs",
-      authDomain: "baqerhuda.firebaseapp.com",
-      projectId: "baqerhuda",
-      storageBucket: "baqerhuda.firebasestorage.app",
-      messagingSenderId: "794753762211",
-      appId: "1:794753762211:web:7d6a2007634aa833031016"
+    // ==================== SAFE STORAGE HELPERS ====================
+    const LS = {
+      get(key, fallback) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : fallback;
+        } catch (e) {
+          return fallback;
+        }
+      },
+      set(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+        } catch (e) {}
+      }
     };
 
-    // ==================== 10 CLEAN CATEGORIES & 120+ BAHRAINI/GULF ESSENTIALS ====================
-    const DEPARTMENTS = [
+    // ==================== 10 HOUSEHOLD CATEGORIES & 120+ ESSENTIALS ====================
+    const CATEGORIES = [
       {
         id: 'produce', name: 'خضار وفواكه', icon: '🥬',
         items: [
-          'طماط', 'خيار', 'بصل', 'ثوم', 'بطاطس', 'جزر', 'خس', 'جرجير', 'بقدونس', 'كزبرة',
+          'طماط', 'خيار', 'بصل', 'ثوم', 'بطاط', 'جزر', 'خس', 'جرجير', 'بقدونس', 'كزبرة',
           'نعناع', 'ليمون', 'فلفل بارد', 'فلفل حار', 'باذنجان', 'كوسا', 'زنجبيل', 'فطر',
           'تفاح', 'موز', 'برتقال', 'عنب', 'رمان', 'فراولة', 'مانجو', 'بطيخ', 'أفوكادو', 'تمر'
-        ],
-        keywords: ['طماط', 'خيار', 'بصل', 'ثوم', 'بطاط', 'جزر', 'خس', 'جرجير', 'بقدونس', 'كزبرة', 'نعناع', 'ليمون', 'فلفل', 'باذنجان', 'كوسا', 'زنجبيل', 'فطر', 'تفاح', 'موز', 'برتقال', 'عنب', 'رمان', 'فراولة', 'مانجو', 'بطيخ', 'أفوكادو', 'تمر', 'رطب', 'خضار', 'فواكه']
+        ]
       },
       {
         id: 'dairy', name: 'ألبان وأجبان', icon: '🥛',
         items: [
-          'حليب طازج', 'حليب طويل الأجل', 'لبن', 'روب', 'لبنة', 'جبن كرافت',
-          'جبن كيري', 'جبن حلوم', 'جبن موزاريلا', 'جبن شرائح', 'جبن أبيض', 'زبدة',
+          'حليب طازج', 'حليب طويل الأجل', 'لبن', 'روب', 'لبنة', 'جبن كيري',
+          'جبن شيدر', 'جبن حلوم', 'جبن موزاريلا', 'جبن شرائح', 'جبن أبيض', 'زبدة',
           'قشطة', 'كريمة طبخ', 'بيض'
-        ],
-        keywords: ['حليب', 'لبن', 'روب', 'زبادي', 'لبنة', 'جبن', 'جبنة', 'كرافت', 'كيري', 'حلوم', 'موزاريلا', 'زبدة', 'قشطة', 'قيمر', 'كريمة', 'بيض']
+        ]
       },
       {
         id: 'meat', name: 'لحوم ودواجن وأسماك', icon: '🥩',
         items: [
           'دجاج طازج', 'صدور دجاج', 'أفخاذ دجاج', 'لحم مفروم', 'لحم غنم', 'لحم بقر',
-          'سمك هامور / صافي', 'ربيان', 'نقانق', 'برجر'
-        ],
-        keywords: ['دجاج', 'صدور', 'أفخاذ', 'لحم', 'سمك', 'صافي', 'هامور', 'كنعد', 'ربيان', 'روبيان', 'نقانق', 'برجر', 'ستيك', 'مفروم']
+          'سمك', 'ربيان', 'نقانق', 'كبدة'
+        ]
       },
       {
-        id: 'bakery', name: 'مخبوزات', icon: '🥖',
+        id: 'bakery', name: 'مخبوزات وحبوب', icon: '🥖',
         items: [
-          'خبز عربي', 'خبز إيراني', 'توست', 'صمون', 'كرواسون', 'خبز تورتيلا', 'شابورة', 'كيك'
-        ],
-        keywords: ['خبز', 'تنور', 'إيراني', 'توست', 'صمون', 'كرواسون', 'تورتيلا', 'شابورة', 'كيك', 'معجنات', 'فطاير']
+          'خبز عربي', 'خبز لبناني', 'خبز إيراني', 'توست', 'صمون', 'كرواسون', 'خبز تورتيلا', 'شوفان', 'شابورة', 'كيك'
+        ]
       },
       {
-        id: 'pantry', name: 'مواد غذائية وتموين', icon: '🥫',
+        id: 'pantry', name: 'بقالة ومعلبات', icon: '🥫',
         items: [
-          'أرز بسمتي', 'معكرونة', 'إندومي', 'شوفان', 'طحين', 'سكر', 'ملح', 'زيت طبخ', 'زيت زيتون',
-          'معجون طماطم', 'تونة', 'فول', 'حمص', 'عدس', 'كاتشب', 'مايونيز', 'صلصة صويا', 'خل',
-          'بهارات مشكلة', 'كركم', 'فلفل أسود', 'كمون', 'هيل', 'زعفران', 'مرق دجاج ماجي',
+          'أرز بسمتي', 'معكرونة', 'إندومي', 'طحين', 'سكر', 'ملح', 'زيت طبخ', 'زيت زيتون',
+          'معجون طماطم', 'عدس', 'حمص', 'فول', 'تونة', 'كاتشب', 'مايونيز', 'صلصة صويا', 'خل',
+          'بهارات', 'كركم', 'فلفل أسود', 'كمون', 'هيل', 'زعفران', 'مرق دجاج',
           'عسل', 'مربى', 'نوتيلا', 'كورن فليكس', 'بسكويت', 'مكسرات'
-        ],
-        keywords: ['أرز', 'عيش', 'رز', 'معكرونة', 'مكرونة', 'إندومي', 'شوفان', 'طحين', 'دقيق', 'سكر', 'ملح', 'زيت', 'معجون', 'تونة', 'فول', 'حمص', 'عدس', 'كاتشب', 'مايونيز', 'صويا', 'خل', 'بهارات', 'بزار', 'كركم', 'كمون', 'هيل', 'زعفران', 'ماجي', 'عسل', 'مربى', 'نوتيلا', 'كورن', 'بسكويت', 'مكسرات', 'شوكولاتة', 'شيبس']
+        ]
       },
       {
         id: 'drinks', name: 'مشروبات', icon: '🧃',
         items: [
-          'ماء شرب', 'شاي أحمر', 'شاي أخضر', 'شاي كرك', 'قهوة عربية', 'نسكافيه',
-          'عصير برتقال', 'عصير مانجو', 'فيمتو', 'مشروبات غازية'
-        ],
-        keywords: ['ماء', 'ماي', 'مياه', 'شاي', 'قهوة', 'نسكافيه', 'كرك', 'عصير', 'فيمتو', 'غازية', 'بيبسي', 'كولا', 'سفن']
-      },
-      {
-        id: 'cleaning', name: 'منظفات وغسيل', icon: '🧼',
-        items: [
-          'صابون غسيل', 'فيري صحون', 'كلوركس', 'معطر ملابس', 'منظف أرضيات', 'منظف زجاج',
-          'مناديل وجه', 'رول مطبخ', 'ورق حمام', 'أكياس قمامة', 'إسفنج صحون', 'قصدير', 'نايلون تغليف', 'معطر جو'
-        ],
-        keywords: ['صابون', 'غسيل', 'فيري', 'كلوركس', 'معطر', 'داوني', 'منظف', 'ديتول', 'مناديل', 'كلينكس', 'رول', 'ورق', 'أكياس', 'قمامة', 'إسفنج', 'قصدير', 'نايلون', 'تغليف']
-      },
-      {
-        id: 'personal', name: 'عناية شخصية', icon: '🧴',
-        items: [
-          'شامبو', 'بلسم', 'صابون يدين', 'جل استحمام', 'معجون أسنان', 'فرشاة أسنان',
-          'مزيل عرق', 'كريم مرطب', 'قطن', 'مناديل مبللة'
-        ],
-        keywords: ['شامبو', 'بلسم', 'يدين', 'استحمام', 'أسنان', 'فرشاة', 'مزيل', 'كريم', 'مرطب', 'قطن', 'مبللة', 'غسول']
+          'ماء شرب', 'عصير', 'عصير برتقال', 'شاي', 'شاي أخضر', 'قهوة', 'نسكافيه', 'حليب مبخر', 'فيمتو', 'مشروبات غازية'
+        ]
       },
       {
         id: 'frozen', name: 'مجمدات', icon: '❄️',
         items: [
-          'ناجتس دجاج', 'بطاطس مقلية مجمدة', 'بازلاء مجمدة', 'ذرة مجمدة', 'خضار مشكلة مجمدة', 'سمبوسة', 'آيسكريم'
-        ],
-        keywords: ['ناجتس', 'بطاطس مقلية', 'بازلاء', 'ذرة', 'مجمد', 'مجمدة', 'سمبوسة', 'آيسكريم', 'ايسكريم', 'مثلج']
+          'بطاطس مجمدة', 'خضار مجمدة', 'بازلاء مجمدة', 'ذرة مجمدة', 'برجر', 'ناجتس', 'سمبوسة', 'آيسكريم'
+        ]
       },
       {
-        id: 'other', name: 'أخرى', icon: '📦',
-        items: ['بطاريات', 'فحم', 'أعواد أسنان', 'أكواب ورقية', 'صحون ورقية'],
-        keywords: ['بطارية', 'بطاريات', 'فحم', 'أعواد', 'أكواب', 'صحون']
+        id: 'cleaning', name: 'منظفات ومستلزمات البيت', icon: '🧹',
+        items: [
+          'صابون صحون', 'مسحوق غسيل', 'منعم ملابس', 'كلوركس', 'مطهر أرضيات', 'منظف زجاج',
+          'أكياس قمامة', 'مناديل وجه', 'رول مطبخ', 'ورق حمام', 'قصدير', 'نايلون تغليف', 'اسفنج غسيل', 'معطر جو'
+        ]
+      },
+      {
+        id: 'personal', name: 'عناية شخصية وصيدلية', icon: '🧴',
+        items: [
+          'شامبو', 'بلسم', 'صابون يدين', 'جل استحمام', 'معجون أسنان', 'فرشاة أسنان',
+          'مزيل عرق', 'مناديل مبللة', 'قطن', 'كريم مرطب', 'بانادول', 'بلاستر جروح'
+        ]
+      },
+      {
+        id: 'other', name: 'أخرى', icon: '📌',
+        items: ['بطاريات', 'فحم', 'أعواد أسنان', 'أكواب ورقية', 'صحون ورقية']
       }
     ];
 
+    const EXPENSE_CATEGORIES = [
+      { id: 'general', name: 'مشتريات عامة', icon: '🛒' },
+      ...CATEGORIES
+    ];
+
     const BUNDLES = {
-      breakfast: { title: 'أساسيات الفطور', items: ['خبز عربي', 'بيض', 'جبن كرافت', 'لبنة', 'حليب طازج', 'شاي أحمر'] },
+      breakfast: { title: 'أساسيات الفطور', items: ['خبز عربي', 'بيض', 'جبن كيري', 'لبنة', 'حليب طازج', 'شاي'] },
       cooking: { title: 'الطبخ اليومي', items: ['بصل', 'طماط', 'ثوم', 'زيت طبخ', 'أرز بسمتي', 'دجاج طازج'] },
-      salad: { title: 'السلطات والخضار', items: ['خس', 'خيار', 'طماط', 'جرجير', 'ليمون', 'بقدونس'] },
-      cleaning: { title: 'تنظيف البيت', items: ['فيري صحون', 'صابون غسيل', 'منظف أرضيات', 'أكياس قمامة', 'مناديل وجه'] }
+      salad: { title: 'سلطات وخضار', items: ['خس', 'خيار', 'طماط', 'جرجير', 'ليمون', 'بقدونس'] },
+      cleaning: { title: 'تنظيف البيت', items: ['صابون صحون', 'مسحوق غسيل', 'مطهر أرضيات', 'أكياس قمامة', 'مناديل وجه'] }
     };
 
-    const BUILTIN_CATALOG = [];
-    DEPARTMENTS.forEach(d => d.items.forEach(name => BUILTIN_CATALOG.push({ name, dept: d.id, icon: d.icon })));
+    const ALL_ESSENTIALS = [];
+    CATEGORIES.forEach(c => c.items.forEach(name => ALL_ESSENTIALS.push({ name, cat: c.id, icon: c.icon })));
 
-    // ==================== GUARDED LOCALSTORAGE HELPERS ====================
-    const LS_KEYS = {
-      prefs: 'salat_albayt_prefs_v3',
-      items: (pin) => `salat_albayt_items_${pin}`,
-      meta: (pin) => `salat_albayt_meta_${pin}`
-    };
+    const ARABIC_MONTHS = [
+      'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+      'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'
+    ];
 
-    function lsGet(key, fallback) {
-      try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch (e) { return fallback; }
-    }
-
-    function lsSet(key, val) {
-      try { localStorage.setItem(key, JSON.stringify(val)); } catch (e) {}
-    }
-
-    // ==================== STATE ====================
-    let db = null;
-    let auth = null;
-    let isCloudReady = false;
-    let wakeLock = null;
-
-    const savedPrefs = lsGet(LS_KEYS.prefs, {});
-
+    // ==================== APP STATE ====================
+    const now = new Date();
     const state = {
-      pin: savedPrefs.pin || '2026',
-      role: savedPrefs.role || 'باقر', // 'باقر' | 'هدى'
-      theme: savedPrefs.theme || 'light',
-      soundEnabled: savedPrefs.soundEnabled !== false,
+      pin: LS.get('sb_pin', ''),
+      role: LS.get('sb_role', 'باقر'),
+      theme: LS.get('sb_theme', 'light'),
+      tab: 'list',
+      listFilter: 'all',
+      essFilter: 'all',
+      essSearch: '',
+      boughtCollapsed: false,
       shoppingMode: false,
-      activeTab: 'list',
-      essentialsDept: 'all',
-      collapsedDepts: {},
-      items: [],
-      customEssentials: [],
-      freqMap: {},
+      wakeLock: null,
+      items: LS.get('sb_items', []),
+      expenses: LS.get('sb_expenses', []),
+      stats: LS.get('sb_stats', {}),
+      expYear: now.getFullYear(),
+      expMonth: now.getMonth(), // 0-11
+      expShowAll: false,
+      expPayer: LS.get('sb_role', 'باقر'),
+      editUrgent: false,
+      confirmCallback: null,
+      fbReady: false,
+      fbDb: null,
       unsubItems: null,
-      unsubMeta: null,
-      firstSnapshotDone: false,
-      lastCelebratedTotal: 0,
-      editQty: 1,
-      editUrgent: false
+      unsubExpenses: null,
+      unsubStats: null
     };
 
-    function savePrefs() {
-      lsSet(LS_KEYS.prefs, {
-        pin: state.pin,
-        role: state.role,
-        theme: state.theme,
-        soundEnabled: state.soundEnabled
-      });
+    // ==================== NUMBER & CURRENCY HELPERS (BHD 0.000) ====================
+    function normalizeDigits(str) {
+      if (str === null || str === undefined) return '';
+      return String(str)
+        .replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d))
+        .replace(/[۰-۹]/g, d => '۰۱۲۳۴۵۶۷۸۹'.indexOf(d))
+        .replace(/[٫،,]/g, '.')
+        .trim();
     }
 
-    // ==================== FIREBASE INIT & REALTIME SYNC ====================
-    function setConnStatus(status, helpMsg = '') {
-      const dot = document.getElementById('conn-dot');
-      const txt = document.getElementById('conn-text');
-      const banner = document.getElementById('firebase-help-banner');
-      const helpEl = document.getElementById('firebase-help-text');
-      if (!dot || !txt) return;
-
-      if (status === 'connected') {
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500';
-        txt.textContent = 'متصل';
-        banner.classList.add('hidden');
-      } else if (status === 'connecting') {
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse';
-        txt.textContent = 'جاري الاتصال...';
-      } else {
-        dot.className = 'w-1.5 h-1.5 rounded-full bg-amber-500';
-        txt.textContent = 'وضع محلي';
-        if (helpMsg) {
-          helpEl.textContent = helpMsg;
-          banner.classList.remove('hidden');
-          lucide.createIcons();
-        }
-      }
+    function parseBHD(val) {
+      const cleaned = normalizeDigits(val).replace(/[^0-9.]/g, '');
+      const num = parseFloat(cleaned);
+      return Number.isFinite(num) && num >= 0 ? Math.round(num * 1000) / 1000 : 0;
     }
 
-    async function initFirebase() {
-      setConnStatus('connecting');
-      try {
-        const app = initializeApp(firebaseConfig);
-        auth = getAuth(app);
-        db = getFirestore(app);
-        await signInAnonymously(auth);
-        isCloudReady = true;
-      } catch (err) {
-        console.error('Firebase auth error:', err);
-        isCloudReady = false;
-        if (err && err.code === 'auth/operation-not-allowed') {
-          setConnStatus('offline', 'فعّل Anonymous في Authentication داخل Firebase Console لتعمل المزامنة الفورية.');
-        } else {
-          setConnStatus('offline', 'تعذر الاتصال السحابي حالياً. التطبيق يعمل بالوضع المحلي.');
-        }
-      }
+    function formatBHD(num) {
+      const n = Number.isFinite(Number(num)) ? Number(num) : 0;
+      return `${n.toFixed(3)} د.ب`;
     }
 
-    function subscribeRealtime() {
-      if (state.unsubItems) state.unsubItems();
-      if (state.unsubMeta) state.unsubMeta();
-      state.firstSnapshotDone = false;
-
-      // Load local cache immediately for instant UX
-      state.items = lsGet(LS_KEYS.items(state.pin), []);
-      const cachedMeta = lsGet(LS_KEYS.meta(state.pin), { itemFrequency: {}, customEssentials: [] });
-      state.freqMap = cachedMeta.itemFrequency || {};
-      state.customEssentials = cachedMeta.customEssentials || [];
-      renderAll();
-
-      if (!isCloudReady || !db) return;
-
-      setConnStatus('connecting');
-
-      const itemsRef = collection(db, 'households', state.pin, 'items');
-      state.unsubItems = onSnapshot(itemsRef, (snap) => {
-        setConnStatus('connected');
-        const list = [];
-        snap.forEach(d => {
-          const data = d.data();
-          const createdMs = data.createdAt?.toMillis ? data.createdAt.toMillis() : (data.createdAtMs || Date.now());
-          const updatedMs = data.updatedAt?.toMillis ? data.updatedAt.toMillis() : (data.updatedAtMs || createdMs);
-          list.push({ id: d.id, ...data, createdAtMs: createdMs, updatedAtMs: updatedMs });
-        });
-
-        if (state.firstSnapshotDone) {
-          snap.docChanges().forEach(change => {
-            const data = change.doc.data();
-            if (change.type === 'added' && data.addedBy && data.addedBy !== state.role) {
-              const verb = data.addedBy === 'هدى' ? 'أضافت هدى' : 'أضاف باقر';
-              showToast(`${verb}: ${data.name}`);
-            } else if (change.type === 'modified' && data.bought && data.boughtBy && data.boughtBy !== state.role) {
-              const verb = data.boughtBy === 'هدى' ? 'اشترت هدى' : 'اشترى باقر';
-              showToast(`${verb}: ${data.name} ✓`);
-            }
-          });
-        }
-
-        list.sort((a, b) => (b.createdAtMs || 0) - (a.createdAtMs || 0));
-        state.items = list;
-        lsSet(LS_KEYS.items(state.pin), list);
-        state.firstSnapshotDone = true;
-        renderAll();
-      }, (err) => {
-        console.error('Firestore items error:', err);
-        isCloudReady = false;
-        if (err && err.code === 'permission-denied') {
-          setConnStatus('offline', 'فعّل Firestore Database (Test Mode) في Firebase Console لتعمل المزامنة بين باقر وهدى.');
-        } else {
-          setConnStatus('offline', 'انقطع الاتصال السحابي. التغييرات تُحفظ محلياً.');
-        }
-      });
-
-      const metaRef = doc(db, 'households', state.pin, 'meta', 'config');
-      state.unsubMeta = onSnapshot(metaRef, (snap) => {
-        if (snap.exists()) {
-          const data = snap.data();
-          state.freqMap = data.itemFrequency || {};
-          state.customEssentials = data.customEssentials || [];
-          lsSet(LS_KEYS.meta(state.pin), { itemFrequency: state.freqMap, customEssentials: state.customEssentials });
-          renderEssentials();
-        }
-      }, () => {});
+    function todayISO() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, '0');
+      const day = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${day}`;
     }
 
-    async function syncMetaToCloud() {
-      const payload = { itemFrequency: state.freqMap, customEssentials: state.customEssentials };
-      lsSet(LS_KEYS.meta(state.pin), payload);
-      if (isCloudReady && db) {
-        try {
-          await setDoc(doc(db, 'households', state.pin, 'meta', 'config'), payload, { merge: true });
-        } catch (e) {}
-      }
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
     }
 
-    // ==================== AUTH & ROLE UI ====================
-    window.selectAuthRole = function(role) {
-      state.role = role;
-      const b = document.getElementById('auth-role-baqer');
-      const h = document.getElementById('auth-role-huda');
-      const bCls = 'min-h-[76px] rounded-2xl border-2 border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 flex flex-col items-center justify-center gap-1.5 font-extrabold transition active:scale-95';
-      const hCls = 'min-h-[76px] rounded-2xl border-2 border-rose-500 bg-rose-500/10 text-rose-600 dark:text-rose-300 flex flex-col items-center justify-center gap-1.5 font-extrabold transition active:scale-95';
-      const idle = 'min-h-[76px] rounded-2xl border-2 border-transparent elevated flex flex-col items-center justify-center gap-1.5 font-extrabold transition active:scale-95';
-      b.className = role === 'باقر' ? bCls : idle;
-      h.className = role === 'هدى' ? hCls : idle;
-    };
-
-    window.generateQuickPin = function() {
-      const rand = String(Math.floor(1000 + Math.random() * 9000));
-      document.getElementById('auth-pin-input').value = rand;
-      showToast(`تم إنشاء رمز جديد: ${rand}`);
-    };
-
-    window.enterHousehold = function() {
-      const pin = document.getElementById('auth-pin-input').value.trim();
-      if (!/^\d{4,8}$/.test(pin)) {
-        showToast('أدخل رمزاً من 4 أرقام فأكثر', 'error');
-        return;
-      }
-      state.pin = pin;
-      savePrefs();
-      showMainShell();
-    };
-
-    function showMainShell() {
-      document.getElementById('auth-screen').classList.add('hidden');
-      document.getElementById('main-shell').classList.remove('hidden');
-      updateHeaderRoleUI();
-      subscribeRealtime();
-      lucide.createIcons();
+    function getCat(id) {
+      return CATEGORIES.find(c => c.id === id) || CATEGORIES[CATEGORIES.length - 1];
     }
 
-    window.quickSwitchRole = function() {
-      state.role = state.role === 'باقر' ? 'هدى' : 'باقر';
-      savePrefs();
-      updateHeaderRoleUI();
-      showToast(`تم التبديل إلى: ${state.role}`);
-    };
-
-    function updateHeaderRoleUI() {
-      const isBaqer = state.role === 'باقر';
-      const badge = document.getElementById('header-role-badge');
-      badge.textContent = isBaqer ? 'ب' : 'هـ';
-      badge.className = `w-6 h-6 rounded-full ${isBaqer ? 'bg-emerald-600' : 'bg-rose-500'} text-white text-[11px] font-black flex items-center justify-center leading-none`;
-      document.getElementById('header-role-label').textContent = state.role;
-      document.getElementById('header-meta').textContent = `رمز البيت: ${state.pin}`;
-      document.getElementById('settings-pin-display').textContent = state.pin;
+    function getExpCat(id) {
+      return EXPENSE_CATEGORIES.find(c => c.id === id) || EXPENSE_CATEGORIES[0];
     }
 
-    // ==================== NATURAL LANGUAGE PARSER ====================
-    const UNIT_WORDS = ['كيلو', 'كرتون', 'علبة', 'كيس', 'لتر', 'ربطة', 'حبة', 'حبات', 'كراتين', 'علب', 'أكياس'];
-
-    function normalizeUnit(u) {
-      if (!u) return 'حبة';
-      if (u.startsWith('كرتون') || u === 'كراتين') return 'كرتون';
-      if (u.startsWith('علب')) return 'علبة';
-      if (u.startsWith('كيس') || u === 'أكياس') return 'كيس';
-      if (u.startsWith('حب')) return 'حبة';
-      return u;
-    }
-
-    function detectCategory(name) {
-      const n = (name || '').trim().toLowerCase();
-      const exact = BUILTIN_CATALOG.find(c => c.name.toLowerCase() === n || c.name.toLowerCase().includes(n));
-      if (exact) return exact.dept;
-      for (const dept of DEPARTMENTS) {
-        if (dept.keywords.some(kw => n.includes(kw))) return dept.id;
+    function guessCategory(name) {
+      const lower = name.toLowerCase();
+      for (const c of CATEGORIES) {
+        if (c.items.some(i => lower.includes(i) || i.includes(lower))) return c.id;
       }
       return 'other';
     }
 
-    function parseArabicEntry(rawText) {
-      let text = rawText.trim();
+    function genderAdded(user) {
+      return user === 'هدى' ? 'أضافتها: هدى' : 'أضافها: باقر';
+    }
+    function genderBought(user) {
+      return user === 'هدى' ? 'اشترتها: هدى' : 'اشتراها: باقر';
+    }
+    function genderPaid(user) {
+      return user === 'هدى' ? 'دفعتها: هدى' : 'دفعها: باقر';
+    }
+
+    // ==================== SOUND & HAPTICS ====================
+    function playChime() {
+      try {
+        if (navigator.vibrate) navigator.vibrate(15);
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(990, ctx.currentTime + 0.11);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.16);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.17);
+      } catch (e) {}
+    }
+
+    // ==================== CONFETTI BURST ====================
+    function launchConfetti() {
+      try {
+        const canvas = document.getElementById('confetti-canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ['#10b981', '#ec4899', '#38bdf8', '#f59e0b', '#8b5cf6'];
+        const pieces = Array.from({ length: 55 }, () => ({
+          x: Math.random() * canvas.width,
+          y: -15 - Math.random() * 80,
+          r: 4 + Math.random() * 4,
+          vx: (Math.random() - 0.5) * 4,
+          vy: 2.5 + Math.random() * 4,
+          color: colors[Math.floor(Math.random() * colors.length)]
+        }));
+        let frame = 0;
+        function tick() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          pieces.forEach(p => {
+            p.x += p.vx;
+            p.y += p.vy;
+            ctx.fillStyle = p.color;
+            ctx.fillRect(p.x, p.y, p.r, p.r * 1.4);
+          });
+          frame++;
+          if (frame < 75) requestAnimationFrame(tick);
+          else ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+        requestAnimationFrame(tick);
+      } catch (e) {}
+    }
+
+    // ==================== TOAST SYSTEM ====================
+    let toastTimer = null;
+    function showToast(msg, buttons = [], duration = 4500) {
+      const bar = document.getElementById('toast-bar');
+      const msgEl = document.getElementById('toast-msg');
+      const actEl = document.getElementById('toast-actions');
+      msgEl.textContent = msg;
+      actEl.innerHTML = '';
+      buttons.forEach(b => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.textContent = b.label;
+        btn.className = b.cls || 'px-2.5 py-1 rounded-xl bg-emerald-500 text-white font-black text-xs';
+        btn.onclick = () => {
+          hideToast();
+          if (b.onClick) b.onClick();
+        };
+        actEl.appendChild(btn);
+      });
+      bar.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(hideToast, duration);
+    }
+
+    function hideToast() {
+      document.getElementById('toast-bar').classList.add('hidden');
+    }
+
+    // ==================== LOCAL PERSISTENCE ====================
+    function saveLocal() {
+      LS.set('sb_items', state.items);
+      LS.set('sb_expenses', state.expenses);
+      LS.set('sb_stats', state.stats);
+    }
+
+    // ==================== FIREBASE BACKGROUND SYNC (NON-BLOCKING) ====================
+    let fbMod = null;
+
+    async function initFirebaseBackground() {
+      if (!state.pin) return;
+      const badge = document.getElementById('sync-badge');
+      badge.textContent = '🟡 محلي';
+
+      try {
+        const timeoutPromise = new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 5000));
+        const loadPromise = Promise.all([
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js'),
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js'),
+          import('https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js')
+        ]);
+
+        const [appMod, authMod, fsMod] = await Promise.race([loadPromise, timeoutPromise]);
+        fbMod = { appMod, authMod, fsMod };
+
+        const firebaseConfig = {
+          apiKey: "AIzaSyBTSTRGiJ9SvLHLZIiT6i8_S3SkGN4rAGs",
+          authDomain: "baqerhuda.firebaseapp.com",
+          projectId: "baqerhuda",
+          storageBucket: "baqerhuda.firebasestorage.app",
+          messagingSenderId: "794753762211",
+          appId: "1:794753762211:web:7d6a2007634aa833031016"
+        };
+
+        const app = appMod.initializeApp(firebaseConfig);
+        const auth = authMod.getAuth(app);
+        const db = fsMod.getFirestore(app);
+
+        await Promise.race([authMod.signInAnonymously(auth), timeoutPromise]);
+
+        state.fbDb = db;
+        state.fbReady = true;
+        attachFirestoreListeners();
+      } catch (err) {
+        state.fbReady = false;
+        badge.textContent = '🟡 محلي';
+      }
+    }
+
+    function detachFirestoreListeners() {
+      try { if (state.unsubItems) state.unsubItems(); } catch (e) {}
+      try { if (state.unsubExpenses) state.unsubExpenses(); } catch (e) {}
+      try { if (state.unsubStats) state.unsubStats(); } catch (e) {}
+      state.unsubItems = state.unsubExpenses = state.unsubStats = null;
+    }
+
+    function attachFirestoreListeners() {
+      if (!state.fbReady || !state.fbDb || !state.pin || !fbMod) return;
+      detachFirestoreListeners();
+      const { collection, doc, onSnapshot } = fbMod.fsMod;
+      const badge = document.getElementById('sync-badge');
+
+      try {
+        const itemsRef = collection(state.fbDb, 'households', state.pin, 'items');
+        state.unsubItems = onSnapshot(itemsRef, snap => {
+          badge.textContent = '🟢 متصل';
+          const list = [];
+          snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+          list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          state.items = list;
+          saveLocal();
+          renderAll();
+        }, () => { badge.textContent = '🟡 محلي'; });
+
+        const expRef = collection(state.fbDb, 'households', state.pin, 'expenses');
+        state.unsubExpenses = onSnapshot(expRef, snap => {
+          const list = [];
+          snap.forEach(d => list.push({ id: d.id, ...d.data() }));
+          list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+          state.expenses = list;
+          saveLocal();
+          renderExpenses();
+        }, () => {});
+
+        const statsRef = doc(state.fbDb, 'households', state.pin, 'meta', 'stats');
+        state.unsubStats = onSnapshot(statsRef, snap => {
+          if (snap.exists()) {
+            state.stats = snap.data() || {};
+            saveLocal();
+            if (state.tab === 'essentials') renderEssentials();
+          }
+        }, () => {});
+      } catch (e) {
+        badge.textContent = '🟡 محلي';
+      }
+    }
+
+    // ==================== DATA MUTATIONS (OPTIMISTIC LOCAL + FIREBASE) ====================
+    function makeId() {
+      return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    }
+
+    async function upsertItem(item) {
+      const idx = state.items.findIndex(i => i.id === item.id);
+      if (idx >= 0) state.items[idx] = item;
+      else state.items.unshift(item);
+      saveLocal();
+      renderAll();
+
+      if (state.fbReady && state.fbDb && fbMod) {
+        try {
+          const { doc, setDoc } = fbMod.fsMod;
+          await setDoc(doc(state.fbDb, 'households', state.pin, 'items', item.id), item);
+        } catch (e) {}
+      }
+    }
+
+    async function removeItemById(id, withUndo = true) {
+      const target = state.items.find(i => i.id === id);
+      if (!target) return;
+      state.items = state.items.filter(i => i.id !== id);
+      saveLocal();
+      renderAll();
+
+      if (state.fbReady && state.fbDb && fbMod) {
+        try {
+          const { doc, deleteDoc } = fbMod.fsMod;
+          await deleteDoc(doc(state.fbDb, 'households', state.pin, 'items', id));
+        } catch (e) {}
+      }
+
+      if (withUndo) {
+        showToast(`تم حذف "${target.name}"`, [
+          { label: 'تراجع', onClick: () => upsertItem(target) }
+        ], 5000);
+      }
+    }
+
+    async function bumpStat(name) {
+      state.stats[name] = (state.stats[name] || 0) + 1;
+      saveLocal();
+      if (state.fbReady && state.fbDb && fbMod) {
+        try {
+          const { doc, setDoc } = fbMod.fsMod;
+          await setDoc(doc(state.fbDb, 'households', state.pin, 'meta', 'stats'), state.stats, { merge: true });
+        } catch (e) {}
+      }
+    }
+
+    async function upsertExpense(exp) {
+      const idx = state.expenses.findIndex(e => e.id === exp.id);
+      if (idx >= 0) state.expenses[idx] = exp;
+      else state.expenses.unshift(exp);
+      state.expenses.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
+      saveLocal();
+      renderExpenses();
+
+      if (state.fbReady && state.fbDb && fbMod) {
+        try {
+          const { doc, setDoc } = fbMod.fsMod;
+          await setDoc(doc(state.fbDb, 'households', state.pin, 'expenses', exp.id), exp);
+        } catch (e) {}
+      }
+    }
+
+    async function removeExpenseById(id) {
+      const target = state.expenses.find(e => e.id === id);
+      if (!target) return;
+      state.expenses = state.expenses.filter(e => e.id !== id);
+      saveLocal();
+      renderExpenses();
+
+      if (state.fbReady && state.fbDb && fbMod) {
+        try {
+          const { doc, deleteDoc } = fbMod.fsMod;
+          await deleteDoc(doc(state.fbDb, 'households', state.pin, 'expenses', id));
+        } catch (e) {}
+      }
+
+      showToast(`تم حذف المصروف (${formatBHD(target.amount)})`, [
+        { label: 'تراجع', onClick: () => upsertExpense(target) }
+      ], 5000);
+    }
+
+    // ==================== SMART OMNI-INPUT PARSER ====================
+    function parseSingleEntry(raw) {
+      let text = normalizeDigits(raw).trim();
       if (!text) return null;
-      text = text.replace(/[٠-٩]/g, d => '٠١٢٣٤٥٦٧٨٩'.indexOf(d));
 
       let urgent = false;
-      if (text.includes('!') || /ضروري|مستعجل/.test(text)) {
+      if (text.includes('!') || text.includes('مستعجل')) {
         urgent = true;
-        text = text.replace(/!|ضروري|مستعجل/g, ' ').trim();
+        text = text.replace(/!/g, '').replace(/مستعجل/g, '').trim();
       }
 
-      let qty = 1;
+      const units = ['كيلو', 'حبة', 'علبة', 'كرتون', 'ربطة', 'لتر', 'كيس'];
       let unit = 'حبة';
-      const unitPattern = UNIT_WORDS.join('|');
-      const qtyUnitRegex = new RegExp(`(\\d+)\\s*(${unitPattern})?`);
-      const match = text.match(qtyUnitRegex);
-      if (match) {
-        qty = Math.max(1, parseInt(match[1], 10));
-        if (match[2]) unit = normalizeUnit(match[2]);
-        text = text.replace(match[0], ' ').replace(/\s+/g, ' ').trim();
-      } else {
-        for (const uw of UNIT_WORDS) {
-          const rx = new RegExp(`(^|\\s)${uw}(\\s|$)`);
-          if (rx.test(text)) {
-            unit = normalizeUnit(uw);
-            text = text.replace(rx, ' ').trim();
-            break;
-          }
+      let qty = 1;
+
+      // Match number + optional unit anywhere
+      const numMatch = text.match(/\b(\d+(?:\.\d+)?)\b/);
+      if (numMatch) {
+        qty = Math.max(1, Math.round(parseFloat(numMatch[1])));
+        text = text.replace(numMatch[0], ' ').trim();
+      }
+
+      for (const u of units) {
+        if (text.includes(u)) {
+          unit = u;
+          text = text.replace(u, ' ').trim();
+          break;
         }
       }
 
+      text = text.replace(/\s+/g, ' ').trim();
       if (!text) return null;
-      return { name: text, qty, unit, urgent, category: detectCategory(text) };
+
+      return { name: text, qty, unit, urgent, cat: guessCategory(text) };
     }
 
-    // ==================== CRUD WITH SMART DUPLICATE PREVENTION ====================
-    async function addOrIncrementItem(parsed) {
-      if (!parsed || !parsed.name) return { action: 'none' };
-      const cleanName = parsed.name.trim();
-
-      const existing = state.items.find(i => !i.bought && i.name.trim().toLowerCase() === cleanName.toLowerCase());
+    async function addParsedItem(parsed) {
+      const existing = state.items.find(i => !i.bought && i.name.trim() === parsed.name.trim());
       if (existing) {
-        const newQty = (existing.qty || 1) + (parsed.qty || 1);
-        await updateItem(existing.id, { qty: newQty, urgent: existing.urgent || !!parsed.urgent });
-        return { action: 'incremented', name: existing.name, qty: newQty };
-      }
-
-      const now = Date.now();
-      const payload = {
-        name: cleanName,
-        qty: parsed.qty || 1,
-        unit: parsed.unit || 'حبة',
-        category: parsed.category || parsed.dept || detectCategory(cleanName),
-        urgent: !!parsed.urgent,
-        bought: false,
-        addedBy: state.role,
-        boughtBy: '',
-        note: (parsed.note || '').trim(),
-        createdAtMs: now,
-        updatedAtMs: now
-      };
-
-      if (isCloudReady && db) {
-        await addDoc(collection(db, 'households', state.pin, 'items'), {
-          ...payload,
-          createdAt: serverTimestamp(),
-          updatedAt: serverTimestamp()
-        });
+        const updated = {
+          ...existing,
+          qty: (existing.qty || 1) + (parsed.qty || 1),
+          urgent: existing.urgent || parsed.urgent
+        };
+        await upsertItem(updated);
+        showToast(`تمت زيادة كمية "${existing.name}" إلى ${updated.qty}`);
       } else {
-        payload.id = 'loc-' + now + '-' + Math.random().toString(36).slice(2, 6);
-        state.items.unshift(payload);
-        lsSet(LS_KEYS.items(state.pin), state.items);
-        renderAll();
-      }
-      return { action: 'added', name: cleanName, category: payload.category };
-    }
-
-    async function updateItem(id, patch) {
-      const now = Date.now();
-      if (isCloudReady && db) {
-        await updateDoc(doc(db, 'households', state.pin, 'items', id), {
-          ...patch,
-          updatedAtMs: now,
-          updatedAt: serverTimestamp()
-        });
-      } else {
-        const idx = state.items.findIndex(i => i.id === id);
-        if (idx !== -1) {
-          state.items[idx] = { ...state.items[idx], ...patch, updatedAtMs: now };
-          lsSet(LS_KEYS.items(state.pin), state.items);
-          renderAll();
-        }
+        const item = {
+          id: makeId(),
+          name: parsed.name,
+          qty: parsed.qty || 1,
+          unit: parsed.unit || 'حبة',
+          cat: parsed.cat || guessCategory(parsed.name),
+          urgent: !!parsed.urgent,
+          price: 0,
+          note: '',
+          bought: false,
+          addedBy: state.role,
+          boughtBy: '',
+          createdAt: Date.now()
+        };
+        await upsertItem(item);
+        bumpStat(item.name);
       }
     }
 
-    async function deleteItem(id) {
-      const backup = state.items.find(i => i.id === id);
-      if (isCloudReady && db) {
-        await deleteDoc(doc(db, 'households', state.pin, 'items', id));
-      } else {
-        state.items = state.items.filter(i => i.id !== id);
-        lsSet(LS_KEYS.items(state.pin), state.items);
-        renderAll();
-      }
-      if (backup) {
-        showUndoToast(`تم حذف "${backup.name}"`, () => addOrIncrementItem(backup));
-      }
-    }
-
-    // ==================== OMNI-INPUT & AUTOCOMPLETE ====================
-    window.handleOmniInput = function() {
-      const val = document.getElementById('omni-input').value.trim();
-      const dd = document.getElementById('autocomplete-dropdown');
-      if (!val || /[،,+\n]/.test(val)) {
-        dd.classList.add('hidden');
-        return;
-      }
-
-      const lower = val.toLowerCase();
-      const allCatalog = [...state.customEssentials, ...BUILTIN_CATALOG];
-      const matches = allCatalog.filter(c => c.name.toLowerCase().includes(lower)).slice(0, 5);
-
-      if (matches.length === 0) {
-        dd.classList.add('hidden');
-        return;
-      }
-
-      dd.innerHTML = matches.map(m => {
-        const dept = DEPARTMENTS.find(d => d.id === (m.dept || m.category)) || DEPARTMENTS[9];
-        return `
-          <button type="button" onclick="pickAutocomplete('${escapeHTML(m.name)}', '${dept.id}')"
-            class="w-full px-4 py-3 flex items-center justify-between text-right hover:bg-black/5 transition">
-            <span class="flex items-center gap-2.5 text-sm font-extrabold">
-              <span>${dept.icon}</span>
-              <span>${escapeHTML(m.name)}</span>
-            </span>
-            <span class="text-[11px] font-bold text-sec">${dept.name}</span>
-          </button>
-        `;
-      }).join('');
-      dd.classList.remove('hidden');
-    };
-
-    window.pickAutocomplete = async function(name, category) {
-      document.getElementById('omni-input').value = '';
-      document.getElementById('autocomplete-dropdown').classList.add('hidden');
-      const res = await addOrIncrementItem({ name, category, qty: 1, unit: 'حبة', urgent: false });
-      if (res.action === 'incremented') {
-        showToast(`موجود بالقائمة! زادت كمية "${res.name}" إلى ${res.qty}`);
-      } else {
-        showToast(`أُضيف "${res.name}" ✓`);
-      }
-    };
-
-    window.submitOmniInput = async function() {
+    async function submitOmniInput() {
       const input = document.getElementById('omni-input');
       const raw = input.value.trim();
-      document.getElementById('autocomplete-dropdown').classList.add('hidden');
       if (!raw) return;
+      const parts = raw.split(/[،,]+/).map(s => s.trim()).filter(Boolean);
+      for (const p of parts) {
+        const parsed = parseSingleEntry(p);
+        if (parsed) await addParsedItem(parsed);
+      }
       input.value = '';
-
-      const parts = raw.split(/[،,+\n]/).map(s => s.trim()).filter(Boolean);
-      let addedCount = 0;
-      let lastRes = null;
-
-      for (const part of parts) {
-        const parsed = parseArabicEntry(part);
-        if (parsed) {
-          lastRes = await addOrIncrementItem(parsed);
-          addedCount++;
-        }
-      }
-
-      if (addedCount > 1) {
-        showToast(`تمت إضافة ${addedCount} أغراض وتصنيفها تلقائياً ✨`);
-      } else if (lastRes) {
-        if (lastRes.action === 'incremented') {
-          showToast(`موجود بالقائمة! زادت كمية "${lastRes.name}" إلى ${lastRes.qty}`);
-        } else {
-          const dept = DEPARTMENTS.find(d => d.id === lastRes.category) || DEPARTMENTS[9];
-          showToast(`أُضيف "${lastRes.name}" في ${dept.icon} ${dept.name}`);
-        }
-      }
-    };
-
-    // ==================== SHOPPING MODE + WAKE LOCK ====================
-    window.toggleShoppingMode = async function() {
-      state.shoppingMode = !state.shoppingMode;
-      const btn = document.getElementById('shopping-mode-btn');
-      const omni = document.getElementById('omni-input-wrapper');
-
-      if (state.shoppingMode) {
-        if (state.activeTab !== 'list') switchTab('list');
-        btn.className = 'h-10 px-2.5 rounded-2xl accent-bg flex items-center gap-1 text-xs font-extrabold shadow-md transition active:scale-95';
-        omni.classList.add('hidden');
-        try {
-          if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen');
-        } catch (e) {}
-        showToast('🛒 وضع التسوق مفعل — الشاشة ستبقى مضاءة');
-      } else {
-        btn.className = 'h-10 px-2.5 rounded-2xl elevated border border-[var(--border)] flex items-center gap-1 text-xs font-extrabold transition active:scale-95';
-        omni.classList.remove('hidden');
-        if (wakeLock) {
-          try { await wakeLock.release(); } catch (e) {}
-          wakeLock = null;
-        }
-      }
-      renderList();
-      lucide.createIcons();
-    };
-
-    // ==================== ITEM ACTIONS ====================
-    window.checkOffItem = async function(id) {
-      const item = state.items.find(i => i.id === id);
-      if (!item) return;
-
-      playChime();
-      if (navigator.vibrate) navigator.vibrate(25);
-
-      state.freqMap[item.name] = (state.freqMap[item.name] || 0) + 1;
-      syncMetaToCloud();
-
-      await updateItem(id, { bought: true, boughtBy: state.role });
-
-      showUndoToast(`تم شراء "${item.name}" ✓`, async () => {
-        await updateItem(id, { bought: false, boughtBy: '' });
-      });
-    };
-
-    window.restoreItem = async function(id) {
-      await updateItem(id, { bought: false, boughtBy: '' });
-      showToast('تمت إعادة الغرض للقائمة ✓');
-    };
-
-    window.stepItemQty = async function(id, delta) {
-      const item = state.items.find(i => i.id === id);
-      if (!item) return;
-      await updateItem(id, { qty: Math.max(1, (item.qty || 1) + delta) });
-    };
-
-    window.toggleItemUrgent = async function(id) {
-      const item = state.items.find(i => i.id === id);
-      if (!item) return;
-      await updateItem(id, { urgent: !item.urgent });
-    };
-
-    // ==================== RENDERING ====================
-    function renderAll() {
-      renderBadgesAndProgress();
-      renderList();
-      renderEssentials();
-      renderPurchased();
-      lucide.createIcons();
+      document.getElementById('autocomplete-box').classList.add('hidden');
     }
 
-    function renderBadgesAndProgress() {
-      const active = state.items.filter(i => !i.bought);
+    function updateAutocomplete() {
+      const input = document.getElementById('omni-input');
+      const box = document.getElementById('autocomplete-box');
+      const q = input.value.trim();
+      if (!q || q.includes('،') || q.includes(',')) {
+        box.classList.add('hidden');
+        return;
+      }
+      const matches = ALL_ESSENTIALS.filter(e => e.name.includes(q)).slice(0, 5);
+      if (!matches.length) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.innerHTML = matches.map(m => `
+        <button type="button" data-action="pick-autocomplete" data-name="${escapeHtml(m.name)}"
+          class="w-full px-4 py-3 flex items-center justify-between text-right hover:bg-emerald-500/10 text-sm font-bold">
+          <span>${m.icon} ${escapeHtml(m.name)}</span>
+          <span class="text-xs text-emerald-600 font-extrabold">+ إضافة</span>
+        </button>
+      `).join('');
+      box.classList.remove('hidden');
+    }
+
+    // ==================== VOICE INPUT ====================
+    function startVoiceInput() {
+      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        showToast('الإدخال الصوتي غير مدعوم في هذا المتصفح');
+        return;
+      }
+      try {
+        const btn = document.getElementById('voice-btn');
+        const rec = new SR();
+        rec.lang = 'ar-BH';
+        rec.interimResults = false;
+        btn.classList.add('mic-listening');
+        rec.onresult = (ev) => {
+          const transcript = ev.results[0][0].transcript;
+          document.getElementById('omni-input').value = transcript;
+          submitOmniInput();
+        };
+        rec.onerror = () => showToast('تعذر التقاط الصوت، حاول مرة أخرى');
+        rec.onend = () => btn.classList.remove('mic-listening');
+        rec.start();
+      } catch (e) {
+        showToast('تعذر تشغيل الميكروفون');
+      }
+    }
+
+    // ==================== RENDER: HEADER & TABS ====================
+    function renderHeader() {
+      document.getElementById('header-pin-label').textContent = `رمز البيت: ${state.pin}`;
+      document.getElementById('settings-pin-val').textContent = state.pin;
+      const dot = document.getElementById('header-role-dot');
+      const nameEl = document.getElementById('header-role-name');
+      if (state.role === 'هدى') {
+        dot.textContent = 'هـ';
+        dot.className = 'w-6 h-6 rounded-full bg-pink-500 text-white text-[11px] font-black flex items-center justify-center';
+        nameEl.textContent = 'هدى';
+      } else {
+        dot.textContent = 'ب';
+        dot.className = 'w-6 h-6 rounded-full bg-emerald-500 text-white text-[11px] font-black flex items-center justify-center';
+        nameEl.textContent = 'باقر';
+      }
+    }
+
+    function switchTab(tab) {
+      state.tab = tab;
+      ['list', 'essentials', 'expenses'].forEach(t => {
+        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
+        const btn = document.getElementById(`nav-btn-${t}`);
+        if (t === tab) {
+          btn.classList.add('text-emerald-600', 'font-black');
+          btn.classList.remove('text-sec', 'font-bold');
+        } else {
+          btn.classList.remove('text-emerald-600', 'font-black');
+          btn.classList.add('text-sec', 'font-bold');
+        }
+      });
+      if (tab === 'essentials') renderEssentials();
+      if (tab === 'expenses') renderExpenses();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    // ==================== RENDER: TAB 1 (SHOPPING LIST) ====================
+    function renderList() {
+      const unbought = state.items.filter(i => !i.bought);
       const bought = state.items.filter(i => i.bought);
       const total = state.items.length;
 
-      const listBadge = document.getElementById('nav-list-badge');
-      listBadge.textContent = active.length;
-      listBadge.classList.toggle('hidden', active.length === 0);
+      // Nav badge
+      const badge = document.getElementById('nav-badge-list');
+      if (unbought.length > 0) {
+        badge.textContent = unbought.length;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
 
-      const purBadge = document.getElementById('nav-purchased-badge');
-      purBadge.textContent = bought.length;
-      purBadge.classList.toggle('hidden', bought.length === 0);
-
-      const progWrap = document.getElementById('progress-wrapper');
-      if (total > 0 && state.activeTab === 'list') {
-        progWrap.classList.remove('hidden');
+      // Progress Card
+      const progCard = document.getElementById('list-progress-card');
+      if (total > 0) {
+        progCard.classList.remove('hidden');
         const pct = Math.round((bought.length / total) * 100);
-        document.getElementById('progress-label').textContent = `تم شراء ${bought.length} من ${total}`;
+        document.getElementById('progress-text').textContent = `تم شراء ${bought.length} من ${total} (المتبقي ${unbought.length})`;
         document.getElementById('progress-pct').textContent = `${pct}%`;
-        document.getElementById('progress-fill').style.width = `${pct}%`;
+        document.getElementById('progress-bar').style.width = `${pct}%`;
 
-        if (pct === 100 && total > 0 && state.lastCelebratedTotal !== total) {
-          state.lastCelebratedTotal = total;
-          triggerConfetti();
-          showToast('🎉 ممتاز! اكتملت جميع مشتريات البيت');
-        } else if (pct < 100) {
-          state.lastCelebratedTotal = 0;
+        const estSum = state.items.reduce((s, i) => s + (Number(i.price) || 0), 0);
+        const estEl = document.getElementById('list-est-total');
+        if (estSum > 0) {
+          estEl.textContent = formatBHD(estSum);
+          estEl.classList.remove('hidden');
+        } else {
+          estEl.classList.add('hidden');
         }
       } else {
-        progWrap.classList.add('hidden');
+        progCard.classList.add('hidden');
       }
-    }
 
-    function renderList() {
-      const active = state.items.filter(i => !i.bought);
-      const urgent = active.filter(i => i.urgent);
-      const regular = active.filter(i => !i.urgent);
+      // Filter Chips
+      const activeCats = [...new Set(unbought.map(i => i.cat))];
+      const hasUrgent = unbought.some(i => i.urgent);
+      const chips = [
+        { id: 'all', label: `الكل (${unbought.length})` },
+        ...(hasUrgent ? [{ id: 'urgent', label: '⚡ مستعجل' }] : []),
+        ...activeCats.map(cid => {
+          const c = getCat(cid);
+          return { id: cid, label: `${c.icon} ${c.name}` };
+        })
+      ];
+      document.getElementById('list-filter-chips').innerHTML = chips.map(ch => `
+        <button type="button" data-action="set-list-filter" data-filter="${ch.id}"
+          class="min-h-[36px] px-3 rounded-full text-xs font-extrabold whitespace-nowrap transition ${state.listFilter === ch.id ? 'accent-bg shadow-sm' : 'surface text-sec'}">
+          ${ch.label}
+        </button>
+      `).join('');
 
-      document.getElementById('empty-list-state').classList.toggle('hidden', active.length > 0);
+      // Filtered Unbought Items
+      let filtered = unbought;
+      if (state.listFilter === 'urgent') filtered = unbought.filter(i => i.urgent);
+      else if (state.listFilter !== 'all') filtered = unbought.filter(i => i.cat === state.listFilter);
 
-      const urgSec = document.getElementById('urgent-section');
-      if (urgent.length > 0) {
-        urgSec.classList.remove('hidden');
-        document.getElementById('urgent-count').textContent = urgent.length;
-        document.getElementById('urgent-list').innerHTML = urgent.map(renderActiveItemRow).join('');
+      const container = document.getElementById('active-items-container');
+      const emptyEl = document.getElementById('list-empty-state');
+
+      if (total === 0) {
+        container.innerHTML = '';
+        emptyEl.classList.remove('hidden');
       } else {
-        urgSec.classList.add('hidden');
+        emptyEl.classList.add('hidden');
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="surface rounded-2xl p-6 text-center text-xs font-bold text-sec">🎉 جميع الأغراض في هذا القسم تم شراؤها!</div>`;
+        } else {
+          // Group by category
+          const groups = {};
+          filtered.forEach(item => {
+            const cid = item.cat || 'other';
+            if (!groups[cid]) groups[cid] = [];
+            groups[cid].push(item);
+          });
+
+          container.innerHTML = CATEGORIES.filter(c => groups[c.id]).map(c => {
+            const list = groups[c.id].sort((a, b) => (b.urgent ? 1 : 0) - (a.urgent ? 1 : 0));
+            return `
+              <div class="space-y-2">
+                <div class="flex items-center justify-between px-1">
+                  <h3 class="text-xs font-black text-sec flex items-center gap-1.5">
+                    <span>${c.icon}</span><span>${c.name}</span>
+                  </h3>
+                  <span class="text-[11px] font-black text-sec tabular-nums">${list.length}</span>
+                </div>
+                <div class="space-y-2">
+                  ${list.map(renderItemRow).join('')}
+                </div>
+              </div>
+            `;
+          }).join('');
+        }
       }
 
-      const deptContainer = document.getElementById('departments-list');
-      let html = '';
-      for (const dept of DEPARTMENTS) {
-        const items = regular.filter(i => (i.category || i.dept || 'other') === dept.id);
-        if (items.length === 0) continue;
-        const collapsed = !!state.collapsedDepts[dept.id];
-        html += `
-          <div class="space-y-2">
-            <button type="button" onclick="toggleDeptCollapse('${dept.id}')" class="w-full flex items-center justify-between px-1 py-1">
-              <span class="flex items-center gap-2">
-                <span class="text-base">${dept.icon}</span>
-                <span class="text-xs font-black">${dept.name}</span>
-                <span class="text-[11px] font-extrabold px-2 py-0.5 rounded-full elevated text-sec tabular-nums">${items.length}</span>
-              </span>
-              <i data-lucide="chevron-down" class="w-4 h-4 text-sec transition-transform ${collapsed ? 'rotate-90' : ''}"></i>
-            </button>
-            <div class="${collapsed ? 'hidden' : 'space-y-2'}">
-              ${items.map(renderActiveItemRow).join('')}
+      // Bought Section
+      const boughtSec = document.getElementById('bought-section');
+      if (bought.length > 0) {
+        boughtSec.classList.remove('hidden');
+        document.getElementById('bought-count-badge').textContent = bought.length;
+        document.getElementById('bought-chevron').textContent = state.boughtCollapsed ? '◂' : '▾';
+        const boughtListEl = document.getElementById('bought-items-list');
+        boughtListEl.classList.toggle('hidden', state.boughtCollapsed);
+        boughtListEl.innerHTML = bought.map(item => `
+          <div class="elevated rounded-2xl p-2.5 flex items-center gap-2.5 opacity-80">
+            <button type="button" data-action="toggle-bought" data-id="${item.id}" aria-label="إلغاء الشراء"
+              class="w-9 h-9 rounded-full accent-bg flex items-center justify-center text-sm font-black shrink-0">✓</button>
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-bold line-through truncate">${escapeHtml(item.name)}</div>
+              <div class="text-[11px] text-sec font-semibold flex items-center gap-2 flex-wrap">
+                <span>${item.qty || 1} ${escapeHtml(item.unit || 'حبة')}</span>
+                <span>• ${genderBought(item.boughtBy || state.role)}</span>
+                ${Number(item.price) > 0 ? `<span class="text-emerald-600 font-black tabular-nums">• ${formatBHD(item.price)}</span>` : ''}
+              </div>
             </div>
+            <button type="button" data-action="open-edit-item" data-id="${item.id}" aria-label="تعديل السعر"
+              class="w-9 h-9 rounded-xl surface flex items-center justify-center text-xs shrink-0">💰</button>
+            <button type="button" data-action="delete-item" data-id="${item.id}" aria-label="حذف"
+              class="w-9 h-9 rounded-xl bg-rose-500/12 text-rose-500 flex items-center justify-center text-xs shrink-0">🗑️</button>
           </div>
-        `;
+        `).join('');
+      } else {
+        boughtSec.classList.add('hidden');
       }
-      deptContainer.innerHTML = html;
-      lucide.createIcons();
     }
 
-    function renderActiveItemRow(item) {
-      const isHuda = item.addedBy === 'هدى';
-      const whoAdded = isHuda ? 'أضافتها: هدى' : 'أضافها: باقر';
-      const whoDot = isHuda ? 'bg-rose-500' : 'bg-emerald-500';
-      const cardCls = item.urgent ? 'urgent-card' : 'surface';
-
-      if (state.shoppingMode) {
-        return `
-          <button type="button" onclick="checkOffItem('${item.id}')"
-            class="w-full ${cardCls} rounded-2xl p-4 min-h-[60px] flex items-center gap-3.5 text-right active:scale-[0.98] transition">
-            <span class="w-8 h-8 rounded-xl border-2 ${item.urgent ? 'border-rose-400' : 'border-emerald-500'} flex items-center justify-center shrink-0"></span>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center gap-2">
-                <span class="text-base font-black truncate">${escapeHTML(item.name)}</span>
-                ${item.urgent ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded-md bg-rose-500/15 text-rose-500">مستعجل</span>' : ''}
-              </div>
-              ${item.note ? `<p class="text-xs text-sec mt-0.5 truncate">${escapeHTML(item.note)}</p>` : ''}
-            </div>
-            <span class="px-3 py-1.5 rounded-xl elevated text-sm font-black tabular-nums shrink-0">${item.qty} ${item.unit}</span>
-          </button>
-        `;
-      }
-
+    function renderItemRow(item) {
+      const addedBadgeColor = item.addedBy === 'هدى' ? 'text-pink-600 dark:text-pink-400' : 'text-emerald-600 dark:text-emerald-400';
       return `
-        <div class="${cardCls} rounded-2xl p-2.5 flex items-center gap-2.5">
-          <button type="button" onclick="checkOffItem('${item.id}')" aria-label="تم الشراء"
-            class="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 active:scale-90 transition">
-            <span class="w-6 h-6 rounded-lg border-2 ${item.urgent ? 'border-rose-400' : 'border-slate-300 dark:border-slate-600'} block"></span>
+        <div class="item-row-card ${item.urgent ? 'urgent-card' : 'surface'} rounded-2xl p-3 flex items-center gap-2.5 transition">
+          <button type="button" data-action="toggle-bought" data-id="${item.id}" aria-label="تحديد كمشتراة"
+            class="w-11 h-11 rounded-full border-2 border-emerald-500/70 flex items-center justify-center shrink-0 active:scale-90 transition hover:bg-emerald-500/10">
+            <span class="w-3 h-3 rounded-full bg-transparent"></span>
           </button>
 
-          <div onclick="openEditModal('${item.id}')" class="flex-1 min-w-0 py-1 cursor-pointer">
-            <div class="flex items-center gap-1.5">
-              <span class="text-[15px] font-extrabold truncate">${escapeHTML(item.name)}</span>
-              ${item.unit !== 'حبة' ? `<span class="text-[11px] font-bold text-sec shrink-0">${escapeHTML(item.unit)}</span>` : ''}
+          <div class="flex-1 min-w-0" data-action="toggle-bought" data-id="${item.id}">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="item-title-text text-sm font-extrabold leading-snug">${escapeHtml(item.name)}</span>
+              <span class="px-2 py-0.5 rounded-lg elevated text-[11px] font-black tabular-nums">${item.qty || 1} ${escapeHtml(item.unit || 'حبة')}</span>
+              ${item.urgent ? `<span class="px-1.5 py-0.5 rounded-lg bg-rose-500/15 text-rose-500 text-[10px] font-black">⚡ مستعجل</span>` : ''}
+              ${Number(item.price) > 0 ? `<span class="px-2 py-0.5 rounded-lg accent-soft text-[11px] font-black tabular-nums">${formatBHD(item.price)}</span>` : ''}
             </div>
-            ${item.note ? `<p class="text-xs text-sec truncate mt-0.5">${escapeHTML(item.note)}</p>` : ''}
-            <p class="text-[10px] text-sec font-bold mt-0.5 flex items-center gap-1">
-              <span class="w-1.5 h-1.5 rounded-full ${whoDot} inline-block"></span>
-              <span>${whoAdded} • ${formatTimeAgo(item.createdAtMs)}</span>
-            </p>
+            <div class="text-[11px] font-bold mt-1 flex items-center gap-2 flex-wrap">
+              <span class="${addedBadgeColor}">${genderAdded(item.addedBy)}</span>
+              ${item.note ? `<span class="text-sec truncate">• ${escapeHtml(item.note)}</span>` : ''}
+            </div>
           </div>
 
-          <div class="flex items-center gap-1 elevated rounded-xl p-0.5 shrink-0">
-            <button type="button" onclick="stepItemQty('${item.id}', -1)" aria-label="إنقاص الكمية"
-              class="w-7 h-7 rounded-lg surface flex items-center justify-center font-black text-sm active:scale-90">-</button>
-            <span class="w-5 text-center text-xs font-black tabular-nums">${item.qty || 1}</span>
-            <button type="button" onclick="stepItemQty('${item.id}', 1)" aria-label="زيادة الكمية"
-              class="w-7 h-7 rounded-lg surface flex items-center justify-center font-black text-sm active:scale-90">+</button>
+          <div class="hide-in-shopping flex items-center gap-1 shrink-0">
+            <button type="button" data-action="open-edit-item" data-id="${item.id}" aria-label="السعر وتعديل"
+              class="w-10 h-10 rounded-xl elevated flex items-center justify-center text-sm active:scale-90 transition">
+              💰
+            </button>
+            <button type="button" data-action="delete-item" data-id="${item.id}" aria-label="حذف الغرض"
+              class="w-10 h-10 rounded-xl bg-rose-500/12 text-rose-500 flex items-center justify-center text-sm active:scale-90 transition">
+              🗑️
+            </button>
           </div>
-
-          <button type="button" onclick="toggleItemUrgent('${item.id}')" aria-label="تبديل مستعجل"
-            class="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 transition active:scale-90 ${item.urgent ? 'bg-rose-500/15 text-rose-500' : 'text-slate-300 dark:text-slate-600'}">
-            <i data-lucide="zap" class="w-4 h-4 ${item.urgent ? 'fill-current' : ''}"></i>
-          </button>
         </div>
       `;
     }
 
-    window.toggleDeptCollapse = function(deptId) {
-      state.collapsedDepts[deptId] = !state.collapsedDepts[deptId];
-      renderList();
-    };
-
-    // ==================== ESSENTIALS & BUNDLES ====================
-    let essSearchTimer = null;
-    window.debouncedEssentialsRender = function() {
-      clearTimeout(essSearchTimer);
-      essSearchTimer = setTimeout(renderEssentials, 140);
-    };
-
+    // ==================== RENDER: TAB 2 (120+ ESSENTIALS) ====================
     function renderEssentials() {
-      const pillsEl = document.getElementById('essentials-dept-pills');
-      const gridEl = document.getElementById('essentials-grid');
-      if (!pillsEl || !gridEl) return;
-
       const pills = [
         { id: 'all', label: 'الكل (120+)' },
-        { id: 'frequent', label: '⭐ الأكثر طلباً' },
-        ...DEPARTMENTS.map(d => ({ id: d.id, label: `${d.icon} ${d.name}` }))
+        { id: 'top', label: '⭐ الأكثر طلباً' },
+        ...CATEGORIES.map(c => ({ id: c.id, label: `${c.icon} ${c.name}` }))
       ];
+      document.getElementById('essentials-filter-pills').innerHTML = pills.map(p => `
+        <button type="button" data-action="set-ess-filter" data-filter="${p.id}"
+          class="min-h-[36px] px-3 rounded-full text-xs font-extrabold whitespace-nowrap transition ${state.essFilter === p.id ? 'accent-bg shadow-sm' : 'surface text-sec'}">
+          ${p.label}
+        </button>
+      `).join('');
 
-      pillsEl.innerHTML = pills.map(p => {
-        const active = state.essentialsDept === p.id;
-        return `
-          <button type="button" onclick="setEssentialsDept('${p.id}')"
-            class="h-9 px-3.5 rounded-full text-xs font-extrabold whitespace-nowrap transition active:scale-95 ${
-              active ? 'accent-bg shadow-sm' : 'surface text-sec'
-            }">${p.label}</button>
-        `;
-      }).join('');
-
-      const q = (document.getElementById('essentials-search')?.value || '').trim().toLowerCase();
-      const activeNames = new Set(state.items.filter(i => !i.bought).map(i => i.name.trim().toLowerCase()));
-
-      let catalog = [...state.customEssentials, ...BUILTIN_CATALOG];
-
-      if (state.essentialsDept === 'frequent') {
-        const freqKeys = Object.keys(state.freqMap).sort((a, b) => state.freqMap[b] - state.freqMap[a]);
-        if (freqKeys.length > 0) {
-          catalog = freqKeys.map(name => catalog.find(c => c.name === name) || { name, dept: detectCategory(name) });
-        } else {
-          const topNames = ['خبز عربي', 'حليب طازج', 'بيض', 'ماء شرب', 'طماط', 'خيار', 'بصل', 'دجاج طازج', 'أرز بسمتي', 'روب'];
-          catalog = catalog.filter(c => topNames.includes(c.name));
-        }
-      } else if (state.essentialsDept !== 'all') {
-        catalog = catalog.filter(c => (c.dept || c.category) === state.essentialsDept);
+      let list = ALL_ESSENTIALS;
+      if (state.essFilter === 'top') {
+        list = [...ALL_ESSENTIALS]
+          .filter(e => (state.stats[e.name] || 0) > 0)
+          .sort((a, b) => (state.stats[b.name] || 0) - (state.stats[a.name] || 0));
+        if (!list.length) list = ALL_ESSENTIALS.slice(0, 12);
+      } else if (state.essFilter !== 'all') {
+        list = ALL_ESSENTIALS.filter(e => e.cat === state.essFilter);
       }
 
-      if (q) catalog = catalog.filter(c => c.name.toLowerCase().includes(q));
+      const q = state.essSearch.trim();
+      if (q) list = list.filter(e => e.name.includes(q));
 
-      gridEl.innerHTML = catalog.map(item => {
-        const inList = activeNames.has(item.name.trim().toLowerCase());
-        const dept = DEPARTMENTS.find(d => d.id === (item.dept || item.category)) || DEPARTMENTS[9];
+      const activeNames = new Set(state.items.filter(i => !i.bought).map(i => i.name.trim()));
+
+      document.getElementById('essentials-grid').innerHTML = list.map(e => {
+        const inList = activeNames.has(e.name);
         return `
-          <button type="button" onclick="toggleEssentialInList('${escapeHTML(item.name)}', '${dept.id}')"
-            class="min-h-[60px] p-3 rounded-2xl text-right flex items-center gap-2.5 transition active:scale-95 ${
-              inList ? 'border-2 border-emerald-500 accent-soft' : 'surface'
-            }">
-            <span class="text-xl shrink-0">${dept.icon}</span>
-            <div class="flex-1 min-w-0">
-              <p class="text-xs font-extrabold truncate">${escapeHTML(item.name)}</p>
-              <p class="text-[10px] ${inList ? 'font-extrabold' : 'text-sec font-semibold'} truncate">${inList ? '✓ في القائمة' : dept.name}</p>
-            </div>
+          <button type="button" data-action="toggle-essential" data-name="${escapeHtml(e.name)}" data-cat="${e.cat}"
+            class="min-h-[54px] rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2 text-right transition active:scale-95 ${inList ? 'accent-bg shadow-sm' : 'surface'}">
+            <span class="text-xs font-extrabold truncate">${e.icon} ${escapeHtml(e.name)}</span>
+            <span class="text-sm font-black shrink-0">${inList ? '✓' : '+'}</span>
           </button>
         `;
-      }).join('');
+      }).join('') || `<div class="col-span-2 text-center py-8 text-xs font-bold text-sec">لا توجد نتائج مطابقة</div>`;
     }
 
-    window.setEssentialsDept = function(deptId) {
-      state.essentialsDept = deptId;
-      renderEssentials();
-    };
+    // ==================== RENDER: TAB 3 (EXPENSES & VALUES) ====================
+    function renderExpenses() {
+      const monthLabel = state.expShowAll
+        ? 'جميع المصروفات'
+        : `${ARABIC_MONTHS[state.expMonth]} ${state.expYear}`;
+      document.getElementById('exp-month-label').textContent = monthLabel;
+      document.getElementById('exp-toggle-all-btn').textContent = state.expShowAll ? 'عرض الشهر الحالي' : 'عرض الكل';
 
-    window.toggleEssentialInList = async function(name, category) {
-      const existing = state.items.find(i => !i.bought && i.name.trim().toLowerCase() === name.trim().toLowerCase());
-      if (existing) {
-        await deleteItem(existing.id);
-      } else {
-        await addOrIncrementItem({ name, category, qty: 1, unit: 'حبة', urgent: false });
-        playChime();
-        showToast(`أُضيف "${name}" للقائمة ✓`);
-      }
-    };
+      const filtered = state.expShowAll
+        ? state.expenses
+        : state.expenses.filter(e => {
+            if (!e.date) return false;
+            const [y, m] = e.date.split('-').map(Number);
+            return y === state.expYear && (m - 1) === state.expMonth;
+          });
 
-    window.applyBundle = async function(bundleKey) {
-      const bundle = BUNDLES[bundleKey];
-      if (!bundle) return;
-      const activeNames = new Set(state.items.filter(i => !i.bought).map(i => i.name.trim().toLowerCase()));
-      let added = 0;
-      for (const name of bundle.items) {
-        if (!activeNames.has(name.toLowerCase())) {
-          await addOrIncrementItem({ name, category: detectCategory(name), qty: 1, unit: 'حبة', urgent: false });
-          added++;
-        }
-      }
-      if (added > 0) {
-        playChime();
-        showToast(`تمت إضافة ${added} أغراض من "${bundle.title}" ✨`);
-        switchTab('list');
-      } else {
-        showToast(`جميع أغراض "${bundle.title}" موجودة بالفعل ✓`);
-      }
-    };
+      const today = todayISO();
+      let total = 0, todaySum = 0, baqerSum = 0, hudaSum = 0;
+      const byCat = {};
 
-    // ==================== PURCHASED TAB ====================
-    function renderPurchased() {
-      const bought = state.items.filter(i => i.bought).sort((a, b) => (b.updatedAtMs || 0) - (a.updatedAtMs || 0));
-      document.getElementById('empty-purchased-state').classList.toggle('hidden', bought.length > 0);
-      document.getElementById('clear-purchased-btn').classList.toggle('hidden', bought.length === 0);
+      filtered.forEach(e => {
+        const amt = Number(e.amount) || 0;
+        total += amt;
+        if (e.date === today) todaySum += amt;
+        if (e.payer === 'هدى') hudaSum += amt;
+        else baqerSum += amt;
+        const cid = e.cat || 'general';
+        byCat[cid] = (byCat[cid] || 0) + amt;
+      });
 
-      document.getElementById('purchased-list').innerHTML = bought.map(item => {
-        const isHuda = item.boughtBy === 'هدى';
-        const whoBought = isHuda ? 'اشترتها: هدى' : 'اشتراها: باقر';
-        const dept = DEPARTMENTS.find(d => d.id === (item.category || item.dept)) || DEPARTMENTS[9];
-        return `
-          <div class="surface rounded-2xl p-3 flex items-center gap-3 opacity-85">
-            <span class="w-9 h-9 rounded-xl elevated flex items-center justify-center text-lg shrink-0">${dept.icon}</span>
-            <div class="flex-1 min-w-0">
-              <p class="text-sm font-extrabold line-through text-sec truncate">${escapeHTML(item.name)} (${item.qty} ${escapeHTML(item.unit)})</p>
-              <p class="text-[11px] text-sec font-bold mt-0.5">${whoBought} • ${formatTimeAgo(item.updatedAtMs)}</p>
+      document.getElementById('exp-total-bhd').textContent = formatBHD(total);
+      document.getElementById('exp-today-bhd').textContent = formatBHD(todaySum);
+      document.getElementById('exp-count-val').textContent = filtered.length;
+      document.getElementById('exp-baqer-bhd').textContent = formatBHD(baqerSum);
+      document.getElementById('exp-huda-bhd').textContent = formatBHD(hudaSum);
+
+      // Category breakdown bars
+      const bdWrap = document.getElementById('exp-breakdown-wrap');
+      const bdList = document.getElementById('exp-breakdown-list');
+      const catEntries = Object.entries(byCat).sort((a, b) => b[1] - a[1]).slice(0, 5);
+      if (catEntries.length > 0 && total > 0) {
+        bdWrap.classList.remove('hidden');
+        bdList.innerHTML = catEntries.map(([cid, val]) => {
+          const c = getExpCat(cid);
+          const pct = Math.round((val / total) * 100);
+          return `
+            <div class="space-y-1">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span>${c.icon} ${c.name}</span>
+                <span class="tabular-nums">${formatBHD(val)} <span class="text-sec">(${pct}%)</span></span>
+              </div>
+              <div class="w-full h-2 rounded-full elevated overflow-hidden">
+                <div class="h-full accent-bg rounded-full" style="width: ${pct}%"></div>
+              </div>
             </div>
-            <button type="button" onclick="restoreItem('${item.id}')"
-              class="h-9 px-3 rounded-xl accent-soft text-xs font-extrabold shrink-0 active:scale-95 transition">
-              إعادة
-            </button>
-          </div>
-        `;
-      }).join('');
+          `;
+        }).join('');
+      } else {
+        bdWrap.classList.add('hidden');
+      }
+
+      // History list
+      const listEl = document.getElementById('expenses-list');
+      const emptyEl = document.getElementById('expenses-empty-state');
+      if (!filtered.length) {
+        listEl.innerHTML = '';
+        emptyEl.classList.remove('hidden');
+      } else {
+        emptyEl.classList.add('hidden');
+        listEl.innerHTML = filtered.map(e => {
+          const c = getExpCat(e.cat);
+          const payerCls = e.payer === 'هدى' ? 'text-pink-600 dark:text-pink-400' : 'text-emerald-600 dark:text-emerald-400';
+          return `
+            <div class="surface rounded-2xl p-3 flex items-center gap-2.5">
+              <div class="w-11 h-11 rounded-2xl elevated flex items-center justify-center text-xl shrink-0">${c.icon}</div>
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-sm font-extrabold truncate">${escapeHtml(e.title)}</span>
+                  <span class="text-sm font-black tabular-nums text-emerald-600 dark:text-emerald-400 shrink-0">${formatBHD(e.amount)}</span>
+                </div>
+                <div class="text-[11px] font-bold mt-0.5 flex items-center gap-2 flex-wrap">
+                  <span class="text-sec tabular-nums">${escapeHtml(e.date || '')}</span>
+                  <span class="${payerCls}">• ${genderPaid(e.payer)}</span>
+                  ${e.note ? `<span class="text-sec truncate">• ${escapeHtml(e.note)}</span>` : ''}
+                </div>
+              </div>
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-action="edit-expense" data-id="${e.id}" aria-label="تعديل المصروف"
+                  class="w-9 h-9 rounded-xl elevated flex items-center justify-center text-xs active:scale-90">✏️</button>
+                <button type="button" data-action="delete-expense" data-id="${e.id}" aria-label="حذف المصروف"
+                  class="w-9 h-9 rounded-xl bg-rose-500/12 text-rose-500 flex items-center justify-center text-xs active:scale-90">🗑️</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
     }
 
-    window.confirmClearPurchased = function() {
-      const bought = state.items.filter(i => i.bought);
-      if (bought.length === 0) return;
-      document.getElementById('confirm-title').textContent = 'تصفية المشتريات';
-      document.getElementById('confirm-desc').textContent = `سيتم حذف ${bought.length} أغراض مشتراة من السجل.`;
-      document.getElementById('confirm-modal').classList.remove('hidden');
-      document.getElementById('confirm-ok-btn').onclick = async () => {
-        closeConfirmModal();
-        for (const it of bought) {
-          if (isCloudReady && db) {
-            await deleteDoc(doc(db, 'households', state.pin, 'items', it.id));
-          } else {
-            state.items = state.items.filter(x => x.id !== it.id);
-          }
-        }
-        if (!isCloudReady) {
-          lsSet(LS_KEYS.items(state.pin), state.items);
-          renderAll();
-        }
-        showToast('تمت تصفية المشتريات ✓');
-      };
-    };
+    function renderAll() {
+      renderHeader();
+      renderList();
+      if (state.tab === 'essentials') renderEssentials();
+      if (state.tab === 'expenses') renderExpenses();
+    }
 
-    window.closeConfirmModal = function() {
-      document.getElementById('confirm-modal').classList.add('hidden');
-    };
+    // ==================== MODALS HELPERS ====================
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
 
-    // ==================== EDIT ITEM MODAL ====================
-    window.openEditModal = function(id) {
+    function openEditItemModal(id) {
       const item = state.items.find(i => i.id === id);
       if (!item) return;
-      document.getElementById('edit-id').value = item.id;
-      document.getElementById('edit-name').value = item.name;
-      document.getElementById('edit-unit').value = item.unit || 'حبة';
-      document.getElementById('edit-note').value = item.note || '';
-      state.editQty = item.qty || 1;
+      document.getElementById('edit-item-id').value = item.id;
+      document.getElementById('edit-item-name').value = item.name;
+      document.getElementById('edit-item-qty').textContent = item.qty || 1;
+      document.getElementById('edit-item-unit').value = item.unit || 'حبة';
+      document.getElementById('edit-item-cat').value = item.cat || 'other';
+      document.getElementById('edit-item-price').value = Number(item.price) > 0 ? Number(item.price).toFixed(3) : '';
+      document.getElementById('edit-item-note').value = item.note || '';
       state.editUrgent = !!item.urgent;
-
-      const deptSelect = document.getElementById('edit-dept');
-      deptSelect.innerHTML = DEPARTMENTS.map(d => `<option value="${d.id}">${d.icon} ${d.name}</option>`).join('');
-      deptSelect.value = item.category || item.dept || 'other';
-
-      updateEditModalUI();
-      document.getElementById('edit-modal').classList.remove('hidden');
-      lucide.createIcons();
-    };
-
-    window.closeEditModal = function() { document.getElementById('edit-modal').classList.add('hidden'); };
-    window.stepEditQty = function(d) {
-      state.editQty = Math.max(1, state.editQty + d);
-      document.getElementById('edit-qty-val').textContent = state.editQty;
-    };
-    window.toggleEditUrgent = function() {
-      state.editUrgent = !state.editUrgent;
-      updateEditModalUI();
-    };
-
-    function updateEditModalUI() {
-      document.getElementById('edit-qty-val').textContent = state.editQty;
-      const btn = document.getElementById('edit-urgent-btn');
-      const ind = document.getElementById('edit-urgent-indicator');
-      if (state.editUrgent) {
-        btn.className = 'w-full min-h-[54px] px-4 rounded-2xl urgent-card border-2 border-rose-500 flex items-center justify-between transition';
-        ind.className = 'w-6 h-6 rounded-full bg-rose-500 text-white flex items-center justify-center';
-        ind.innerHTML = '<i data-lucide="check" class="w-4 h-4"></i>';
-      } else {
-        btn.className = 'w-full min-h-[54px] px-4 rounded-2xl elevated border-2 border-transparent flex items-center justify-between transition';
-        ind.className = 'w-6 h-6 rounded-full border-2 border-slate-400 flex items-center justify-center';
-        ind.innerHTML = '';
-      }
-      lucide.createIcons();
+      syncEditUrgentUI();
+      openModal('edit-item-modal');
     }
 
-    window.saveEditItem = async function() {
-      const id = document.getElementById('edit-id').value;
-      const name = document.getElementById('edit-name').value.trim();
-      if (!name) return;
-      await updateItem(id, {
-        name,
-        qty: state.editQty,
-        unit: document.getElementById('edit-unit').value,
-        category: document.getElementById('edit-dept').value,
-        note: document.getElementById('edit-note').value.trim(),
-        urgent: state.editUrgent
-      });
-      closeEditModal();
-      showToast('تم حفظ التعديلات ✓');
-    };
-
-    window.deleteEditItem = async function() {
-      const id = document.getElementById('edit-id').value;
-      closeEditModal();
-      if (id) await deleteItem(id);
-    };
-
-    // ==================== CUSTOM ESSENTIAL MODAL ====================
-    window.openCustomEssentialModal = function() {
-      document.getElementById('custom-ess-name').value = '';
-      document.getElementById('custom-ess-dept').innerHTML = DEPARTMENTS.map(d => `<option value="${d.id}">${d.icon} ${d.name}</option>`).join('');
-      document.getElementById('custom-essential-modal').classList.remove('hidden');
-    };
-    window.closeCustomEssentialModal = function() { document.getElementById('custom-essential-modal').classList.add('hidden'); };
-
-    window.saveCustomEssential = async function() {
-      const name = document.getElementById('custom-ess-name').value.trim();
-      if (!name) return;
-      const dept = document.getElementById('custom-ess-dept').value;
-      state.customEssentials.unshift({ name, dept });
-      await syncMetaToCloud();
-      renderEssentials();
-      closeCustomEssentialModal();
-      showToast(`تمت إضافة "${name}" للأساسيات ✓`);
-    };
-
-    // ==================== VOICE INPUT (ARABIC) ====================
-    let recognition = null;
-    window.startVoiceInput = function() {
-      const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        showToast('المتصفح لا يدعم الإدخال الصوتي حالياً', 'error');
-        return;
+    function syncEditUrgentUI() {
+      const btn = document.getElementById('edit-item-urgent-btn');
+      const chk = document.getElementById('edit-item-urgent-check');
+      if (state.editUrgent) {
+        btn.classList.add('border-rose-500', 'bg-rose-500/10', 'text-rose-500');
+        chk.textContent = '✓';
+        chk.className = 'w-6 h-6 rounded-full bg-rose-500 text-white flex items-center justify-center text-xs font-black';
+      } else {
+        btn.classList.remove('border-rose-500', 'bg-rose-500/10', 'text-rose-500');
+        chk.textContent = '';
+        chk.className = 'w-6 h-6 rounded-full border-2 border-slate-400 flex items-center justify-center text-xs';
       }
-      const btn = document.getElementById('voice-btn');
-      if (recognition) { recognition.stop(); return; }
+    }
 
-      recognition = new SR();
-      recognition.lang = 'ar-BH';
-      recognition.interimResults = false;
+    function openExpenseModal(prefill = null) {
+      const isEdit = prefill && prefill.id;
+      document.getElementById('expense-modal-title').textContent = isEdit ? 'تعديل المصروف' : 'إضافة مصروف جديد';
+      document.getElementById('exp-edit-id').value = isEdit ? prefill.id : '';
+      document.getElementById('exp-title-input').value = prefill?.title || '';
+      document.getElementById('exp-amount-input').value = prefill?.amount ? Number(prefill.amount).toFixed(3) : '';
+      document.getElementById('exp-date-input').value = prefill?.date || todayISO();
+      document.getElementById('exp-cat-input').value = prefill?.cat || 'general';
+      document.getElementById('exp-note-input').value = prefill?.note || '';
+      state.expPayer = prefill?.payer || state.role;
+      syncExpPayerUI();
+      openModal('expense-modal');
+    }
 
-      recognition.onstart = () => {
-        btn.classList.add('voice-active', 'bg-rose-500', 'text-white');
-        showToast('🎤 تحدث الآن... (مثال: طماط 2 كيلو)');
-      };
-      recognition.onresult = (e) => {
-        const text = e.results[0][0].transcript.trim();
-        if (text) {
-          document.getElementById('omni-input').value = text;
-          submitOmniInput();
-        }
-      };
-      recognition.onerror = () => { showToast('لم ألتقط الصوت بوضوح، جرب مجدداً', 'error'); };
-      recognition.onend = () => {
-        btn.classList.remove('voice-active', 'bg-rose-500', 'text-white');
-        recognition = null;
-      };
-      try { recognition.start(); } catch (e) { recognition = null; }
-    };
+    function syncExpPayerUI() {
+      const bBtn = document.getElementById('exp-payer-baqer');
+      const hBtn = document.getElementById('exp-payer-huda');
+      if (state.expPayer === 'هدى') {
+        hBtn.className = 'rounded-xl border-2 border-pink-500 bg-pink-500/12 text-pink-600 dark:text-pink-400 font-extrabold text-xs';
+        bBtn.className = 'rounded-xl border-2 border-transparent elevated font-extrabold text-xs';
+      } else {
+        bBtn.className = 'rounded-xl border-2 border-emerald-500 bg-emerald-500/12 text-emerald-700 dark:text-emerald-300 font-extrabold text-xs';
+        hBtn.className = 'rounded-xl border-2 border-transparent elevated font-extrabold text-xs';
+      }
+    }
 
-    // ==================== NAVIGATION & SETTINGS ====================
-    window.switchTab = function(tab) {
-      state.activeTab = tab;
-      ['list', 'essentials', 'purchased'].forEach(t => {
-        document.getElementById(`tab-${t}`).classList.toggle('hidden', t !== tab);
-        const nav = document.getElementById(`nav-${t}`);
-        if (t === tab) {
-          nav.classList.add('text-emerald-600', 'font-extrabold');
-          nav.classList.remove('text-sec', 'font-bold');
-        } else {
-          nav.classList.remove('text-emerald-600', 'font-extrabold');
-          nav.classList.add('text-sec', 'font-bold');
-        }
-      });
-      renderBadgesAndProgress();
-      lucide.createIcons();
-    };
+    function askConfirm(title, desc, callback) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-desc').textContent = desc;
+      state.confirmCallback = callback;
+      openModal('confirm-modal');
+    }
 
-    window.openSettingsModal = function() {
-      document.getElementById('settings-modal').classList.remove('hidden');
-      lucide.createIcons();
-    };
-    window.closeSettingsModal = function() { document.getElementById('settings-modal').classList.add('hidden'); };
-
-    window.setTheme = function(theme) {
+    // ==================== THEMES & SHOPPING MODE ====================
+    function applyTheme(theme) {
       state.theme = theme;
+      LS.set('sb_theme', theme);
       document.body.setAttribute('data-theme', theme);
-      const themeColors = { light: '#059669', dark: '#000000', navy: '#060f1e' };
-      const meta = document.getElementById('themeColorMeta');
-      if (meta) meta.setAttribute('content', themeColors[theme] || '#059669');
+      const colors = { light: '#059669', dark: '#090b0d', navy: '#060f1e' };
+      document.getElementById('themeColorMeta').setAttribute('content', colors[theme] || '#059669');
       ['light', 'dark', 'navy'].forEach(t => {
-        const el = document.getElementById(`theme-${t}`);
-        if (!el) return;
-        el.classList.toggle('border-emerald-500', t === theme);
-        el.classList.toggle('border-transparent', t !== theme);
+        const el = document.getElementById(`theme-btn-${t}`);
+        if (el) el.classList.toggle('border-emerald-500', t === theme);
       });
-      savePrefs();
-    };
+    }
 
-    window.toggleSound = function() {
-      state.soundEnabled = !state.soundEnabled;
-      document.getElementById('sound-status-pill').textContent = state.soundEnabled ? 'مفعل' : 'صامت';
-      savePrefs();
-      if (state.soundEnabled) playChime();
-    };
+    async function toggleShoppingMode() {
+      state.shoppingMode = !state.shoppingMode;
+      document.body.classList.toggle('shopping-mode', state.shoppingMode);
+      document.getElementById('shopping-mode-banner').classList.toggle('hidden', !state.shoppingMode);
+      const btn = document.getElementById('shopping-mode-btn');
+      btn.classList.toggle('accent-bg', state.shoppingMode);
 
-    window.copyHousePin = function() {
-      copyText(state.pin);
-      showToast(`تم نسخ رمز البيت: ${state.pin} ✓`);
-    };
-
-    window.changeHousePin = function() {
-      closeSettingsModal();
-      if (state.unsubItems) state.unsubItems();
-      if (state.unsubMeta) state.unsubMeta();
-      document.getElementById('auth-pin-input').value = state.pin;
-      selectAuthRole(state.role);
-      document.getElementById('main-shell').classList.add('hidden');
-      document.getElementById('auth-screen').classList.remove('hidden');
-    };
-
-    window.shareToWhatsApp = function() {
-      const active = state.items.filter(i => !i.bought);
-      if (active.length === 0) { showToast('القائمة فاضية حالياً'); return; }
-      let msg = `🛒 *قائمة مشتريات البيت:*\n\n`;
-      for (const dept of DEPARTMENTS) {
-        const items = active.filter(i => (i.category || i.dept || 'other') === dept.id);
-        if (items.length === 0) continue;
-        msg += `${dept.icon} *${dept.name}:*\n`;
-        items.forEach(i => {
-          const qtyStr = (i.qty > 1 || i.unit !== 'حبة') ? ` (${i.qty} ${i.unit})` : '';
-          const urgStr = i.urgent ? ' ⚡' : '';
-          const noteStr = i.note ? ` - ${i.note}` : '';
-          msg += `▫️ ${i.name}${qtyStr}${urgStr}${noteStr}\n`;
-        });
-        msg += `\n`;
+      if (state.shoppingMode) {
+        switchTab('list');
+        try {
+          if ('wakeLock' in navigator) {
+            state.wakeLock = await navigator.wakeLock.request('screen');
+          }
+        } catch (e) {}
+      } else {
+        try {
+          if (state.wakeLock) {
+            await state.wakeLock.release();
+            state.wakeLock = null;
+          }
+        } catch (e) {}
       }
-      copyText(msg);
-      closeSettingsModal();
-      showToast('تم نسخ القائمة مرتبة وجاهزة للواتساب ✓');
-    };
+    }
 
-    // ==================== UTILITIES ====================
-    function playChime() {
-      if (!state.soundEnabled) return;
+    // ==================== WHATSAPP SHARE ====================
+    function shareText(text) {
+      const url = `https://wa.me/?text=${encodeURIComponent(text)}`;
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function copyTextFallback(text) {
       try {
-        const AC = window.AudioContext || window.webkitAudioContext;
-        const ctx = new AC();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(620, ctx.currentTime);
-        osc.frequency.exponentialRampToValueAtTime(930, ctx.currentTime + 0.11);
-        gain.gain.setValueAtTime(0.1, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.22);
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        showToast('تم النسخ بنجاح ✓');
       } catch (e) {}
     }
 
-    function triggerConfetti() {
-      const canvas = document.getElementById('confetti-canvas');
-      const ctx = canvas.getContext('2d');
-      canvas.width = window.innerWidth;
-      canvas.height = window.innerHeight;
-      const colors = ['#10b981', '#38bdf8', '#f59e0b', '#f43f5e'];
-      const parts = Array.from({ length: 55 }, () => ({
-        x: Math.random() * canvas.width,
-        y: -20 - Math.random() * 80,
-        r: 4 + Math.random() * 4,
-        vx: (Math.random() - 0.5) * 3.5,
-        vy: 3 + Math.random() * 4,
-        c: colors[Math.floor(Math.random() * colors.length)],
-        rot: Math.random() * 360
-      }));
-      let f = 0;
-      (function loop() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        parts.forEach(p => {
-          p.x += p.vx; p.y += p.vy; p.rot += 5;
-          ctx.save();
-          ctx.translate(p.x, p.y);
-          ctx.rotate(p.rot * Math.PI / 180);
-          ctx.fillStyle = p.c;
-          ctx.fillRect(-p.r, -p.r / 2, p.r * 2, p.r);
-          ctx.restore();
+    // ==================== GLOBAL EVENT DELEGATION ====================
+    document.addEventListener('click', async (e) => {
+      // Backdrop close
+      const backdropId = e.target?.dataset?.backdrop;
+      if (backdropId) {
+        closeModal(backdropId);
+        return;
+      }
+
+      const btn = e.target.closest('[data-action]');
+      if (!btn) {
+        // Close autocomplete if clicking outside
+        if (!e.target.closest('#omni-input') && !e.target.closest('#autocomplete-box')) {
+          document.getElementById('autocomplete-box')?.classList.add('hidden');
+        }
+        return;
+      }
+
+      const action = btn.dataset.action;
+
+      if (action === 'welcome-role') {
+        state.role = btn.dataset.role;
+        const bBtn = document.getElementById('welcome-role-baqer');
+        const hBtn = document.getElementById('welcome-role-huda');
+        if (state.role === 'هدى') {
+          hBtn.className = 'min-h-[78px] rounded-2xl border-2 border-pink-500 bg-pink-500/10 text-pink-600 dark:text-pink-300 flex flex-col items-center justify-center gap-1.5 font-extrabold transition active:scale-95';
+          bBtn.className = 'min-h-[78px] rounded-2xl border-2 border-transparent elevated flex flex-col items-center justify-center gap-1.5 font-extrabold transition active:scale-95';
+        } else {
+          bBtn.className = 'min-h-[78px] rounded-2xl border-2 border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 flex flex-col items-center justify-center gap-1.5 font-extrabold transition active:scale-95';
+          hBtn.className = 'min-h-[78px] rounded-2xl border-2 border-transparent elevated flex flex-col items-center justify-center gap-1.5 font-extrabold transition active:scale-95';
+        }
+      }
+
+      else if (action === 'random-pin') {
+        document.getElementById('welcome-pin-input').value = String(Math.floor(1000 + Math.random() * 9000));
+      }
+
+      else if (action === 'enter-app') {
+        const pinVal = normalizeDigits(document.getElementById('welcome-pin-input').value).replace(/\D/g, '');
+        if (pinVal.length < 4) {
+          showToast('الرجاء إدخال رمز بيت من 4 أرقام على الأقل');
+          return;
+        }
+        state.pin = pinVal;
+        LS.set('sb_pin', state.pin);
+        LS.set('sb_role', state.role);
+        document.getElementById('welcome-screen').classList.add('hidden');
+        document.getElementById('app-shell').classList.remove('hidden');
+        renderAll();
+        initFirebaseBackground();
+      }
+
+      else if (action === 'switch-tab') {
+        switchTab(btn.dataset.tab);
+      }
+
+      else if (action === 'quick-switch-role') {
+        state.role = state.role === 'باقر' ? 'هدى' : 'باقر';
+        LS.set('sb_role', state.role);
+        renderHeader();
+        showToast(`تم التبديل إلى: ${state.role}`);
+      }
+
+      else if (action === 'toggle-shopping-mode') {
+        toggleShoppingMode();
+      }
+
+      else if (action === 'open-settings') {
+        openModal('settings-modal');
+      }
+
+      else if (action === 'close-modal') {
+        closeModal(btn.dataset.modal);
+      }
+
+      else if (action === 'submit-omni') {
+        submitOmniInput();
+      }
+
+      else if (action === 'voice-input') {
+        startVoiceInput();
+      }
+
+      else if (action === 'pick-autocomplete') {
+        const name = btn.dataset.name;
+        await addParsedItem({ name, qty: 1, unit: 'حبة', urgent: false, cat: guessCategory(name) });
+        document.getElementById('omni-input').value = '';
+        document.getElementById('autocomplete-box').classList.add('hidden');
+      }
+
+      else if (action === 'set-list-filter') {
+        state.listFilter = btn.dataset.filter;
+        renderList();
+      }
+
+      else if (action === 'toggle-bought') {
+        const id = btn.dataset.id;
+        const item = state.items.find(i => i.id === id);
+        if (!item) return;
+        const nowBought = !item.bought;
+        const updated = { ...item, bought: nowBought, boughtBy: nowBought ? state.role : '' };
+        await upsertItem(updated);
+        if (nowBought) {
+          playChime();
+          const allDone = state.items.length > 0 && state.items.every(i => i.bought);
+          if (allDone) launchConfetti();
+          showToast('تم الشراء ✓', [
+            { label: '💵 إضافة السعر', onClick: () => openEditItemModal(id) },
+            { label: 'تراجع', cls: 'px-2.5 py-1 rounded-xl bg-slate-700 text-white font-bold text-xs', onClick: () => upsertItem(item) }
+          ], 4500);
+        }
+      }
+
+      else if (action === 'delete-item') {
+        await removeItemById(btn.dataset.id, true);
+      }
+
+      else if (action === 'open-edit-item') {
+        openEditItemModal(btn.dataset.id);
+      }
+
+      else if (action === 'edit-qty-step') {
+        const el = document.getElementById('edit-item-qty');
+        const next = Math.max(1, (parseInt(el.textContent, 10) || 1) + Number(btn.dataset.delta));
+        el.textContent = next;
+      }
+
+      else if (action === 'toggle-edit-urgent') {
+        state.editUrgent = !state.editUrgent;
+        syncEditUrgentUI();
+      }
+
+      else if (action === 'check-alhelli-price') {
+        const name = document.getElementById('edit-item-name').value.trim();
+        if (!name) return;
+        window.open(`https://www.google.com/search?q=site:alhelli.com+${encodeURIComponent(name)}`, '_blank', 'noopener,noreferrer');
+      }
+
+      else if (action === 'save-edit-item') {
+        const id = document.getElementById('edit-item-id').value;
+        const item = state.items.find(i => i.id === id);
+        if (!item) return;
+        const name = document.getElementById('edit-item-name').value.trim();
+        if (!name) return;
+        const updated = {
+          ...item,
+          name,
+          qty: parseInt(document.getElementById('edit-item-qty').textContent, 10) || 1,
+          unit: document.getElementById('edit-item-unit').value,
+          cat: document.getElementById('edit-item-cat').value,
+          price: parseBHD(document.getElementById('edit-item-price').value),
+          note: document.getElementById('edit-item-note').value.trim(),
+          urgent: state.editUrgent
+        };
+        await upsertItem(updated);
+        closeModal('edit-item-modal');
+        showToast('تم حفظ التعديلات ✓');
+      }
+
+      else if (action === 'delete-from-edit') {
+        const id = document.getElementById('edit-item-id').value;
+        closeModal('edit-item-modal');
+        if (id) await removeItemById(id, true);
+      }
+
+      else if (action === 'toggle-bought-collapse') {
+        state.boughtCollapsed = !state.boughtCollapsed;
+        renderList();
+      }
+
+      else if (action === 'open-transfer-expense') {
+        const bought = state.items.filter(i => i.bought);
+        if (!bought.length) return;
+        const sum = bought.reduce((s, i) => s + (Number(i.price) || 0), 0);
+        const names = bought.slice(0, 4).map(i => i.name).join('، ') + (bought.length > 4 ? ` و${bought.length - 4} أخرى` : '');
+        openExpenseModal({
+          title: `مشتريات البيت (${bought.length} أغراض)`,
+          amount: sum > 0 ? sum : '',
+          cat: 'general',
+          payer: state.role,
+          date: todayISO(),
+          note: names
         });
-        if (++f < 95) requestAnimationFrame(loop);
-        else ctx.clearRect(0, 0, canvas.width, canvas.height);
-      })();
-    }
+      }
 
-    function copyText(text) {
-      const ta = document.createElement('textarea');
-      ta.value = text;
-      ta.style.position = 'fixed';
-      ta.style.opacity = '0';
-      document.body.appendChild(ta);
-      ta.select();
-      try { document.execCommand('copy'); } catch (e) {}
-      document.body.removeChild(ta);
-    }
+      else if (action === 'confirm-clear-bought') {
+        closeModal('settings-modal');
+        const bought = state.items.filter(i => i.bought);
+        if (!bought.length) { showToast('لا توجد أغراض مشتراة'); return; }
+        askConfirm('حذف الأغراض المشتراة', `سيتم حذف ${bought.length} غرضاً تم شراؤها من القائمة.`, async () => {
+          for (const item of bought) await removeItemById(item.id, false);
+          showToast('تم حذف جميع المشتريات ✓');
+        });
+      }
 
-    function showToast(msg, type = 'info') {
-      const wrap = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      el.className = `pointer-events-auto px-4 py-2.5 rounded-2xl text-xs font-extrabold shadow-xl transition-all ${
-        type === 'error' ? 'bg-rose-600 text-white' : 'bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900'
-      }`;
-      el.textContent = msg;
-      wrap.appendChild(el);
-      setTimeout(() => {
-        el.style.opacity = '0';
-        el.style.transform = 'translateY(-8px)';
-        setTimeout(() => el.remove(), 220);
-      }, 2400);
-    }
+      else if (action === 'confirm-clear-all') {
+        closeModal('settings-modal');
+        if (!state.items.length) { showToast('القائمة فاضية أصلاً'); return; }
+        askConfirm('تفريغ القائمة بالكامل', `سيتم حذف جميع الأغراض (${state.items.length}) من القائمة.`, async () => {
+          const all = [...state.items];
+          for (const item of all) await removeItemById(item.id, false);
+          showToast('تم تفريغ القائمة بالكامل ✓');
+        });
+      }
 
-    function showUndoToast(msg, undoFn) {
-      const wrap = document.getElementById('toast-container');
-      const el = document.createElement('div');
-      el.className = 'pointer-events-auto px-4 py-2.5 rounded-2xl text-xs font-extrabold shadow-xl bg-slate-900 text-white flex items-center gap-3';
-      el.innerHTML = `<span>${escapeHTML(msg)}</span>`;
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'text-emerald-400 font-black underline';
-      btn.textContent = 'تراجع';
-      btn.onclick = () => { undoFn(); el.remove(); };
-      el.appendChild(btn);
-      wrap.appendChild(el);
-      setTimeout(() => el.remove(), 4000);
-    }
+      else if (action === 'confirm-proceed') {
+        closeModal('confirm-modal');
+        if (state.confirmCallback) {
+          const fn = state.confirmCallback;
+          state.confirmCallback = null;
+          await fn();
+        }
+      }
 
-    function formatTimeAgo(ms) {
-      if (!ms) return 'الآن';
-      const sec = Math.floor((Date.now() - ms) / 1000);
-      if (sec < 60) return 'الآن';
-      const min = Math.floor(sec / 60);
-      if (min < 60) return `منذ ${min} د`;
-      const hr = Math.floor(min / 60);
-      if (hr < 24) return `منذ ${hr} س`;
-      return `منذ ${Math.floor(hr / 24)} ي`;
-    }
+      else if (action === 'set-ess-filter') {
+        state.essFilter = btn.dataset.filter;
+        renderEssentials();
+      }
 
-    function escapeHTML(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
-    }
+      else if (action === 'toggle-essential') {
+        const name = btn.dataset.name;
+        const cat = btn.dataset.cat;
+        const existing = state.items.find(i => !i.bought && i.name.trim() === name);
+        if (existing) {
+          await removeItemById(existing.id, false);
+          showToast(`تمت إزالة "${name}" من القائمة`);
+        } else {
+          await addParsedItem({ name, qty: 1, unit: 'حبة', urgent: false, cat });
+          showToast(`تمت إضافة "${name}" ✓`);
+        }
+        renderEssentials();
+      }
 
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeEditModal();
-        closeCustomEssentialModal();
-        closeSettingsModal();
-        closeConfirmModal();
+      else if (action === 'apply-bundle') {
+        const b = BUNDLES[btn.dataset.bundle];
+        if (!b) return;
+        for (const name of b.items) {
+          const exists = state.items.some(i => !i.bought && i.name.trim() === name);
+          if (!exists) await addParsedItem({ name, qty: 1, unit: 'حبة', urgent: false, cat: guessCategory(name) });
+        }
+        showToast(`تمت إضافة باقة "${b.title}" ✓`);
+        switchTab('list');
+      }
+
+      // Expenses Actions
+      else if (action === 'exp-prev-month') {
+        state.expShowAll = false;
+        state.expMonth--;
+        if (state.expMonth < 0) { state.expMonth = 11; state.expYear--; }
+        renderExpenses();
+      }
+
+      else if (action === 'exp-next-month') {
+        state.expShowAll = false;
+        state.expMonth++;
+        if (state.expMonth > 11) { state.expMonth = 0; state.expYear++; }
+        renderExpenses();
+      }
+
+      else if (action === 'exp-toggle-all') {
+        state.expShowAll = !state.expShowAll;
+        renderExpenses();
+      }
+
+      else if (action === 'open-expense-modal') {
+        openExpenseModal();
+      }
+
+      else if (action === 'select-exp-payer') {
+        state.expPayer = btn.dataset.payer;
+        syncExpPayerUI();
+      }
+
+      else if (action === 'save-expense') {
+        const title = document.getElementById('exp-title-input').value.trim();
+        const amount = parseBHD(document.getElementById('exp-amount-input').value);
+        if (!title) { showToast('الرجاء كتابة وصف المصروف'); return; }
+        if (amount <= 0) { showToast('الرجاء إدخال قيمة صحيحة بالدينار البحريني'); return; }
+
+        const editId = document.getElementById('exp-edit-id').value;
+        const exp = {
+          id: editId || makeId(),
+          title,
+          amount,
+          date: document.getElementById('exp-date-input').value || todayISO(),
+          cat: document.getElementById('exp-cat-input').value || 'general',
+          payer: state.expPayer || state.role,
+          note: document.getElementById('exp-note-input').value.trim(),
+          createdAt: Date.now()
+        };
+        await upsertExpense(exp);
+        closeModal('expense-modal');
+        showToast(`تم حفظ المصروف (${formatBHD(amount)}) ✓`);
+      }
+
+      else if (action === 'edit-expense') {
+        const exp = state.expenses.find(x => x.id === btn.dataset.id);
+        if (exp) openExpenseModal(exp);
+      }
+
+      else if (action === 'delete-expense') {
+        await removeExpenseById(btn.dataset.id);
+      }
+
+      else if (action === 'share-expenses-wa') {
+        const label = document.getElementById('exp-month-label').textContent;
+        const total = document.getElementById('exp-total-bhd').textContent;
+        const baqer = document.getElementById('exp-baqer-bhd').textContent;
+        const huda = document.getElementById('exp-huda-bhd').textContent;
+        const txt = `💰 تقرير مصروفات البيت (${label})\n` +
+          `الإجمالي: ${total}\n` +
+          `• دفع باقر: ${baqer}\n` +
+          `• دفعت هدى: ${huda}`;
+        shareText(txt);
+      }
+
+      else if (action === 'share-list-wa') {
+        const unbought = state.items.filter(i => !i.bought);
+        if (!unbought.length) { showToast('القائمة فاضية حالياً'); return; }
+        const lines = unbought.map(i => `• ${i.name} (${i.qty || 1} ${i.unit || 'حبة'})${i.urgent ? ' ⚡' : ''}`);
+        shareText(`🧺 قائمة مشتريات البيت:\n${lines.join('\n')}`);
+      }
+
+      else if (action === 'set-theme') {
+        applyTheme(btn.dataset.theme);
+      }
+
+      else if (action === 'copy-pin') {
+        copyTextFallback(state.pin);
+      }
+
+      else if (action === 'change-pin') {
+        closeModal('settings-modal');
+        detachFirestoreListeners();
+        document.getElementById('welcome-pin-input').value = state.pin || '2026';
+        document.getElementById('app-shell').classList.add('hidden');
+        document.getElementById('welcome-screen').classList.remove('hidden');
       }
     });
 
-    // ==================== BOOTSTRAP ====================
-    window.onload = async function() {
-      setTheme(state.theme);
-      document.getElementById('sound-status-pill').textContent = state.soundEnabled ? 'مفعل' : 'صامت';
-      document.getElementById('auth-pin-input').value = state.pin;
-      selectAuthRole(state.role);
-      lucide.createIcons();
+    // Input listeners
+    document.getElementById('omni-input').addEventListener('input', updateAutocomplete);
+    document.getElementById('omni-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { e.preventDefault(); submitOmniInput(); }
+    });
+    document.getElementById('essentials-search').addEventListener('input', (e) => {
+      state.essSearch = e.target.value;
+      renderEssentials();
+    });
 
-      await initFirebase();
+    // ==================== INSTANT BOOTSTRAP (ZERO BLOCKING) ====================
+    function populateSelects() {
+      const itemCatSel = document.getElementById('edit-item-cat');
+      itemCatSel.innerHTML = CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+      const expCatSel = document.getElementById('exp-cat-input');
+      expCatSel.innerHTML = EXPENSE_CATEGORIES.map(c => `<option value="${c.id}">${c.icon} ${c.name}</option>`).join('');
+    }
 
-      // Auto-enter if already configured on this device
-      if (savedPrefs.pin && savedPrefs.role) {
-        showMainShell();
+    function boot() {
+      populateSelects();
+      applyTheme(state.theme);
+
+      if (!state.pin) {
+        document.getElementById('welcome-screen').classList.remove('hidden');
+        document.getElementById('app-shell').classList.add('hidden');
+      } else {
+        document.getElementById('welcome-screen').classList.add('hidden');
+        document.getElementById('app-shell').classList.remove('hidden');
+        renderAll();
+        // Connect Firebase completely asynchronously in background
+        setTimeout(initFirebaseBackground, 50);
       }
-    };
+    }
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
   </script>
 </body>
 </html>
