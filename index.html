@@ -3,15 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#059669" id="meta-theme-color" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png" />
   <meta name="apple-mobile-web-app-title" content="سلة البيت" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="theme-color" content="#059669" id="themeColorMeta" />
   <title>سلة البيت | باقر وهدى</title>
-
-  <!-- Inline SVG Apple Touch Icon & Favicon -->
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23059669'/%3E%3Cpath d='M45 80h90l-10 56a12 12 0 0 1-12 10H67a12 12 0 0 1-12-10L45 80z' fill='none' stroke='%23ffffff' stroke-width='10' stroke-linejoin='round'/%3E%3Cpath d='M65 80l25-32 25 32' fill='none' stroke='%23ffffff' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23059669'/%3E%3Cpath d='M16 28h32l-4 20a4 4 0 0 1-4 4H24a4 4 0 0 1-4-4l-4-20z' fill='none' stroke='%23fff' stroke-width='4' stroke-linejoin='round'/%3E%3Cpath d='M23 28l9-12 9 12' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -112,8 +111,9 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    .top-safe { padding-top: max(0.75rem, env(safe-area-inset-top)); }
-    .bottom-nav-safe { padding-bottom: max(0.5rem, env(safe-area-inset-bottom)); }
+    .top-safe { padding-top: calc(0.75rem + env(safe-area-inset-top)); }
+    .bottom-nav-safe { padding-bottom: calc(0.5rem + env(safe-area-inset-bottom)); }
+    .modal-bottom-safe { padding-bottom: calc(2rem + env(safe-area-inset-bottom)); }
 
     @keyframes sheetIn {
       from { transform: translateY(100%); opacity: 0.5; }
@@ -616,15 +616,20 @@
 
     // ==================== DYNAMIC PWA MANIFEST ====================
     try {
+      const iconUrl = new URL('./apple-touch-icon.png', window.location.href).href;
       const manifest = {
-        name: "سلة البيت - باقر وهدى",
+        name: "سلة البيت",
         short_name: "سلة البيت",
         start_url: ".",
         display: "standalone",
         background_color: "#f6f7f5",
         theme_color: "#059669",
         dir: "rtl",
-        lang: "ar"
+        lang: "ar",
+        icons: [
+          { src: iconUrl, sizes: "180x180", type: "image/png", purpose: "any maskable" },
+          { src: iconUrl, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+        ]
       };
       const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
       const link = document.createElement("link");
@@ -1685,7 +1690,7 @@
       state.theme = theme;
       document.body.setAttribute('data-theme', theme);
       const themeColors = { light: '#059669', dark: '#000000', navy: '#060f1e' };
-      const meta = document.getElementById('meta-theme-color');
+      const meta = document.getElementById('themeColorMeta');
       if (meta) meta.setAttribute('content', themeColors[theme] || '#059669');
       ['light', 'dark', 'navy'].forEach(t => {
         const el = document.getElementById(`theme-${t}`);
