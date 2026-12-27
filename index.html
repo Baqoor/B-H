@@ -1209,7 +1209,7 @@
       </div>
 
       <p class="text-center text-[11px] font-bold text-sec pt-2 pb-4">
-        سلة البيت • الإصدار 4.0 • خاص بباقر وهدى
+        سلة البيت • الإصدار 4.1 • خاص بباقر وهدى
       </p>
     </div>
   </div>
@@ -2829,7 +2829,16 @@ RULES:
       box.classList.remove('hidden');
     }
 
+    let activeRec = null;
+    function stopVoice() {
+      const rec = activeRec; activeRec = null;
+      if (rec) { try { rec.abort(); } catch (e) {} }
+      document.getElementById('voice-btn').classList.remove('mic-listening');
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopVoice(); });
+
     function startVoiceInput() {
+      if (activeRec) { stopVoice(); return; }
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { showToast('الإدخال الصوتي غير مدعوم في هذا المتصفح'); return; }
       try {
@@ -2837,15 +2846,20 @@ RULES:
         const rec = new SR();
         rec.lang = 'ar-BH';
         rec.interimResults = false;
+        rec.continuous = false;
+        activeRec = rec;
         btn.classList.add('mic-listening');
         rec.onresult = (ev) => {
-          document.getElementById('omni-input').value = ev.results[0][0].transcript;
+          const text = ev.results[0][0].transcript;
+          stopVoice(); // يحرر الميكروفون فور وصول النص
+          document.getElementById('omni-input').value = text;
           submitOmniInput();
         };
-        rec.onerror = () => showToast('تعذر التقاط الصوت، حاول مرة أخرى');
-        rec.onend = () => btn.classList.remove('mic-listening');
+        rec.onspeechend = () => { try { rec.stop(); } catch (e) {} };
+        rec.onerror = (ev) => { if (ev.error !== 'aborted') showToast('تعذر التقاط الصوت، حاول مرة أخرى'); stopVoice(); };
+        rec.onend = () => { if (activeRec === rec) activeRec = null; btn.classList.remove('mic-listening'); };
         rec.start();
-      } catch (e) { showToast('تعذر تشغيل الميكروفون'); }
+      } catch (e) { stopVoice(); showToast('تعذر تشغيل الميكروفون'); }
     }
 
     // ==================== RENDERING ====================
@@ -3401,7 +3415,7 @@ RULES:
 
     function exportJSONBackup() {
       const payload = {
-        version: '4.0',
+        version: '4.1',
         exportedAt: new Date().toISOString(),
         pin: state.pin,
         items: state.items,
