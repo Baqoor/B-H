@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=4" />
-  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=4" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png?v=3" />
+  <link rel="icon" type="image/png" href="./apple-touch-icon.png?v=3" />
   <meta name="apple-mobile-web-app-title" content="سلة البيت" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -18,7 +18,7 @@
   <!-- Google Font: Tajawal -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -225,6 +225,59 @@
     body.shopping-mode .hide-in-shopping { display: none !important; }
     body.shopping-mode .item-row-card { padding: 15px 14px !important; }
     body.shopping-mode .item-title-text { font-size: 1.08rem !important; }
+  
+    /* تجديد الشكل: القائمة كإيصال واحد متصل */
+    #active-items-container .space-y-2 > .item-row-card { border-radius: 4px; box-shadow: none; margin-top: 2px; }
+    #active-items-container .space-y-2 > .item-row-card:first-child { border-radius: 18px 18px 4px 4px; }
+    #active-items-container .space-y-2 > .item-row-card:last-child { border-radius: 4px 4px 18px 18px; }
+    #list-progress-card { border: 0; background: var(--accent-soft); padding: 16px; }
+    #list-est-total { font-size: 1.15rem !important; background: none; }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  
+    /* ===== تصميم «دفتر البيت» ===== */
+    body:not([data-theme]), body[data-theme="light"] { --bg-app:#e8eee9; --bg-surface:#fff; --bg-elevated:#eef3ef; --text-primary:#10241d; --text-secondary:#53675e; --border:#d5dfd8; --bg-glass:rgba(232,238,233,.92); }
+    body[data-theme="dark"] { --bg-app:#0d1613; --bg-surface:#16231e; --bg-elevated:#20312a; --text-primary:#eef6f1; --text-secondary:#9db5a9; --border:#2a3d35; --bg-glass:rgba(13,22,19,.92); }
+    body { background: var(--bg-app); color: var(--text-primary); }
+    * { font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif; }
+
+    /* الرأس */
+    #app-shell { padding-bottom: 13rem; }
+    #app-shell > header { border: 0; }
+    #app-shell > header .grid-cols-4 > button { flex-direction: column; min-height: 56px; border: 0; background: var(--bg-surface); border-radius: 16px; gap: 2px; font-size: 11px; }
+    #app-shell > header .grid-cols-4 > button[data-action="open-invoice-modal"] { background: var(--accent); color: #fff; }
+
+    /* بطاقة السلة: الإجمالي هو العنوان */
+    #list-progress-card { background: #123d31; color: #fff; border: 0; border-radius: 24px; padding: 20px; }
+    #list-progress-card > div:first-child { flex-direction: column; align-items: stretch; gap: 10px; }
+    #list-progress-card > div:first-child > div { flex-direction: column; align-items: flex-start; gap: 4px; order: -1; }
+    #list-progress-card #progress-text { color: #cfe3da; }
+    #list-progress-card #list-est-total { background: none; color: #ffd45c; font-size: 2rem !important; line-height: 1.3; padding: 0; }
+    #list-progress-card #progress-pct { background: none; color: #cfe3da; padding: 0; }
+    #list-progress-card .elevated { background: rgba(255,255,255,.18); height: 6px; }
+    #list-progress-card #progress-bar { background: #ffd45c; }
+
+    /* خانة الإضافة تحت، قريبة من الإبهام */
+    #tab-list > div:first-child { position: fixed; left: 0; right: 0; max-width: 28rem; margin: 0 auto !important; padding: 0 12px; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); z-index: 35; }
+    #tab-list > div:first-child > .surface { border: 2px solid var(--accent); border-radius: 999px; }
+    #autocomplete-box { top: auto !important; bottom: calc(100% + 8px); left: 12px !important; right: 12px !important; max-height: 45vh; overflow-y: auto; }
+
+    /* شريط تنقل عائم */
+    nav.fixed.bottom-0 { bottom: 8px; margin-inline: auto; width: calc(100% - 24px); border: 1px solid var(--border); border-radius: 28px; background: var(--bg-surface); }
+
+    /* الأساسيات والمصروفات */
+    #essentials-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #essentials-grid > * { border-radius: 18px; }
+    #expenses-list > * { border-radius: 8px 22px 8px 22px; }
+  
+    /* الأقسام: شبكة واضحة بدون تمرير جانبي */
+    #essentials-filter-pills { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; overflow: visible; }
+    #essentials-filter-pills > button { width: 100%; min-width: 0; min-height: 52px; padding: 8px 6px; border-radius: 14px; white-space: normal; font-size: 14px; line-height: 1.3; }
+    #list-filter-chips > button { flex: 0 0 auto; min-height: 46px; padding: 0 16px; font-size: 14px; }
+    nav.fixed.bottom-0 > button { flex: 1; min-width: 0; }
+    #past-screen { position: fixed; inset: 0; z-index: 45; max-width: 28rem; margin: auto; overflow-y: auto; background: var(--bg-app); padding: calc(12px + env(safe-area-inset-top)) 14px 40px; }
+    .past-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .past-row { width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 14px; margin-top: 8px; border-radius: 16px; text-align: right; }
+    .past-row small { display: block; }
   </style>
 </head>
 <body data-theme="dark" data-density="comfortable" class="min-h-screen">
@@ -267,7 +320,7 @@
           </div>
           <input id="welcome-pin-input" type="tel" inputmode="numeric" maxlength="8" value="7713" placeholder="7713"
             class="w-full h-14 px-4 rounded-2xl elevated border border-transparent focus:border-emerald-500 text-center text-2xl font-black tracking-[0.3em] tabular-nums" />
-          <p class="text-[11px] text-sec text-center mt-2">أدخلا نفس الرمز في جواليكما لتتزامن القائمة والمصروفات والذاكرة الذكية فوراً</p>
+          <p class="text-[11px] text-sec text-center mt-2">أدخلا نفس الرمز في جواليكما لتتزامن القائمة والمصروفات فوراً</p>
         </div>
 
         <button type="button" data-action="enter-app"
@@ -281,8 +334,9 @@
     <!-- ==================== MAIN APP SHELL ==================== -->
     <div id="app-shell" class="hidden flex-1 flex flex-col pb-32">
 
-      <!-- Compact 2-Row Mobile Header -->
+      <!-- Compact 2-Row Mobile Header (Optimized for 390px iPhone) -->
       <header class="sticky top-0 z-30 glass border-b border-[var(--border)] px-3.5 top-safe pb-2.5 space-y-2">
+        <!-- Row 1: Brand + Household Code | Clickable Sync Badge -->
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
             <div class="w-11 h-11 rounded-2xl accent-bg flex items-center justify-center text-xl shrink-0 shadow-sm">🧺</div>
@@ -298,6 +352,7 @@
           </button>
         </div>
 
+        <!-- Row 2: User Switcher | Shopping Mode | Quick Invoice Import | Settings -->
         <div class="grid grid-cols-4 gap-1.5">
           <button type="button" id="role-switch-btn" data-action="quick-switch-role" aria-label="تبديل المستخدم"
             class="touch-btn px-2 rounded-2xl elevated border border-[var(--border)] flex items-center justify-center gap-1.5 text-xs font-extrabold transition active:scale-95">
@@ -335,7 +390,7 @@
       <main id="tab-list" class="flex-1 px-3.5 pt-3 space-y-3.5">
 
         <!-- Smart Omni-Input Bar -->
-        <div class="hide-in-shopping relative z-20 space-y-1.5">
+        <div class="hide-in-shopping relative z-20">
           <div class="surface rounded-[22px] p-1.5 flex items-center gap-1.5" style="box-shadow: var(--shadow-md);">
             <button type="button" id="voice-btn" data-action="voice-input" aria-label="إدخال صوتي"
               class="touch-btn w-11 h-11 rounded-2xl elevated flex items-center justify-center text-lg active:scale-95 transition shrink-0">
@@ -352,36 +407,21 @@
             </button>
           </div>
 
-          <!-- v3.4 Live Learned Price Preview Bar -->
-          <div id="omni-price-preview" class="hidden px-3 py-1.5 rounded-xl accent-soft text-[11px] font-extrabold flex items-center justify-between gap-2">
-            <span id="omni-price-preview-text" class="truncate"></span>
-            <span id="omni-price-preview-total" class="font-black tabular-nums shrink-0"></span>
-          </div>
-
           <div id="autocomplete-box" class="hidden absolute left-0 right-0 top-[64px] surface rounded-2xl overflow-hidden shadow-2xl z-30 divide-y divide-[var(--border)]"></div>
         </div>
 
-        <!-- Progress & Expected Basket Total Card -->
+        <!-- Progress & Estimated Value Card -->
         <div id="list-progress-card" class="hidden surface rounded-2xl p-3 space-y-2">
-          <div class="flex items-center justify-between text-xs font-extrabold gap-2">
+          <div class="flex items-center justify-between text-xs font-extrabold">
             <span id="progress-text" class="text-sec tabular-nums">تم شراء 0 من 0</span>
-            <div class="flex items-center gap-1.5">
-              <span id="list-est-total" class="hidden accent-soft px-2.5 py-0.5 rounded-full text-[11px] font-black tabular-nums">المتوقع: 0.000 د.ب</span>
-              <span id="progress-pct" class="elevated px-2 py-0.5 rounded-full text-[11px] font-black tabular-nums">0%</span>
+            <div class="flex items-center gap-2">
+              <span id="list-est-total" class="hidden accent-soft px-2 py-0.5 rounded-full text-[11px] font-black tabular-nums">0.000 د.ب</span>
+              <span id="progress-pct" class="accent-soft px-2 py-0.5 rounded-full text-[11px] font-black tabular-nums">0%</span>
             </div>
           </div>
           <div class="w-full h-2.5 rounded-full elevated overflow-hidden">
             <div id="progress-bar" class="h-full accent-bg rounded-full transition-all duration-300" style="width: 0%"></div>
           </div>
-        </div>
-
-        <!-- v3.4 Quick Frequent Purchases Strip -->
-        <div id="frequent-quick-strip" class="hidden hide-in-shopping space-y-1.5">
-          <div class="flex items-center justify-between px-1">
-            <span class="text-[11px] font-black text-sec">🔥 مقترح من مشترياتك المتكررة</span>
-            <button type="button" data-action="switch-tab" data-tab="essentials" class="text-[11px] font-extrabold accent-text">عرض الكل</button>
-          </div>
-          <div id="frequent-quick-chips" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-0.5"></div>
         </div>
 
         <!-- Quick Filter Chips -->
@@ -396,7 +436,7 @@
           <div>
             <h3 class="text-lg font-black">القائمة فاضية حالياً</h3>
             <p class="text-xs text-sec mt-1 max-w-[260px] mx-auto leading-relaxed">
-              اكتب أغراضك بالأعلى ليظهر سعرها المتوقع تلقائياً، أو أضفها من الأساسيات والمشتريات المتكررة.
+              اكتب أغراضك بالأعلى، أو أضفها بضغطة زر من تبويب الأساسيات.
             </p>
           </div>
           <div class="flex items-center justify-center gap-2.5 pt-1">
@@ -448,15 +488,6 @@
             class="touch-btn h-12 px-4 rounded-2xl accent-bg text-xs font-extrabold shrink-0 active:scale-95 transition">
             + جديد
           </button>
-        </div>
-
-        <!-- v3.4 Frequent Purchases Suggestions (Learned from Invoices) -->
-        <div id="frequent-essentials-section" class="hidden space-y-2">
-          <div class="flex items-center justify-between px-1">
-            <h2 class="text-xs font-black text-sec">🔥 الأكثر تكراراً في فواتيرك</h2>
-            <span id="frequent-essentials-badge" class="text-[10px] font-extrabold accent-soft px-2 py-0.5 rounded-full">ذكاء الفواتير</span>
-          </div>
-          <div id="frequent-essentials-list" class="space-y-2"></div>
         </div>
 
         <!-- 4 Smart Bundles -->
@@ -563,7 +594,7 @@
           </div>
         </div>
 
-        <!-- Expenses Action Buttons -->
+        <!-- Expenses Action Buttons (Invoice Import + Manual + Price Memory + Share) -->
         <div class="grid grid-cols-2 gap-2">
           <button type="button" data-action="open-invoice-modal"
             class="touch-btn min-h-[48px] px-3 rounded-2xl accent-bg font-extrabold text-xs shadow-md active:scale-[0.98] transition flex items-center justify-center gap-1.5">
@@ -578,10 +609,10 @@
         </div>
 
         <div class="grid grid-cols-2 gap-2">
-          <button type="button" data-action="open-price-memory" aria-label="الذاكرة الذكية والأسعار"
+          <button type="button" data-action="open-price-memory" aria-label="ذاكرة الأسعار"
             class="touch-btn min-h-[44px] px-3 rounded-2xl surface font-extrabold text-xs active:scale-95 transition flex items-center justify-center gap-1.5">
             <span>🧠</span>
-            <span>الذاكرة والقاموس</span>
+            <span>ذاكرة الأسعار</span>
           </button>
           <button type="button" data-action="share-expenses-wa" aria-label="مشاركة تقرير المصروفات"
             class="touch-btn min-h-[44px] px-3 rounded-2xl surface font-extrabold text-xs active:scale-95 transition flex items-center justify-center gap-1.5">
@@ -599,7 +630,7 @@
         </div>
       </section>
 
-      <!-- ==================== BOTTOM NAVIGATION ==================== -->
+      <!-- ==================== BOTTOM NAVIGATION (iPhone Safe Area) ==================== -->
       <nav class="fixed bottom-0 left-0 right-0 max-w-md mx-auto glass border-t border-[var(--border)] px-3 pt-2 bottom-nav-safe flex items-center justify-around z-40">
         <button type="button" id="nav-btn-list" data-action="switch-tab" data-tab="list"
           class="touch-btn min-w-[96px] min-h-[52px] flex flex-col items-center justify-center gap-0.5 accent-text font-black transition">
@@ -616,6 +647,7 @@
           <span class="text-[11px]">الأساسيات</span>
         </button>
 
+        <button type="button" data-sb="past" class="touch-btn min-h-[52px] flex flex-col items-center justify-center gap-0.5 text-sec font-black"><span class="text-xl leading-none">🕘</span><span class="text-xs">السابقة</span></button>
         <button type="button" id="nav-btn-expenses" data-action="switch-tab" data-tab="expenses"
           class="touch-btn min-w-[96px] min-h-[52px] flex flex-col items-center justify-center gap-0.5 text-sec font-bold transition">
           <span class="text-xl leading-none">💰</span>
@@ -647,7 +679,7 @@
           <div>
             <h3 class="text-base font-black">اختر ملف الفاتورة (PDF أو صورة)</h3>
             <p class="text-xs text-sec mt-1 leading-relaxed">
-              ارفع ملف الـ PDF من إيميل <b>أسواق الحلي</b> للقراءة والترجمة التلقائية من قاموسك المتعلّم بدون API، أو ارفع صورة لأي سوبرماركت عبر <b>Gemini AI</b>.
+              ارفع ملف الـ PDF من إيميل <b>أسواق الحلي</b> للقراءة الفورية المجانية بدون API، أو ارفع صورة/لقطة شاشة لأي سوبرماركت للترجمة الذكية عبر <b>Gemini AI</b>.
             </p>
           </div>
 
@@ -661,7 +693,7 @@
           </div>
         </div>
 
-        <!-- Engine Choice Box -->
+        <!-- Engine Choice Box (Appears when PDF is picked AND Gemini key is configured) -->
         <div id="inv-pdf-engine-choice" class="hidden surface rounded-[24px] p-4 space-y-3">
           <div class="flex items-center justify-between">
             <span class="text-xs font-black">تم اختيار ملف PDF:</span>
@@ -672,7 +704,7 @@
             <button type="button" data-action="run-inv-local-pdf"
               class="touch-btn w-full min-h-[48px] px-4 rounded-2xl accent-bg font-extrabold text-xs flex items-center justify-center gap-2 active:scale-[0.98]">
               <span>⚡</span>
-              <span>قراءة فورية محلية + القاموس المتعلّم (مجانية)</span>
+              <span>قراءة فورية محلية (مجانية لفواتير الحلي)</span>
             </button>
             <button type="button" data-action="run-inv-gemini"
               class="touch-btn w-full min-h-[48px] px-4 rounded-2xl surface font-extrabold text-xs flex items-center justify-center gap-2 active:scale-[0.98]">
@@ -682,7 +714,7 @@
           </div>
         </div>
 
-        <!-- Missing API Key Notice -->
+        <!-- Missing API Key Notice (Appears when Image is picked without Gemini key) -->
         <div id="inv-no-key-notice" class="hidden rounded-[22px] p-4 bg-amber-500/12 border border-amber-500/35 space-y-3">
           <div class="flex items-start gap-2.5">
             <span class="text-xl">🔑</span>
@@ -709,7 +741,7 @@
         <div id="inv-loading-box" class="hidden surface rounded-[24px] p-6 flex flex-col items-center justify-center gap-3 text-center">
           <div class="spinner"></div>
           <p id="inv-loading-text" class="text-sm font-extrabold">جاري قراءة الفاتورة وتحليل الأصناف...</p>
-          <p class="text-[11px] text-sec font-bold">يتم تطبيق قاموس الباركود المتعلّم ومقارنة تاريخ الأسعار</p>
+          <p class="text-[11px] text-sec font-bold">يتم دمج الأصناف المكررة وحساب سعر الوحدة شامل الضريبة</p>
         </div>
       </div>
 
@@ -756,30 +788,26 @@
             </div>
           </div>
 
-          <div class="elevated rounded-2xl p-3 space-y-1.5">
-            <div class="flex items-center justify-between">
-              <div>
-                <span class="text-xs font-bold text-sec block">إجمالي الفاتورة</span>
-                <span id="inv-items-count-lbl" class="text-[11px] font-bold text-sec">0 أصناف</span>
-              </div>
-              <span id="inv-live-total" class="text-2xl font-black accent-text tabular-nums">0.000 د.ب</span>
+          <div class="elevated rounded-2xl p-3 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold text-sec block">إجمالي الفاتورة</span>
+              <span id="inv-items-count-lbl" class="text-[11px] font-bold text-sec">0 أصناف</span>
             </div>
-            <!-- v3.4 Price Comparison Summary Bar -->
-            <div id="inv-price-delta-summary" class="hidden pt-1.5 border-t border-[var(--border)] flex items-center gap-2 flex-wrap text-[11px] font-extrabold"></div>
+            <span id="inv-live-total" class="text-2xl font-black accent-text tabular-nums">0.000 د.ب</span>
           </div>
         </div>
 
         <!-- Editable Itemized List -->
         <div class="space-y-2">
           <div class="flex items-center justify-between px-1">
-            <span class="text-xs font-black text-sec">الأصناف (عدّل الاسم والقسم ليتعلّمهما التطبيق)</span>
+            <span class="text-xs font-black text-sec">الأصناف (سعر الوحدة شامل الضريبة)</span>
             <button type="button" data-action="add-inv-row"
               class="min-h-[38px] px-3 rounded-xl accent-soft text-xs font-extrabold active:scale-95">+ إضافة صنف</button>
           </div>
           <div id="inv-rows-container" class="space-y-2"></div>
         </div>
 
-        <!-- Save Options (v3.4 includes Dictionary + Price History Learning) -->
+        <!-- 3 Save Options -->
         <div class="surface rounded-[22px] p-3.5 space-y-3 text-xs font-bold">
           <label class="flex items-center gap-2.5 cursor-pointer min-h-[36px]">
             <input id="inv-opt-grouped" type="checkbox" checked class="w-5 h-5 accent-emerald-500 rounded" />
@@ -787,11 +815,7 @@
           </label>
           <label class="flex items-center gap-2.5 cursor-pointer min-h-[36px]">
             <input id="inv-opt-memory" type="checkbox" checked class="w-5 h-5 accent-emerald-500 rounded" />
-            <span>حفظ في سجل تاريخ الأسعار (🧠) بسعر الوحدة شامل الضريبة</span>
-          </label>
-          <label class="flex items-center gap-2.5 cursor-pointer min-h-[36px]">
-            <input id="inv-opt-learn-dict" type="checkbox" checked class="w-5 h-5 accent-emerald-500 rounded" />
-            <span>تعلّم قاموس الباركود والترجمة والقسم تلقائياً للفواتير القادمة</span>
+            <span>تحديث ذاكرة الأسعار الذكية (🧠) بسعر الوحدة شامل الضريبة</span>
           </label>
           <label class="flex items-center gap-2.5 cursor-pointer min-h-[36px]">
             <input id="inv-opt-checkoff" type="checkbox" checked class="w-5 h-5 accent-emerald-500 rounded" />
@@ -802,13 +826,13 @@
         <button type="button" data-action="confirm-save-invoice"
           class="touch-btn w-full min-h-[54px] rounded-2xl accent-bg font-black text-base shadow-lg active:scale-[0.98] flex items-center justify-center gap-2">
           <span>✅</span>
-          <span>اعتماد وحفظ وتعلّم الفاتورة</span>
+          <span>اعتماد وحفظ الفاتورة</span>
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== FLAGSHIP SETTINGS DRAWER ==================== -->
+  <!-- ==================== FLAGSHIP SETTINGS DRAWER (iOS / TELEGRAM STYLE) ==================== -->
   <div id="settings-modal" class="hidden fixed inset-0 z-50 bg-[var(--bg-app)] flex flex-col max-w-md mx-auto sheet-in">
     <div class="sticky top-0 z-20 glass border-b border-[var(--border)] px-4 top-safe pb-3 space-y-2.5">
       <div class="flex items-center justify-between">
@@ -1015,8 +1039,8 @@
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="ios-icon bg-fuchsia-600">🧠</span>
               <div class="min-w-0">
-                <div class="text-sm font-extrabold">تنزيل السعر المتوقع تلقائياً</div>
-                <div class="text-[11px] text-sec font-bold">تعبئة السعر من الذاكرة عند الإضافة والشراء</div>
+                <div class="text-sm font-extrabold">تنزيل آخر سعر تلقائياً</div>
+                <div class="text-[11px] text-sec font-bold">تعبئة السعر من الذاكرة عند الشراء</div>
               </div>
             </div>
             <button type="button" role="switch" aria-checked="true" id="toggle-autoFillPrice" data-action="toggle-pref" data-key="autoFillPrice" class="ios-switch">
@@ -1028,8 +1052,8 @@
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="ios-icon bg-emerald-600">🧮</span>
               <div class="min-w-0">
-                <div class="text-sm font-extrabold">إظهار التكلفة المتوقعة للسلة</div>
-                <div class="text-[11px] text-sec font-bold">عرض المجموع المتوقع أعلى القائمة</div>
+                <div class="text-sm font-extrabold">إظهار التكلفة التقديرية للسلة</div>
+                <div class="text-[11px] text-sec font-bold">عرض المجموع التقديري أعلى القائمة</div>
               </div>
             </div>
             <button type="button" role="switch" aria-checked="true" id="toggle-showEstTotal" data-action="toggle-pref" data-key="showEstTotal" class="ios-switch">
@@ -1052,9 +1076,9 @@
         </div>
       </div>
 
-      <!-- 5. الميزانية والذاكرة الذكية -->
+      <!-- 5. الميزانية والمصروفات -->
       <div class="settings-group space-y-2" data-group="budget">
-        <p class="text-xs font-black text-sec px-2">الميزانية والذاكرة الذكية</p>
+        <p class="text-xs font-black text-sec px-2">الميزانية والمصروفات</p>
         <div class="surface rounded-[22px] divide-y divide-[var(--border)] overflow-hidden">
 
           <div class="settings-row p-3.5 flex items-center justify-between gap-3" data-keywords="الحد الشهري للميزانية الميزانية الشهرية مصروف دينار">
@@ -1069,28 +1093,15 @@
               class="w-24 h-11 px-2.5 rounded-xl elevated text-center font-black tabular-nums focus:outline-none" />
           </div>
 
-          <button type="button" data-action="open-price-memory" data-pm-tab="prices"
+          <button type="button" data-action="open-price-memory"
             class="settings-row touch-btn w-full px-3.5 py-3.5 flex items-center justify-between gap-3 text-right active:bg-[var(--bg-elevated)] transition"
-            data-keywords="إدارة ذاكرة الأسعار الذكية سجل تاريخ أسعار محفوظة">
+            data-keywords="إدارة ذاكرة الأسعار الذكية أسعار محفوظة">
             <div class="flex items-center gap-2.5 min-w-0">
               <span class="ios-icon bg-purple-600">🧠</span>
-              <span class="text-sm font-extrabold">سجل وتاريخ الأسعار الذكية</span>
+              <span class="text-sm font-extrabold">إدارة ذاكرة الأسعار الذكية</span>
             </div>
             <div class="flex items-center gap-2 shrink-0">
               <span id="settings-memory-count" class="px-2.5 py-0.5 rounded-full accent-soft text-xs font-black tabular-nums">0</span>
-              <span class="text-sec font-black">‹</span>
-            </div>
-          </button>
-
-          <button type="button" data-action="open-price-memory" data-pm-tab="dict"
-            class="settings-row touch-btn w-full px-3.5 py-3.5 flex items-center justify-between gap-3 text-right active:bg-[var(--bg-elevated)] transition"
-            data-keywords="قاموس الباركود والترجمة التلقائي الحلي أصناف">
-            <div class="flex items-center gap-2.5 min-w-0">
-              <span class="ios-icon bg-cyan-600">🏷️</span>
-              <span class="text-sm font-extrabold">قاموس الباركود والترجمة</span>
-            </div>
-            <div class="flex items-center gap-2 shrink-0">
-              <span id="settings-dict-count" class="px-2.5 py-0.5 rounded-full accent-soft text-xs font-black tabular-nums">0</span>
               <span class="text-sec font-black">‹</span>
             </div>
           </button>
@@ -1135,7 +1146,7 @@
               <span class="ios-icon bg-blue-600">💾</span>
               <div class="min-w-0">
                 <div class="text-sm font-extrabold">نسخ احتياطي كامل (تصدير JSON)</div>
-                <div class="text-[11px] text-sec font-bold">حفظ القائمة والمصروفات والقاموس وتاريخ الأسعار</div>
+                <div class="text-[11px] text-sec font-bold">حفظ القائمة والمصروفات والإعدادات</div>
               </div>
             </div>
             <span class="text-sec font-black">‹</span>
@@ -1188,6 +1199,7 @@
             </div>
           </button>
 
+          <button type="button" id="factory-reset-btn" class="touch-btn w-full rounded-2xl bg-rose-600 text-white text-sm font-black">ضبط المصنع (مسح كل شيء)</button>
           <button type="button" data-action="confirm-reset-settings"
             class="settings-row touch-btn w-full px-3.5 py-3.5 flex items-center justify-between gap-3 text-right active:bg-[var(--bg-elevated)] transition"
             data-keywords="إعادة ضبط الإعدادات الافتراضية تصفير">
@@ -1208,7 +1220,7 @@
       </div>
 
       <p class="text-center text-[11px] font-bold text-sec pt-2 pb-4">
-        سلة البيت • الإصدار 3.4 • خاص بباقر وهدى
+        سلة البيت • الإصدار 4.5 • خاص بباقر وهدى
       </p>
     </div>
   </div>
@@ -1258,7 +1270,7 @@
           <select id="edit-item-cat" class="w-full h-12 px-3 rounded-2xl elevated font-bold focus:outline-none"></select>
         </div>
         <div>
-          <label for="edit-item-price" class="block text-xs font-bold text-sec mb-1">سعر الوحدة (د.ب)</label>
+          <label for="edit-item-price" class="block text-xs font-bold text-sec mb-1">السعر (د.ب اختياري)</label>
           <input id="edit-item-price" type="text" inputmode="decimal" placeholder="0.000"
             class="w-full h-12 px-3.5 rounded-2xl elevated font-black tabular-nums focus:outline-none" />
         </div>
@@ -1376,25 +1388,18 @@
     </div>
   </div>
 
-  <!-- ==================== MODAL: SMART MEMORY & BARCODE DICTIONARY (v3.4) ==================== -->
+  <!-- ==================== MODAL: SMART PRICE MEMORY MANAGER ==================== -->
   <div id="price-memory-modal" class="hidden fixed inset-0 z-[60] bg-black/55 backdrop-blur-[2px] flex items-end justify-center" data-backdrop="price-memory-modal">
-    <div class="w-full max-w-md surface rounded-t-[28px] p-5 modal-bottom-safe space-y-3 sheet-in max-h-[88vh] flex flex-col">
+    <div class="w-full max-w-md surface rounded-t-[28px] p-5 modal-bottom-safe space-y-3.5 sheet-in max-h-[85vh] flex flex-col">
       <div class="w-11 h-1.5 rounded-full elevated mx-auto shrink-0"></div>
       <div class="flex items-center justify-between shrink-0">
         <div class="flex items-center gap-2">
-          <h3 class="text-lg font-black">🧠 الذاكرة الذكية</h3>
+          <h3 class="text-lg font-black">🧠 ذاكرة الأسعار الذكية</h3>
           <span id="pm-count-badge" class="px-2 py-0.5 rounded-full accent-soft text-xs font-black tabular-nums">0</span>
         </div>
         <button type="button" data-action="close-modal" data-modal="price-memory-modal" class="touch-btn w-11 h-11 rounded-full elevated flex items-center justify-center font-bold">✕</button>
       </div>
-
-      <!-- Segmented Switcher: Price History vs Barcode Dictionary -->
-      <div class="seg-control grid-cols-2 shrink-0">
-        <button type="button" id="pm-tab-prices" data-action="switch-pm-tab" data-tab="prices" class="seg-btn active">💰 سجل الأسعار</button>
-        <button type="button" id="pm-tab-dict" data-action="switch-pm-tab" data-tab="dict" class="seg-btn">🏷️ قاموس الباركود</button>
-      </div>
-
-      <input id="pm-search-input" type="text" placeholder="ابحث بالاسم أو الباركود..."
+      <input id="pm-search-input" type="text" placeholder="ابحث في الأسعار المحفوظة..."
         class="w-full h-12 px-3.5 rounded-2xl elevated font-bold focus:outline-none shrink-0" />
       <div id="pm-list-container" class="flex-1 overflow-y-auto space-y-2 pr-0.5"></div>
     </div>
@@ -1428,21 +1433,6 @@
         </div>
       </div>
 
-      <!-- Quick Firebase API Key Input (stored locally on device only) -->
-      <div class="elevated rounded-2xl p-3.5 space-y-2.5">
-        <label for="fb-apikey-input" class="block text-xs font-black">🔑 مفتاح Firebase API (يُحفظ على جهازك فقط)</label>
-        <div class="flex items-center gap-1.5">
-          <input id="fb-apikey-input" type="password" dir="ltr" placeholder="AIzaSy..."
-            class="flex-1 h-11 px-3 rounded-xl surface font-mono text-xs focus:outline-none min-w-0" />
-          <button type="button" data-action="toggle-fb-apikey-vis" aria-label="إظهار أو إخفاء المفتاح"
-            class="touch-btn w-11 h-11 rounded-xl surface flex items-center justify-center text-sm shrink-0">👁️</button>
-        </div>
-        <button type="button" data-action="save-fb-apikey"
-          class="touch-btn w-full h-11 rounded-xl accent-bg font-extrabold text-xs active:scale-[0.98]">
-          💾 حفظ المفتاح والربط السحابي
-        </button>
-      </div>
-
       <div id="sync-diag-error-box" class="hidden rounded-2xl p-3.5 bg-rose-500/12 border border-rose-500/30 space-y-1.5 text-xs">
         <p class="font-black text-rose-500">سبب تعثر المزامنة السحابية:</p>
         <p id="sync-diag-error-ar" class="font-bold leading-relaxed"></p>
@@ -1450,13 +1440,13 @@
       </div>
 
       <button type="button" data-action="retry-sync-now"
-        class="touch-btn w-full h-12 rounded-2xl elevated font-extrabold text-sm active:scale-[0.98] flex items-center justify-center gap-2">
+        class="touch-btn w-full h-12 rounded-2xl accent-bg font-extrabold text-sm shadow-md active:scale-[0.98] flex items-center justify-center gap-2">
         <span>🔄</span>
         <span>إعادة الاتصال والمزامنة الآن</span>
       </button>
 
       <details class="elevated rounded-2xl p-3">
-        <summary class="text-xs font-black cursor-pointer select-none py-1">⚙️ إعدادات ربط Firebase (JSON متقدم)</summary>
+        <summary class="text-xs font-black cursor-pointer select-none py-1">⚙️ إعدادات ربط Firebase (متقدم)</summary>
         <div class="mt-3 space-y-2.5">
           <p class="text-[11px] text-sec font-bold leading-relaxed">
             يمكنك مراجعة أو لصق إعدادات Firebase JSON الخاصة بمشروعك هنا:
@@ -1498,10 +1488,9 @@
     </div>
   </div>
 
-  <!-- ==================== MAIN APPLICATION SCRIPT (v3.4) ==================== -->
+  <!-- ==================== MAIN APPLICATION SCRIPT ==================== -->
   <script type="module">
-    // ==================== DEFAULT FIREBASE CONFIG (NO API KEY HARDCODED) ====================
-    // أدخل مفتاح Firebase API من داخل التطبيق (أيقونة المزامنة السحابية) بعد التشغيل
+    // ==================== DEFAULT FIREBASE CONFIG (baqerhuda) ====================
     const DEFAULT_FIREBASE_CONFIG = {
       apiKey: "",
       authDomain: "baqerhuda.firebaseapp.com",
@@ -1558,23 +1547,10 @@
       return `${fromFils(fils)} د.ب`;
     }
 
-    function formatFilsDiff(absFils) {
-      const f = Math.round(Math.abs(Number(absFils) || 0));
-      if (f < 1000) return `${f} فلس`;
-      return `${fromFils(f)} د.ب`;
-    }
-
-    function getItemUnitFils(item) {
+    function getItemFils(item) {
       if (!item) return 0;
       if (Number.isInteger(item.priceFils)) return item.priceFils;
       return toFils(item.price || 0);
-    }
-
-    function getItemLineFils(item) {
-      const unitFils = getItemUnitFils(item);
-      if (unitFils <= 0) return 0;
-      const qty = Math.max(0.001, Number(item.qty) || 1);
-      return Math.round(unitFils * qty);
     }
 
     function getExpenseFils(exp) {
@@ -1604,10 +1580,6 @@
         .replace(/[.#$/[\]]/g, '')
         .replace(/\s+/g, '_')
         .toLowerCase();
-    }
-
-    function cleanBarcode(code) {
-      return String(code || '').replace(/[^0-9A-Za-z]/g, '').trim();
     }
 
     function genderAdded(role) { return role === 'هدى' ? 'أضافتها: هدى' : 'أضافها: باقر'; }
@@ -1692,7 +1664,7 @@
       monthlyBudgetFils: 0
     };
 
-    // ==================== ENGLISH -> ARABIC & CATEGORY RULES ====================
+    // ==================== ENGLISH -> ARABIC & CATEGORY MAP FOR ALHELLI PDF ====================
     const EN_CATEGORY_RULES = [
       { cat: 'produce', words: ['orange', 'banana', 'mango', 'apple', 'blueberr', 'kiwi', 'tomato', 'cucumber', 'onion', 'garlic', 'potato', 'carrot', 'lettuce', 'lemon', 'grape', 'strawberry', 'avocado', 'pepper', 'coriander', 'parsley', 'mint', 'dates', 'fruit', 'veg'] },
       { cat: 'dairy', words: ['milk', 'uht', 'egg', 'cheese', 'laban', 'yogurt', 'yoghurt', 'butter', 'cream', 'labneh', 'kiri', 'cheddar', 'mozzarella', 'nada', 'almarai', 'nadec'] },
@@ -1743,7 +1715,7 @@
     function normalizeUnitAr(u) {
       const low = String(u || '').toUpperCase().trim();
       if (low === 'KG' || low === 'كيلو') return 'كيلو';
-      if (low === 'PKT' || low === 'علبة' || low === 'باكيت') return 'علبة';
+      if (low === 'PKT' || low === 'PAC' || low === 'علبة' || low === 'باكيت') return 'علبة';
       if (low === 'BOX' || low === 'CTN' || low === 'كرتون') return 'كرتون';
       if (low === 'LTR' || low === 'L' || low === 'لتر') return 'لتر';
       return 'حبة';
@@ -1774,10 +1746,8 @@
       items: storageGet('sb_items', []),
       expenses: storageGet('sb_expenses', []),
       priceMemory: storageGet('sb_price_memory', {}),
-      productDict: storageGet('sb_product_dict', {}),
       customEssentials: storageGet('sb_custom_essentials', []),
       expandedInvoices: {},
-      pmTab: 'prices',
       pmSearch: '',
       editHintFils: 0,
       expYear: now.getFullYear(),
@@ -1786,8 +1756,10 @@
       expPayer: storageGet('sb_role', 'باقر'),
       editUrgent: false,
       confirmCallback: null,
+      // Invoice Importer State
       invFile: null,
       invDraft: { store: 'أسواق الحلي', invoiceNo: '', date: todayISO(), payer: storageGet('sb_role', 'باقر'), items: [] },
+      // Firebase State
       fbReady: false,
       fbApp: null,
       fbAuth: null,
@@ -1814,9 +1786,6 @@
 
     function guessCategory(name) {
       const norm = normalizeItemKey(name);
-      if (!norm) return 'other';
-      const mem = findLearnedPriceEntry(name);
-      if (mem && mem.cat && CATEGORIES.some(c => c.id === mem.cat)) return mem.cat;
       for (const e of getAllEssentials()) {
         const en = normalizeItemKey(e.name);
         if (norm.includes(en) || en.includes(norm)) return e.cat;
@@ -1824,119 +1793,32 @@
       return 'other';
     }
 
-    // ==================== v3.4 SMART LEARNING ENGINE ====================
-    function lookupProductDict(barcode, rawDesc) {
-      const bc = cleanBarcode(barcode);
-      if (bc && state.productDict[`bc_${bc}`]) {
-        return state.productDict[`bc_${bc}`];
-      }
-      const enKey = normalizeItemKey(rawDesc);
-      if (enKey && state.productDict[`en_${enKey}`]) {
-        return state.productDict[`en_${enKey}`];
-      }
-      return null;
+    const SYNONYMS = [['موز','banana'],['طماط','طماطم','tomato'],['بصل','onion'],['خيار','cucumber'],['خس','lettuce'],['تفاح','apple'],['كيوي','kiwi'],['عنب','grape'],['فراوله','strawberry'],['دجاج','chicken','chkn','chk'],['رز','ارز','عيش','rice'],['حليب','milk','mlk'],['زيت','oil'],['قلي','طبخ','طهي','fry','frying','cooking'],['خبز','roll','bread'],['مناديل','محارم','كلينكس','tissue','tisun'],['ايسكريم','بوظه','ice'],['صلصه','صوص','sauce','sauc']];
+    function words(text) {
+      return normalizeItemKey(text).split('_').filter(Boolean).map(w => {
+        const bare = w.length > 3 && w.startsWith('ال') ? w.slice(2) : w;
+        const group = SYNONYMS.find(g => g.includes(bare));
+        return group ? group[0] : bare;
+      });
     }
-
-    function findLearnedPriceEntry(name, originalName = '', barcode = '') {
-      const key = normalizeItemKey(name);
-      if (key && state.priceMemory[key]) return state.priceMemory[key];
-
-      const dictEntry = lookupProductDict(barcode, originalName || name);
-      if (dictEntry && dictEntry.nameAr) {
-        const dKey = normalizeItemKey(dictEntry.nameAr);
-        if (dKey && state.priceMemory[dKey]) return state.priceMemory[dKey];
-      }
-
-      if (originalName) {
-        const oKey = normalizeItemKey(originalName);
-        if (oKey && state.priceMemory[oKey]) return state.priceMemory[oKey];
-      }
-
-      if (key && key.length >= 2) {
-        const entries = Object.entries(state.priceMemory);
-        let best = null;
-        for (const [k, entry] of entries) {
-          if (k.includes(key) || key.includes(k)) {
-            if (!best || (entry.updatedAt || 0) > (best.updatedAt || 0)) best = entry;
-          }
-        }
-        if (best) return best;
-      }
-      return null;
+    function sameItem(query, name) {
+      const q = words(query), n = words(name);
+      return q.length > 0 && q.every(w => n.includes(w));
     }
-
     function getRememberedEntry(name) {
-      return findLearnedPriceEntry(name);
-    }
-
-    function getPriceDeltaInfo(item) {
-      const prev = findLearnedPriceEntry(item.name, item.originalName, item.barcode);
-      if (!prev) return null;
-      const prevFils = getMemoryFils(prev);
-      if (prevFils <= 0 || !item.unitPriceFils) return null;
-      const diff = item.unitPriceFils - prevFils;
-      return { prevFils, diff, lastDate: prev.lastDate || '' };
-    }
-
-    function getFrequentSuggestions() {
-      const map = new Map();
-
-      state.expenses.forEach(exp => {
-        if (exp.isInvoice && Array.isArray(exp.items)) {
-          exp.items.forEach(it => {
-            const norm = normalizeItemKey(it.name);
-            if (!norm) return;
-            const prev = map.get(norm) || {
-              key: norm,
-              name: it.name,
-              cat: it.cat || guessCategory(it.name),
-              unit: it.unit || 'حبة',
-              unitPriceFils: it.unitPriceFils || 0,
-              count: 0,
-              lastDate: ''
-            };
-            prev.count += 1;
-            if ((exp.date || '') >= prev.lastDate) {
-              prev.lastDate = exp.date || '';
-              prev.name = it.name;
-              if (it.cat) prev.cat = it.cat;
-              if (it.unit) prev.unit = it.unit;
-              if (it.unitPriceFils > 0) prev.unitPriceFils = it.unitPriceFils;
-            }
-            map.set(norm, prev);
-          });
-        }
-      });
-
-      Object.entries(state.priceMemory).forEach(([k, entry]) => {
-        const histCount = Array.isArray(entry.history) ? entry.history.length : 1;
-        if (map.has(k)) {
-          const m = map.get(k);
-          m.count = Math.max(m.count, histCount);
-          if (!m.unitPriceFils) m.unitPriceFils = getMemoryFils(entry);
-        } else if (histCount >= 2) {
-          map.set(k, {
-            key: k,
-            name: entry.name,
-            cat: entry.cat || guessCategory(entry.name),
-            unit: entry.lastUnit || 'حبة',
-            unitPriceFils: getMemoryFils(entry),
-            count: histCount,
-            lastDate: entry.lastDate || ''
-          });
-        }
-      });
-
-      const all = [...map.values()].sort((a, b) => b.count - a.count || (b.lastDate || '').localeCompare(a.lastDate || ''));
-      const repeated = all.filter(x => x.count >= 2);
-      return (repeated.length >= 2 ? repeated : all).slice(0, 10);
+      const key = normalizeItemKey(name);
+      if (!key) return null;
+      const found = Object.entries(allHistory()).filter(([k, v]) => k === key || sameItem(name, v.name))
+        .map(([k, v]) => ({ exact: k === key, name: v.name, ...v.list[v.list.length - 1] }))
+        .sort((a, b) => (b.exact - a.exact) || b.d.localeCompare(a.d))[0];
+      if (found) return { name: found.name, priceFils: found.f, unit: found.u, updatedAt: Date.parse(found.d) };
+      return state.priceMemory[key] || null;
     }
 
     function saveLocal() {
       storageSet('sb_items', state.items);
       storageSet('sb_expenses', state.expenses);
       storageSet('sb_price_memory', state.priceMemory);
-      storageSet('sb_product_dict', state.productDict);
       storageSet('sb_custom_essentials', state.customEssentials);
     }
 
@@ -2059,6 +1941,7 @@
       document.getElementById('set-role-baqer').classList.toggle('active', state.role === 'باقر');
       document.getElementById('set-role-huda').classList.toggle('active', state.role === 'هدى');
 
+      // Gemini key UI
       const gInput = document.getElementById('gemini-key-input');
       if (document.activeElement !== gInput) gInput.value = state.geminiKey || '';
       const gStatus = document.getElementById('gemini-key-status');
@@ -2091,27 +1974,14 @@
         budgetEl.value = p.monthlyBudgetFils > 0 ? fromFils(p.monthlyBudgetFils) : '';
       }
       document.getElementById('settings-memory-count').textContent = Object.keys(state.priceMemory).length;
-      const dictCountEl = document.getElementById('settings-dict-count');
-      if (dictCountEl) dictCountEl.textContent = Object.keys(state.productDict).length;
       document.getElementById('settings-bought-count').textContent = state.items.filter(i => i.bought).length;
     }
 
     // ==================== CONFLICT-SAFE FIREBASE CLOUD SYNC (v10.12.5 ESM) ====================
     let fbMod = null;
 
-    function hasValidFirebaseApiKey() {
-      const k = String(state.firebaseConfig?.apiKey || '').trim();
-      return Boolean(k && k !== 'PUT_YOUR_FIREBASE_API_KEY_HERE');
-    }
-
     function explainFirebaseError(code, msg) {
       const c = String(code || '').toLowerCase();
-      if (c.includes('missing-api-key')) {
-        return 'لم يتم إدخال مفتاح Firebase API بعد. أدخل المفتاح في الحقل أعلاه ثم اضغط «حفظ المفتاح والربط السحابي» لتفعيل المزامنة.';
-      }
-      if (c.includes('api-key-not-valid')) {
-        return 'مفتاح Firebase (apiKey) غير صحيح. تأكد من نسخ المفتاح الصحيح من مشروعك في Firebase Console ثم اضغط حفظ.';
-      }
       if (c.includes('operation-not-allowed') || c.includes('admin-restricted-operation')) {
         return 'الدخول السريع (Anonymous) غير مفعّل في Firebase. افتح Authentication ← Sign-in method وفعّل Anonymous.';
       }
@@ -2144,15 +2014,10 @@
         if (setPill) setPill.textContent = '🟢 متصل';
         if (lastTimeEl) lastTimeEl.textContent = `متصل • آخر مزامنة ${timeStr}`;
       } else if (status === 'local') {
-        state.fbReady = false;
         badge.textContent = '🟡 محلي';
         badge.className = 'touch-btn px-3 rounded-2xl text-xs font-extrabold elevated text-sec inline-flex items-center justify-center gap-1.5 active:scale-95 transition shrink-0';
         if (setPill) setPill.textContent = '🟡 محلي';
-        if (lastTimeEl) {
-          lastTimeEl.textContent = hasValidFirebaseApiKey()
-            ? 'جاري الاتصال بالسحابة...'
-            : 'وضع محلي — اضغط لإدخال مفتاح Firebase للربط';
-        }
+        if (lastTimeEl) lastTimeEl.textContent = 'جاري الاتصال بالسحابة...';
       } else {
         state.fbReady = false;
         if (err) {
@@ -2173,18 +2038,13 @@
       statusEl.textContent = state.fbStatus === 'connected'
         ? '🟢 متصل بالمزامنة السحابية'
         : state.fbStatus === 'local'
-          ? (hasValidFirebaseApiKey() ? '🟡 وضع محلي (جاري الاتصال)' : '🟡 وضع محلي (أدخل مفتاح Firebase للربط)')
+          ? '🟡 وضع محلي (جاري الاتصال)'
           : '🔴 خطأ في الاتصال (وضع محلي)';
       document.getElementById('sync-diag-project').textContent = state.firebaseConfig?.projectId || 'baqerhuda';
       document.getElementById('sync-diag-pin').textContent = state.pin || '—';
       document.getElementById('sync-diag-time').textContent = state.fbLastSync
         ? state.fbLastSync.toLocaleTimeString('ar-BH', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
         : '—';
-
-      const keyInp = document.getElementById('fb-apikey-input');
-      if (keyInp && document.activeElement !== keyInp) {
-        keyInp.value = hasValidFirebaseApiKey() ? state.firebaseConfig.apiKey : '';
-      }
 
       const errBox = document.getElementById('sync-diag-error-box');
       if (state.fbStatus === 'error' && (state.fbErrorCode || state.fbErrorMsg)) {
@@ -2226,17 +2086,6 @@
         if (Object.keys(state.priceMemory).length) {
           await setDoc(householdDoc('priceMemory'), state.priceMemory, { merge: true });
         }
-        if (Object.keys(state.productDict).length) {
-          await setDoc(householdDoc('productDict'), state.productDict, { merge: true });
-        }
-        if (state.customEssentials.length) {
-          const ceMap = {};
-          state.customEssentials.forEach(ce => {
-            const k = normalizeItemKey(ce.name);
-            if (k) ceMap[k] = ce;
-          });
-          await setDoc(householdDoc('customEssentials'), ceMap, { merge: true });
-        }
       } catch (e) {}
     }
 
@@ -2246,6 +2095,7 @@
       const { onSnapshot } = fbMod.fsMod;
 
       try {
+        Object.values(storageGet('sb_pending_exp', {})).forEach(pushExpense);
         state.unsubs.push(onSnapshot(householdDoc('items'), snap => {
           setSyncStatus('connected');
           const data = snap.exists() ? (snap.data() || {}) : {};
@@ -2258,12 +2108,15 @@
 
         state.unsubs.push(onSnapshot(householdDoc('expenses'), snap => {
           const data = snap.exists() ? (snap.data() || {}) : {};
-          const list = Object.values(data).filter(v => v && v.id);
+          const list = mergeCloudExpenses(data);
           list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
           state.expenses = list;
           saveLocal();
           renderExpenses();
-          renderFrequentSuggestionsUI();
+        }, () => {}));
+
+        state.unsubs.push(onSnapshot(householdDoc('dictionary'), snap => {
+          if (snap.exists()) storageSet('sb_dict', snap.data() || {});
         }, () => {}));
 
         state.unsubs.push(onSnapshot(householdDoc('priceMemory'), snap => {
@@ -2271,31 +2124,10 @@
             state.priceMemory = snap.data() || {};
             saveLocal();
             renderList();
-            renderFrequentSuggestionsUI();
             syncSettingsUI();
             if (!document.getElementById('price-memory-modal').classList.contains('hidden')) {
               renderPriceMemoryModal();
             }
-          }
-        }, () => {}));
-
-        state.unsubs.push(onSnapshot(householdDoc('productDict'), snap => {
-          if (snap.exists()) {
-            state.productDict = snap.data() || {};
-            saveLocal();
-            syncSettingsUI();
-            if (!document.getElementById('price-memory-modal').classList.contains('hidden') && state.pmTab === 'dict') {
-              renderPriceMemoryModal();
-            }
-          }
-        }, () => {}));
-
-        state.unsubs.push(onSnapshot(householdDoc('customEssentials'), snap => {
-          if (snap.exists()) {
-            const data = snap.data() || {};
-            state.customEssentials = Object.values(data).filter(v => v && v.name);
-            saveLocal();
-            if (state.tab === 'essentials') renderEssentials();
           }
         }, () => {}));
       } catch (err) {
@@ -2305,11 +2137,12 @@
 
     async function initFirebaseBackground(forcePush = false) {
       if (!state.pin) return;
-      if (!hasValidFirebaseApiKey()) {
+      setSyncStatus('local');
+      if (!state.firebaseConfig?.apiKey) {
         setSyncStatus('local');
+        showToast('المزامنة متوقفة: الصق إعدادات Firebase من زر المزامنة فوق', [], 7000);
         return;
       }
-      setSyncStatus('local');
       try {
         if (!fbMod) {
           const [appMod, authMod, fsMod] = await Promise.all([
@@ -2330,15 +2163,38 @@
             state.fbDb = fsMod.getFirestore(state.fbApp);
           }
         }
-        if (!state.fbAuth.currentUser) {
-          await authMod.signInAnonymously(state.fbAuth);
+        await state.fbAuth.authStateReady();
+        const user = state.fbAuth.currentUser;
+        if (!user || user.isAnonymous) {
+          state.fbReady = false;
+          setSyncStatus('local');
+          showGoogleLogin(forcePush);
+          return;
         }
+        document.getElementById('google-login')?.remove();
         state.fbReady = true;
         if (forcePush) await pushLocalDataToCloud();
         attachFirestoreListeners();
       } catch (err) {
         setSyncStatus('error', err);
       }
+    }
+
+    function showGoogleLogin(forcePush) {
+      document.getElementById('google-login')?.remove();
+      const btn = document.createElement('button');
+      btn.id = 'google-login';
+      btn.type = 'button';
+      btn.textContent = 'سجّل الدخول بحساب قوقل لتشغيل المزامنة';
+      btn.style.cssText = 'position:fixed;top:calc(8px + env(safe-area-inset-top));left:12px;right:12px;margin:auto;max-width:26rem;z-index:60;min-height:52px;border-radius:16px;background:#fff;color:#1f1f1f;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.35)';
+      btn.onclick = async () => {
+        try {
+          await fbMod.authMod.signInWithPopup(state.fbAuth, new fbMod.authMod.GoogleAuthProvider());
+          btn.remove();
+          await initFirebaseBackground(forcePush);
+        } catch (err) { showToast('تعذر تسجيل الدخول: ' + (err.code || err.message), [], 8000); }
+      };
+      document.body.appendChild(btn);
     }
 
     // ==================== CONFLICT-SAFE DATA MUTATIONS ====================
@@ -2353,7 +2209,7 @@
       saveLocal();
       renderAll();
       if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('items'), { [item.id]: item }, { merge: true }); } catch (e) {}
+        cloudWrite(fbMod.fsMod.setDoc(householdDoc('items'), { [item.id]: item }, { merge: true }));
       }
     }
 
@@ -2364,54 +2220,28 @@
       saveLocal();
       renderAll();
       if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('items'), { [id]: fbMod.fsMod.deleteField() }, { merge: true }); } catch (e) {}
+        cloudWrite(fbMod.fsMod.setDoc(householdDoc('items'), { [id]: fbMod.fsMod.deleteField() }, { merge: true }));
       }
       if (withUndo) {
         showToast(`تم حذف "${target.name}"`, [{ label: 'تراجع', onClick: () => upsertItem(target) }], 5000);
       }
     }
 
-    async function savePriceMemory(name, fils, meta = {}) {
+    async function savePriceMemory(name, fils, date = todayISO(), unit = '') {
       const key = normalizeItemKey(name);
       const safeFils = Math.round(Number(fils) || 0);
       if (!key || safeFils <= 0) return;
-
-      const existing = state.priceMemory[key];
-      const dateStr = meta.date || todayISO();
-      const storeStr = meta.store || '';
-      const history = Array.isArray(existing?.history) ? [...existing.history] : [];
-
-      if (!history.length && existing && getMemoryFils(existing) > 0) {
-        history.push({
-          priceFils: getMemoryFils(existing),
-          date: existing.lastDate || todayISO(),
-          store: existing.lastStore || ''
-        });
-      }
-
-      const lastRecord = history[0];
-      if (!lastRecord || lastRecord.date !== dateStr || lastRecord.priceFils !== safeFils) {
-        history.unshift({ priceFils: safeFils, date: dateStr, store: storeStr });
-      }
-      const trimmedHistory = history.slice(0, 15);
-
-      const entry = {
-        name: String(name).trim(),
-        priceFils: safeFils,
-        lastDate: dateStr,
-        lastStore: storeStr || existing?.lastStore || '',
-        lastUnit: meta.unit || existing?.lastUnit || 'حبة',
-        cat: meta.cat || existing?.cat || guessCategory(name),
-        history: trimmedHistory,
-        updatedAt: Date.now(),
-        updatedBy: state.role
-      };
-
+      const old = state.priceMemory[key];
+      const hist = old ? [...(old.hist || [{ d: new Date(old.updatedAt || Date.now()).toISOString().slice(0, 10), f: getMemoryFils(old), u: old.unit || '' }])] : [];
+      if (!hist.some(h => h.d === date && h.f === safeFils)) hist.push({ d: date, f: safeFils, u: unit });
+      hist.sort((a, b) => a.d.localeCompare(b.d));
+      const last = hist[hist.length - 1];
+      const entry = { name: String(name).trim(), priceFils: last.f, unit: last.u || '', hist: hist.slice(-24), updatedAt: Date.now(), updatedBy: state.role };
       state.priceMemory[key] = entry;
       saveLocal();
       syncSettingsUI();
       if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('priceMemory'), { [key]: entry }, { merge: true }); } catch (e) {}
+        cloudWrite(fbMod.fsMod.setDoc(householdDoc('priceMemory'), { [key]: entry }, { merge: true }));
       }
     }
 
@@ -2424,100 +2254,58 @@
       renderList();
       syncSettingsUI();
       if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('priceMemory'), { [key]: fbMod.fsMod.deleteField() }, { merge: true }); } catch (e) {}
+        cloudWrite(fbMod.fsMod.setDoc(householdDoc('priceMemory'), { [key]: fbMod.fsMod.deleteField() }, { merge: true }));
       }
-      showToast(`تم حذف سعر "${backup.name}"`, [{ label: 'تراجع', onClick: () => savePriceMemory(backup.name, getMemoryFils(backup), { date: backup.lastDate, cat: backup.cat, unit: backup.lastUnit }) }], 5000);
+      showToast(`تم حذف سعر "${backup.name}"`, [{ label: 'تراجع', onClick: () => savePriceMemory(backup.name, getMemoryFils(backup)) }], 5000);
     }
 
-    async function saveProductDictEntry({ barcode = '', originalName = '', nameAr = '', cat = 'other', unit = 'حبة' }) {
-      const cleanAr = String(nameAr || '').trim();
-      if (!cleanAr) return;
-      const bc = cleanBarcode(barcode);
-      const enKey = normalizeItemKey(originalName);
-      const updates = {};
-      const nowTs = Date.now();
-
-      if (bc) {
-        const key = `bc_${bc}`;
-        const rec = { key, barcode: bc, originalName: String(originalName || '').trim(), nameAr: cleanAr, cat, unit, updatedAt: nowTs, updatedBy: state.role };
-        state.productDict[key] = rec;
-        updates[key] = rec;
-      }
-      if (enKey) {
-        const key = `en_${enKey}`;
-        const rec = { key, barcode: bc, originalName: String(originalName || '').trim(), nameAr: cleanAr, cat, unit, updatedAt: nowTs, updatedBy: state.role };
-        state.productDict[key] = rec;
-        updates[key] = rec;
-      }
-
-      if (!Object.keys(updates).length) return;
-      saveLocal();
-      syncSettingsUI();
-      if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('productDict'), updates, { merge: true }); } catch (e) {}
-      }
+    function cloudWrite(promise) {
+      promise.catch(err => showToast('تعذرت المزامنة: ' + (err.code || err.message), [], 8000));
     }
 
-    async function deleteProductDictEntry(key) {
-      if (!state.productDict[key]) return;
-      const backup = state.productDict[key];
-      delete state.productDict[key];
-      saveLocal();
-      renderPriceMemoryModal();
-      syncSettingsUI();
-      if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('productDict'), { [key]: fbMod.fsMod.deleteField() }, { merge: true }); } catch (e) {}
-      }
-      showToast(`تم حذف "${backup.nameAr}" من القاموس`);
+    function dropPending(id) {
+      const p = storageGet('sb_pending_exp', {}); delete p[id]; storageSet('sb_pending_exp', p);
     }
-
-    async function saveCustomEssential(name, cat) {
-      const clean = String(name || '').trim();
-      if (!clean) return;
-      const key = normalizeItemKey(clean);
-      const exists = getAllEssentials().some(e => normalizeItemKey(e.name) === key);
-      if (exists) {
-        showToast(`"${clean}" موجود مسبقاً في الأساسيات`);
-        return;
-      }
-      const entry = { name: clean, cat: cat || guessCategory(clean) };
-      state.customEssentials.unshift(entry);
-      saveLocal();
-      renderEssentials();
-      renderFrequentSuggestionsUI();
-      if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('customEssentials'), { [key]: entry }, { merge: true }); } catch (e) {}
-      }
-      showToast(`تمت إضافة "${clean}" إلى الأساسيات ⭐`);
+    function pushExpense(exp) {
+      if (!(state.fbReady && state.fbDb && fbMod)) return;
+      try {
+        fbMod.fsMod.setDoc(householdDoc('expenses'), { [exp.id]: exp }, { merge: true })
+          .then(() => dropPending(exp.id))
+          .catch(err => showToast('الفاتورة محفوظة في هذا الجهاز فقط: ' + (err.code || err.message), [], 8000));
+      } catch (err) { showToast('تعذرت المزامنة: ' + err.message, [], 8000); }
+    }
+    function mergeCloudExpenses(cloud) {
+      const pending = storageGet('sb_pending_exp', {});
+      const map = { ...cloud };
+      Object.values(pending).forEach(e => { map[e.id] = e; });
+      return Object.values(map).filter(v => v && v.id);
     }
 
     async function upsertExpense(exp) {
+      storageSet('sb_pending_exp', { ...storageGet('sb_pending_exp', {}), [exp.id]: exp });
       const idx = state.expenses.findIndex(e => e.id === exp.id);
       if (idx >= 0) state.expenses[idx] = exp;
       else state.expenses.unshift(exp);
       state.expenses.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
       saveLocal();
       renderExpenses();
-      renderFrequentSuggestionsUI();
-      if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('expenses'), { [exp.id]: exp }, { merge: true }); } catch (e) {}
-      }
+      pushExpense(exp);
     }
 
     async function removeExpenseById(id) {
+      dropPending(id);
       const target = state.expenses.find(e => e.id === id);
       if (!target) return;
       state.expenses = state.expenses.filter(e => e.id !== id);
       saveLocal();
       renderExpenses();
-      renderFrequentSuggestionsUI();
       if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('expenses'), { [id]: fbMod.fsMod.deleteField() }, { merge: true }); } catch (e) {}
+        cloudWrite(fbMod.fsMod.setDoc(householdDoc('expenses'), { [id]: fbMod.fsMod.deleteField() }, { merge: true }));
       }
       showToast(`تم حذف المصروف (${formatBHD(getExpenseFils(target))})`, [{ label: 'تراجع', onClick: () => upsertExpense(target) }], 5000);
     }
 
-    // ==================== HYBRID INVOICE IMPORTER (LOCAL PDF + DICT + GEMINI AI) ====================
+    // ==================== HYBRID INVOICE IMPORTER (LOCAL PDF + GEMINI AI) ====================
     let pdfJsLoaded = false;
 
     async function ensurePdfJs() {
@@ -2567,13 +2355,15 @@
       const date = dateMatch ? `${dateMatch[3]}-${dateMatch[2]}-${dateMatch[1]}` : todayISO();
       const store = branchMatch ? `أسواق الحلي (${branchMatch[1].replace(/Retail/i, '').trim()})` : 'أسواق الحلي';
 
-      const lineRegex = /^(\d{5,15})\s+(.+?)\s+(KG|PKT|PCS|BOX|EA|CTN)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s*$/i;
+      // Parse AlHelli itemized table lines:
+      // Barcode | Description | Unit (KG/PKT/PCS/BOX/EA/CTN) | Qty | Rate | Gross | Disc | VAT% | VATAmt | Total
+      const lineRegex = /^(\d{3,15})\s+(.+?)\s+(KG|PKT|PCS|PC|PAC|BOX|EA|CTN)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s*$/i;
       const mergedMap = new Map();
 
       for (const line of allLines) {
         const m = line.match(lineRegex);
         if (!m) continue;
-        const barcode = cleanBarcode(m[1]);
+        const barcode = m[1];
         const rawDesc = m[2].trim();
         const unit = normalizeUnitAr(m[3]);
         const qty = parseFloat(m[4]) || 1;
@@ -2587,17 +2377,15 @@
           prev.totalFils += totalFils;
           prev.unitPriceFils = Math.round(prev.totalFils / (prev.qty || 1));
         } else {
-          const learned = lookupProductDict(barcode, rawDesc);
           mergedMap.set(key, {
             barcode,
-            name: learned ? learned.nameAr : translateAlHelliLabel(rawDesc),
+            name: translateAlHelliLabel(rawDesc),
             originalName: rawDesc,
-            fromDict: !!learned,
-            unit: learned?.unit || unit,
+            unit,
             qty: Math.round(qty * 1000) / 1000,
             totalFils,
             unitPriceFils: Math.round(totalFils / (qty || 1)),
-            cat: learned?.cat || categorizeText(rawDesc)
+            cat: categorizeText(rawDesc)
           });
         }
       }
@@ -2705,10 +2493,18 @@
       return { bestModel, models: state.geminiModels };
     }
 
+    // التاريخ المطبوع (يوم/شهر/سنة) هو المرجع، ونحوله بأنفسنا
+    function invoiceDate(raw, iso) {
+      const m = String(raw || '').match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);
+      if (m && +m[2] <= 12 && +m[1] <= 31) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+      return /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso : todayISO();
+    }
+
     async function parseInvoiceWithGemini(file) {
       const key = cleanGeminiKey(state.geminiKey);
       if (!key) throw new Error('مفتاح Gemini API غير مضاف في الإعدادات');
 
+      // Auto-discover available models if not cached yet
       let models = [];
       if (state.geminiModel) models.push(state.geminiModel);
       if (Array.isArray(state.geminiModels)) {
@@ -2731,12 +2527,13 @@
   "store": "اسم المحل بالعربي (مثلاً: أسواق الحلي)",
   "invoiceNo": "رقم الفاتورة إن وجد أو نص فارغ",
   "date": "YYYY-MM-DD",
+  "rawDate": "التاريخ كما هو مطبوع حرفياً",
   "totalBHD": 0.000,
   "items": [
     {
-      "barcode": "الباركود إن وجد أو نص فارغ",
-      "nameAr": "اسم الصنف مترجماً لعربي طبيعي واضح",
+      "nameAr": "اسم الصنف مترجماً لعربي طبيعي واضح (مثلاً: برتقال مصري أبو سرة، بيض الحلي كبير 30 حبة)",
       "originalName": "Original name from receipt",
+      "barcode": "الباركود إن وجد",
       "unit": "كيلو | حبة | علبة | كرتون | لتر",
       "qty": 1,
       "unitPriceBHD": 0.000,
@@ -2749,6 +2546,7 @@ RULES:
 - Merge duplicate rows (same product appearing multiple times) by summing qty and totalBHD.
 - unitPriceBHD MUST be VAT-inclusive price per 1 unit or 1 KG (totalBHD / qty), rounded to 3 decimals.
 - Unify all BHD amounts to 3 decimal places.
+- Bahrain receipts print dates as DD/MM/YYYY (06/12/2026 is 6 December 2026). Never read them as MM/DD.
 - Return ONLY JSON.`;
 
       let lastErr = null;
@@ -2758,6 +2556,7 @@ RULES:
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: AbortSignal.timeout(90000),
             body: JSON.stringify({
               contents: [{ parts: [{ text: prompt }, { inlineData }] }],
               generationConfig: { responseMimeType: 'application/json', temperature: 0.1 }
@@ -2772,22 +2571,18 @@ RULES:
           const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text || '';
           const parsed = JSON.parse(rawText.replace(/```json|```/g, '').trim());
           const items = (parsed.items || []).map(it => {
-            const barcode = cleanBarcode(it.barcode || '');
-            const originalName = String(it.originalName || '').trim();
-            const learned = lookupProductDict(barcode, originalName);
             const qty = Math.round((parseFloat(it.qty) || 1) * 1000) / 1000;
             const totalFils = toFils(it.totalBHD);
             const unitPriceFils = toFils(it.unitPriceBHD) || Math.round(totalFils / (qty || 1));
             return {
-              barcode,
-              name: learned ? learned.nameAr : String(it.nameAr || originalName || 'صنف').trim(),
-              originalName,
-              fromDict: !!learned,
-              unit: learned?.unit || normalizeUnitAr(it.unit),
+              name: String(it.nameAr || it.originalName || 'صنف').trim(),
+              originalName: String(it.originalName || '').trim(),
+              barcode: String(it.barcode || '').replace(/\D/g, ''),
+              unit: normalizeUnitAr(it.unit),
               qty,
               unitPriceFils,
               totalFils: totalFils || Math.round(unitPriceFils * qty),
-              cat: learned?.cat || (CATEGORIES.some(c => c.id === it.category) ? it.category : categorizeText(it.nameAr || originalName))
+              cat: CATEGORIES.some(c => c.id === it.category) ? it.category : categorizeText(it.nameAr || it.originalName)
             };
           }).filter(i => i.totalFils > 0);
 
@@ -2802,7 +2597,7 @@ RULES:
           return {
             store: String(parsed.store || 'مشتريات السوبرماركت').trim(),
             invoiceNo: String(parsed.invoiceNo || '').trim(),
-            date: /^\d{4}-\d{2}-\d{2}$/.test(parsed.date) ? parsed.date : todayISO(),
+            date: invoiceDate(parsed.rawDate, parsed.date),
             payer: state.role,
             items
           };
@@ -2823,6 +2618,7 @@ RULES:
       document.getElementById('inv-no-input').value = draft.invoiceNo || '';
       syncInvPayerUI();
 
+      // Check duplicate invoiceNo
       const dupBox = document.getElementById('inv-dup-warning');
       const isDup = draft.invoiceNo && state.expenses.some(e => e.invoiceNo && e.invoiceNo === draft.invoiceNo);
       dupBox.classList.toggle('hidden', !isDup);
@@ -2846,95 +2642,46 @@ RULES:
       const totalFils = state.invDraft.items.reduce((s, it) => s + (it.totalFils || 0), 0);
       document.getElementById('inv-live-total').textContent = formatBHD(totalFils);
       document.getElementById('inv-items-count-lbl').textContent = `${state.invDraft.items.length} أصناف`;
-
-      let cheaperCnt = 0, pricierCnt = 0, dictCnt = 0;
-      state.invDraft.items.forEach(it => {
-        if (it.fromDict) dictCnt++;
-        const delta = getPriceDeltaInfo(it);
-        if (delta) {
-          if (delta.diff < 0) cheaperCnt++;
-          else if (delta.diff > 0) pricierCnt++;
-        }
-      });
-
-      const sumEl = document.getElementById('inv-price-delta-summary');
-      const badges = [];
-      if (dictCnt > 0) badges.push(`<span class="px-2 py-0.5 rounded-full bg-cyan-500/15 text-cyan-600 dark:text-cyan-400">🏷️ ${dictCnt} من القاموس</span>`);
-      if (cheaperCnt > 0) badges.push(`<span class="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">📉 ${cheaperCnt} أرخص</span>`);
-      if (pricierCnt > 0) badges.push(`<span class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500">📈 ${pricierCnt} أغلى</span>`);
-
-      if (badges.length) {
-        sumEl.innerHTML = badges.join('');
-        sumEl.classList.remove('hidden');
-      } else {
-        sumEl.classList.add('hidden');
-      }
     }
 
     function renderInvoiceRows() {
       const container = document.getElementById('inv-rows-container');
       const catOpts = (sel) => CATEGORIES.map(c => `<option value="${c.id}" ${c.id === sel ? 'selected' : ''}>${c.icon} ${escapeHtml(c.name)}</option>`).join('');
-      container.innerHTML = state.invDraft.items.map((it, idx) => {
-        const delta = getPriceDeltaInfo(it);
-        let deltaBadge = '';
-        if (delta) {
-          if (delta.diff < 0) {
-            deltaBadge = `<span class="px-2 py-0.5 rounded-lg bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-black tabular-nums">📉 أرخص ${formatFilsDiff(-delta.diff)} (كان ${formatBHD(delta.prevFils)})</span>`;
-          } else if (delta.diff > 0) {
-            deltaBadge = `<span class="px-2 py-0.5 rounded-lg bg-rose-500/15 text-rose-500 text-[10px] font-black tabular-nums">📈 أغلى ${formatFilsDiff(delta.diff)} (كان ${formatBHD(delta.prevFils)})</span>`;
-          } else {
-            deltaBadge = `<span class="px-2 py-0.5 rounded-lg elevated text-sec text-[10px] font-bold">➖ نفس السعر السابق</span>`;
-          }
-        }
-        const dictBadge = it.fromDict
-          ? `<span class="px-2 py-0.5 rounded-lg bg-cyan-500/15 text-cyan-600 dark:text-cyan-400 text-[10px] font-black">🏷️ متعلّم</span>`
-          : '';
-        const metaRow = (it.originalName || it.barcode || deltaBadge || dictBadge)
-          ? `<div class="flex items-center gap-1.5 flex-wrap text-[10px] text-sec font-bold">
-              ${dictBadge}
-              ${deltaBadge}
-              ${it.originalName ? `<span class="truncate max-w-[200px]" dir="ltr">${escapeHtml(it.originalName)}</span>` : ''}
-              ${it.barcode ? `<span class="font-mono opacity-75" dir="ltr">#${escapeHtml(it.barcode)}</span>` : ''}
-            </div>`
-          : '';
-
-        return `
-          <div class="surface rounded-2xl p-3 space-y-2" data-inv-row="${idx}">
-            <div class="flex items-center gap-1.5">
-              <input type="text" value="${escapeHtml(it.name)}" data-inv-field="name" data-idx="${idx}"
-                class="flex-1 h-10 px-2.5 rounded-xl elevated font-extrabold focus:outline-none min-w-0" />
-              <button type="button" data-action="del-inv-row" data-idx="${idx}" aria-label="حذف السطر"
-                class="touch-btn w-10 h-10 rounded-xl bg-rose-500/12 text-rose-500 text-sm shrink-0">🗑️</button>
+      container.innerHTML = state.invDraft.items.map((it, idx) => `
+        <div class="surface rounded-2xl p-3 space-y-2" data-inv-row="${idx}">
+          <div class="flex items-center gap-1.5">
+            <input type="text" value="${escapeHtml(it.name)}" data-inv-field="name" data-idx="${idx}"
+              class="flex-1 h-10 px-2.5 rounded-xl elevated font-extrabold focus:outline-none min-w-0" />
+            <button type="button" data-action="del-inv-row" data-idx="${idx}" aria-label="حذف السطر"
+              class="touch-btn w-10 h-10 rounded-xl bg-rose-500/12 text-rose-500 text-sm shrink-0">🗑️</button>
+          </div>
+          <div class="grid grid-cols-3 gap-1.5">
+            <div>
+              <label class="block text-[10px] font-bold text-sec mb-0.5">الكمية</label>
+              <input type="text" inputmode="decimal" value="${escapeHtml(it.qty)}" data-inv-field="qty" data-idx="${idx}"
+                class="w-full h-10 px-2 rounded-xl elevated text-center font-bold tabular-nums focus:outline-none" />
             </div>
-            ${metaRow}
-            <div class="grid grid-cols-3 gap-1.5">
-              <div>
-                <label class="block text-[10px] font-bold text-sec mb-0.5">الكمية</label>
-                <input type="text" inputmode="decimal" value="${escapeHtml(it.qty)}" data-inv-field="qty" data-idx="${idx}"
-                  class="w-full h-10 px-2 rounded-xl elevated text-center font-bold tabular-nums focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-bold text-sec mb-0.5">سعر الوحدة (د.ب)</label>
-                <input type="text" inputmode="decimal" value="${fromFils(it.unitPriceFils)}" data-inv-field="unitPrice" data-idx="${idx}"
-                  class="w-full h-10 px-2 rounded-xl elevated text-center font-bold tabular-nums focus:outline-none" />
-              </div>
-              <div>
-                <label class="block text-[10px] font-bold text-sec mb-0.5">الإجمالي (د.ب)</label>
-                <input type="text" inputmode="decimal" value="${fromFils(it.totalFils)}" data-inv-field="total" data-idx="${idx}"
-                  class="w-full h-10 px-2 rounded-xl elevated text-center font-black accent-text tabular-nums focus:outline-none" />
-              </div>
+            <div>
+              <label class="block text-[10px] font-bold text-sec mb-0.5">سعر الوحدة (د.ب)</label>
+              <input type="text" inputmode="decimal" value="${fromFils(it.unitPriceFils)}" data-inv-field="unitPrice" data-idx="${idx}"
+                class="w-full h-10 px-2 rounded-xl elevated text-center font-bold tabular-nums focus:outline-none" />
             </div>
-            <div class="grid grid-cols-2 gap-1.5">
-              <select data-inv-field="cat" data-idx="${idx}" class="h-10 px-2 rounded-xl elevated font-bold focus:outline-none">
-                ${catOpts(it.cat)}
-              </select>
-              <select data-inv-field="unit" data-idx="${idx}" class="h-10 px-2 rounded-xl elevated font-bold focus:outline-none">
-                ${['حبة', 'كيلو', 'علبة', 'كرتون', 'لتر'].map(u => `<option value="${u}" ${u === it.unit ? 'selected' : ''}>${u}</option>`).join('')}
-              </select>
+            <div>
+              <label class="block text-[10px] font-bold text-sec mb-0.5">الإجمالي (د.ب)</label>
+              <input type="text" inputmode="decimal" value="${fromFils(it.totalFils)}" data-inv-field="total" data-idx="${idx}"
+                class="w-full h-10 px-2 rounded-xl elevated text-center font-black accent-text tabular-nums focus:outline-none" />
             </div>
           </div>
-        `;
-      }).join('');
+          <div class="grid grid-cols-2 gap-1.5">
+            <select data-inv-field="cat" data-idx="${idx}" class="h-10 px-2 rounded-xl elevated font-bold focus:outline-none">
+              ${catOpts(it.cat)}
+            </select>
+            <select data-inv-field="unit" data-idx="${idx}" class="h-10 px-2 rounded-xl elevated font-bold focus:outline-none">
+              ${['حبة', 'كيلو', 'علبة', 'كرتون', 'لتر'].map(u => `<option value="${u}" ${u === it.unit ? 'selected' : ''}>${u}</option>`).join('')}
+            </select>
+          </div>
+        </div>
+      `).join('');
       updateInvoiceLiveTotal();
     }
 
@@ -2955,13 +2702,14 @@ RULES:
       document.getElementById('inv-loading-box').classList.remove('hidden');
       document.getElementById('inv-loading-text').textContent = engine === 'gemini'
         ? 'جاري قراءة الفاتورة وترجمتها عبر Gemini AI...'
-        : 'جاري قراءة ملف PDF وتطبيق قاموسك المتعلّم...';
+        : 'جاري قراءة ملف PDF محلياً...';
 
       try {
         const draft = engine === 'gemini'
           ? await parseInvoiceWithGemini(state.invFile)
           : await parseAlHelliPdfLocally(state.invFile);
         document.getElementById('inv-loading-box').classList.add('hidden');
+        applyDictionary(draft.items);
         openInvoiceReview(draft);
       } catch (err) {
         document.getElementById('inv-loading-box').classList.add('hidden');
@@ -2980,9 +2728,16 @@ RULES:
 
       const saveGrouped = document.getElementById('inv-opt-grouped').checked;
       const updateMem = document.getElementById('inv-opt-memory').checked;
-      const learnDict = document.getElementById('inv-opt-learn-dict').checked;
       const checkOffList = document.getElementById('inv-opt-checkoff').checked;
 
+      const sum = items.reduce((t, it) => t + it.totalFils, 0);
+      if (invoiceNo && state.expenses.some(e => e.invoiceNo === invoiceNo && e.date === date && (!saveGrouped || e.amountFils === sum))) {
+        showToast('هذه الفاتورة مسجلة مسبقاً، ما انحفظت مرة ثانية', [], 6000);
+        return;
+      }
+      learnDictionary(items);
+
+      // 1. Save to Expenses (history badge reads these)
       if (saveGrouped) {
         const totalFils = items.reduce((s, it) => s + it.totalFils, 0);
         await upsertExpense({
@@ -2996,7 +2751,6 @@ RULES:
           payer,
           note: `${items.length} أصناف`,
           items: items.map(it => ({
-            barcode: it.barcode || '',
             name: it.name, qty: it.qty, unit: it.unit,
             unitPriceFils: it.unitPriceFils, totalFils: it.totalFils, cat: it.cat
           })),
@@ -3018,30 +2772,14 @@ RULES:
         }
       }
 
+      // 2. Update Smart Price Memory (VAT-inclusive per-unit price)
       if (updateMem) {
         for (const it of items) {
-          if (it.unitPriceFils > 0) {
-            await savePriceMemory(it.name, it.unitPriceFils, { date, store, unit: it.unit, cat: it.cat });
-          }
+          if (it.unitPriceFils > 0) await savePriceMemory(it.name, it.unitPriceFils, date, it.unit);
         }
       }
 
-      let learnedCount = 0;
-      if (learnDict) {
-        for (const it of items) {
-          if (it.barcode || it.originalName) {
-            await saveProductDictEntry({
-              barcode: it.barcode || '',
-              originalName: it.originalName || '',
-              nameAr: it.name,
-              cat: it.cat || 'other',
-              unit: it.unit || 'حبة'
-            });
-            learnedCount++;
-          }
-        }
-      }
-
+      // 3. Auto check-off matching items in active shopping list
       let checkedCount = 0;
       if (checkOffList) {
         const invKeys = items.map(it => ({ norm: normalizeItemKey(it.name), orig: normalizeItemKey(it.originalName || ''), fils: it.unitPriceFils }));
@@ -3049,21 +2787,24 @@ RULES:
           const liNorm = normalizeItemKey(li.name);
           const match = invKeys.find(k => k.norm.includes(liNorm) || liNorm.includes(k.norm) || (k.orig && (k.orig.includes(liNorm) || liNorm.includes(k.orig))));
           if (match) {
-            await upsertItem({ ...li, bought: true, boughtBy: payer, priceFils: match.fils || getItemUnitFils(li) });
+            await upsertItem({ ...li, bought: true, boughtBy: payer, priceFils: match.fils ? Math.round(match.fils * (li.qty || 1)) : getItemFils(li) });
             checkedCount++;
           }
         }
       }
 
       closeModal('invoice-modal');
+      const [y, m] = date.split('-').map(Number);
+      state.expYear = y; state.expMonth = m - 1; state.expShowAll = false;
       switchTab('expenses');
+      renderExpenses();
       triggerHaptic(22);
       playChime();
       const totalFils = items.reduce((s, it) => s + it.totalFils, 0);
-      showToast(`حُفظت الفاتورة (${formatBHD(totalFils)})${learnedCount ? ` • تعلّم ${learnedCount} صنف` : ''}${checkedCount ? ` • شُطب ${checkedCount}` : ''} ✓`, [], 5500);
+      showToast(`تم حفظ فاتورة ${store} (${formatBHD(totalFils)})${checkedCount ? ` • شُطب ${checkedCount} من القائمة` : ''} ✓`, [], 5000);
     }
 
-    // ==================== OMNI-INPUT, AUTO-PRICING & VOICE ====================
+    // ==================== OMNI-INPUT & VOICE ====================
     function parseSingleEntry(raw) {
       let text = normalizeDigits(raw).trim();
       if (!text) return null;
@@ -3073,12 +2814,11 @@ RULES:
         text = text.replace(/!/g, '').replace(/مستعجل/g, '').trim();
       }
       const units = ['كيلو', 'حبة', 'علبة', 'كرتون', 'ربطة', 'لتر', 'كيس'];
-      let unit = '';
+      let unit = 'حبة';
       let qty = 1;
       const numMatch = text.match(/\b(\d+(?:\.\d+)?)\b/);
       if (numMatch) {
-        qty = Math.max(0.1, parseFloat(numMatch[1]));
-        if (Number.isInteger(qty)) qty = Math.round(qty);
+        qty = Math.max(1, Math.round(parseFloat(numMatch[1])));
         text = text.replace(numMatch[0], ' ').trim();
       }
       for (const u of units) {
@@ -3089,49 +2829,20 @@ RULES:
         }
       }
       text = text.replace(/\s+/g, ' ').trim();
-      if (!text) return null;
-
-      const mem = findLearnedPriceEntry(text);
-      return {
-        name: text,
-        qty,
-        unit: unit || mem?.lastUnit || 'حبة',
-        urgent,
-        cat: mem?.cat || guessCategory(text),
-        suggestedUnitFils: mem ? getMemoryFils(mem) : 0
-      };
+      return text ? { name: text, qty, unit, urgent, cat: guessCategory(text) } : null;
     }
 
     async function addParsedItem(parsed) {
-      const autoFils = (state.prefs.autoFillPrice && parsed.suggestedUnitFils > 0)
-        ? parsed.suggestedUnitFils
-        : (state.prefs.autoFillPrice ? getMemoryFils(findLearnedPriceEntry(parsed.name)) : 0);
-
       const existing = state.items.find(i => !i.bought && i.name.trim() === parsed.name.trim());
       if (existing) {
-        const updated = {
-          ...existing,
-          qty: Math.round(((Number(existing.qty) || 1) + (Number(parsed.qty) || 1)) * 100) / 100,
-          urgent: existing.urgent || parsed.urgent,
-          priceFils: getItemUnitFils(existing) || autoFils
-        };
+        const updated = { ...existing, qty: (existing.qty || 1) + (parsed.qty || 1), urgent: existing.urgent || parsed.urgent };
         await upsertItem(updated);
         showToast(`تمت زيادة كمية "${existing.name}" إلى ${updated.qty}`);
       } else {
         await upsertItem({
-          id: makeId(),
-          name: parsed.name,
-          qty: parsed.qty || 1,
-          unit: parsed.unit || 'حبة',
-          cat: parsed.cat || guessCategory(parsed.name),
-          urgent: !!parsed.urgent,
-          priceFils: autoFils,
-          priceAutoFilled: autoFils > 0,
-          note: '',
-          bought: false,
-          addedBy: state.role,
-          boughtBy: '',
-          createdAt: Date.now()
+          id: makeId(), name: parsed.name, qty: parsed.qty || 1, unit: parsed.unit || 'حبة',
+          cat: parsed.cat || guessCategory(parsed.name), urgent: !!parsed.urgent,
+          priceFils: 0, note: '', bought: false, addedBy: state.role, boughtBy: '', createdAt: Date.now()
         });
       }
     }
@@ -3148,72 +2859,37 @@ RULES:
       }
       input.value = '';
       document.getElementById('autocomplete-box').classList.add('hidden');
-      document.getElementById('omni-price-preview').classList.add('hidden');
     }
 
-    function updateAutocompleteAndPricePreview() {
+    function updateAutocomplete() {
       const input = document.getElementById('omni-input');
       const box = document.getElementById('autocomplete-box');
-      const previewBar = document.getElementById('omni-price-preview');
       const q = input.value.trim();
-
-      if (!q) {
-        box.classList.add('hidden');
-        previewBar.classList.add('hidden');
-        return;
-      }
-
-      const parsed = parseSingleEntry(q.split(/[،,]+/).pop() || q);
-      if (parsed && parsed.suggestedUnitFils > 0) {
-        const lineTotal = Math.round(parsed.suggestedUnitFils * (parsed.qty || 1));
-        document.getElementById('omni-price-preview-text').textContent = `🧠 سعر متوقع لـ "${parsed.name}": ${formatBHD(parsed.suggestedUnitFils)} / ${parsed.unit}`;
-        document.getElementById('omni-price-preview-total').textContent = parsed.qty !== 1
-          ? `الإجمالي: ${formatBHD(lineTotal)}`
-          : formatBHD(lineTotal);
-        previewBar.classList.remove('hidden');
-      } else {
-        previewBar.classList.add('hidden');
-      }
-
-      if (q.includes('،') || q.includes(',')) { box.classList.add('hidden'); return; }
-
-      const seen = new Set();
-      const candidates = [];
-      getAllEssentials().forEach(e => {
-        const k = normalizeItemKey(e.name);
-        if (!seen.has(k)) { seen.add(k); candidates.push(e); }
-      });
-      Object.values(state.priceMemory).forEach(entry => {
-        const k = normalizeItemKey(entry.name);
-        if (k && !seen.has(k)) {
-          seen.add(k);
-          const c = getCat(entry.cat || 'other');
-          candidates.push({ name: entry.name, cat: c.id, icon: c.icon });
-        }
-      });
-
-      const normQ = normalizeItemKey(q);
-      const matches = candidates.filter(e => e.name.includes(q) || normalizeItemKey(e.name).includes(normQ)).slice(0, 5);
+      if (!q || q.includes('،') || q.includes(',')) { box.classList.add('hidden'); return; }
+      const known = getAllEssentials();
+      const past = Object.values(allHistory()).filter(m => m.name.includes(q) || sameItem(q, m.name)).map(m => ({ name: m.name, icon: '🧾' }));
+      const matches = [...past, ...known.filter(e => e.name.includes(q) && !past.some(m => m.name === e.name))].slice(0, 6);
       if (!matches.length) { box.classList.add('hidden'); return; }
-
-      box.innerHTML = matches.map(m => {
-        const mem = findLearnedPriceEntry(m.name);
-        const mFils = mem ? getMemoryFils(mem) : 0;
-        return `
-          <button type="button" data-action="pick-autocomplete" data-name="${escapeHtml(m.name)}"
-            class="touch-btn w-full px-4 py-3 flex items-center justify-between gap-2 text-right hover:bg-emerald-500/10 text-sm font-bold">
-            <span class="truncate">${m.icon} ${escapeHtml(m.name)}</span>
-            <div class="flex items-center gap-2 shrink-0">
-              ${mFils > 0 ? `<span class="text-[11px] font-black text-sec tabular-nums">🧠 ${formatBHD(mFils)}</span>` : ''}
-              <span class="text-xs accent-text font-extrabold">+ إضافة</span>
-            </div>
-          </button>
-        `;
-      }).join('');
+      box.innerHTML = matches.map(m => `
+        <button type="button" data-action="pick-autocomplete" data-name="${escapeHtml(m.name)}"
+          class="touch-btn w-full px-4 py-3 flex items-center justify-between text-right hover:bg-emerald-500/10 text-sm font-bold">
+          <span>${m.icon} ${escapeHtml(m.name)}</span>
+          <span class="text-xs accent-text font-extrabold">${getRememberedEntry(m.name) ? '≈ ' + formatBHD(getMemoryFils(getRememberedEntry(m.name))) + ' ' : ''}+ إضافة</span>
+        </button>
+      `).join('');
       box.classList.remove('hidden');
     }
 
+    let activeRec = null;
+    function stopVoice() {
+      const rec = activeRec; activeRec = null;
+      if (rec) { try { rec.abort(); } catch (e) {} }
+      document.getElementById('voice-btn').classList.remove('mic-listening');
+    }
+    document.addEventListener('visibilitychange', () => { if (document.hidden) stopVoice(); });
+
     function startVoiceInput() {
+      if (activeRec) { stopVoice(); return; }
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) { showToast('الإدخال الصوتي غير مدعوم في هذا المتصفح'); return; }
       try {
@@ -3221,15 +2897,20 @@ RULES:
         const rec = new SR();
         rec.lang = 'ar-BH';
         rec.interimResults = false;
+        rec.continuous = false;
+        activeRec = rec;
         btn.classList.add('mic-listening');
         rec.onresult = (ev) => {
-          document.getElementById('omni-input').value = ev.results[0][0].transcript;
+          const text = ev.results[0][0].transcript;
+          stopVoice(); // يحرر الميكروفون فور وصول النص
+          document.getElementById('omni-input').value = text;
           submitOmniInput();
         };
-        rec.onerror = () => showToast('تعذر التقاط الصوت، حاول مرة أخرى');
-        rec.onend = () => btn.classList.remove('mic-listening');
+        rec.onspeechend = () => { try { rec.stop(); } catch (e) {} };
+        rec.onerror = (ev) => { if (ev.error !== 'aborted') showToast('تعذر التقاط الصوت، حاول مرة أخرى'); stopVoice(); };
+        rec.onend = () => { if (activeRec === rec) activeRec = null; btn.classList.remove('mic-listening'); };
         rec.start();
-      } catch (e) { showToast('تعذر تشغيل الميكروفون'); }
+      } catch (e) { stopVoice(); showToast('تعذر تشغيل الميكروفون'); }
     }
 
     // ==================== RENDERING ====================
@@ -3263,71 +2944,6 @@ RULES:
       window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
-    function renderFrequentSuggestionsUI() {
-      const suggestions = getFrequentSuggestions();
-      const activeNames = new Set(state.items.filter(i => !i.bought).map(i => normalizeItemKey(i.name)));
-      const essNames = new Set(getAllEssentials().map(e => normalizeItemKey(e.name)));
-
-      const strip = document.getElementById('frequent-quick-strip');
-      const chipsWrap = document.getElementById('frequent-quick-chips');
-      const quickList = suggestions.filter(s => !activeNames.has(s.key)).slice(0, 8);
-      if (quickList.length > 0) {
-        strip.classList.remove('hidden');
-        chipsWrap.innerHTML = quickList.map(s => {
-          const c = getCat(s.cat);
-          return `
-            <button type="button" data-action="quick-add-frequent"
-              data-name="${escapeHtml(s.name)}" data-cat="${escapeHtml(s.cat)}" data-unit="${escapeHtml(s.unit)}" data-price="${s.unitPriceFils || 0}"
-              class="touch-btn px-3 py-1.5 rounded-2xl surface flex items-center gap-1.5 whitespace-nowrap active:scale-95 transition">
-              <span class="text-sm">${c.icon}</span>
-              <span class="text-xs font-extrabold">${escapeHtml(s.name)}</span>
-              ${s.unitPriceFils > 0 ? `<span class="text-[10px] font-black accent-text tabular-nums">${formatBHD(s.unitPriceFils)}</span>` : ''}
-              <span class="text-xs font-black accent-text">+</span>
-            </button>
-          `;
-        }).join('');
-      } else {
-        strip.classList.add('hidden');
-      }
-
-      const essSec = document.getElementById('frequent-essentials-section');
-      const essList = document.getElementById('frequent-essentials-list');
-      if (suggestions.length > 0) {
-        essSec.classList.remove('hidden');
-        essList.innerHTML = suggestions.slice(0, 6).map(s => {
-          const c = getCat(s.cat);
-          const inList = activeNames.has(s.key);
-          const inEss = essNames.has(s.key);
-          return `
-            <div class="surface rounded-2xl p-2.5 flex items-center justify-between gap-2">
-              <div class="min-w-0 flex-1">
-                <div class="text-xs font-extrabold truncate">${c.icon} ${escapeHtml(s.name)}</div>
-                <div class="text-[10px] text-sec font-bold flex items-center gap-1.5 mt-0.5 tabular-nums">
-                  <span>تكرر ${s.count}×</span>
-                  ${s.unitPriceFils > 0 ? `<span>• ${formatBHD(s.unitPriceFils)}</span>` : ''}
-                </div>
-              </div>
-              <div class="flex items-center gap-1.5 shrink-0">
-                <button type="button" data-action="quick-add-frequent"
-                  data-name="${escapeHtml(s.name)}" data-cat="${escapeHtml(s.cat)}" data-unit="${escapeHtml(s.unit)}" data-price="${s.unitPriceFils || 0}"
-                  class="min-h-[38px] px-2.5 rounded-xl text-[11px] font-extrabold active:scale-95 transition ${inList ? 'elevated text-sec' : 'accent-bg'}">
-                  ${inList ? '✓ بالقائمة' : '+ للقائمة'}
-                </button>
-                <button type="button" data-action="promote-frequent-essential"
-                  data-name="${escapeHtml(s.name)}" data-cat="${escapeHtml(s.cat)}"
-                  ${inEss ? 'disabled' : ''}
-                  class="min-h-[38px] px-2.5 rounded-xl text-[11px] font-extrabold active:scale-95 transition ${inEss ? 'elevated text-sec opacity-65' : 'accent-soft'}">
-                  ${inEss ? '⭐ أساسي' : '+ للأساسيات'}
-                </button>
-              </div>
-            </div>
-          `;
-        }).join('');
-      } else {
-        essSec.classList.add('hidden');
-      }
-    }
-
     function renderList() {
       const moveChecked = state.prefs.moveChecked;
       const unbought = state.items.filter(i => !i.bought);
@@ -3347,15 +2963,14 @@ RULES:
         document.getElementById('progress-bar').style.width = `${pct}%`;
 
         const estFils = state.items.reduce((sum, i) => {
-          const line = getItemLineFils(i);
-          if (line > 0) return sum + line;
-          const mem = findLearnedPriceEntry(i.name);
-          const memUnit = mem ? getMemoryFils(mem) : 0;
-          return sum + Math.round(memUnit * (Number(i.qty) || 1));
+          const itemFils = getItemFils(i);
+          if (itemFils > 0) return sum + itemFils;
+          const mem = getRememberedEntry(i.name);
+          return sum + (mem ? Math.round(getMemoryFils(mem) * (i.qty || 1)) : 0);
         }, 0);
         const estEl = document.getElementById('list-est-total');
         if (state.prefs.showEstTotal && estFils > 0) {
-          estEl.textContent = `المتوقع: ${formatBHD(estFils)}`;
+          estEl.textContent = `التقدير: ${formatBHD(estFils)}`;
           estEl.classList.remove('hidden');
         } else {
           estEl.classList.add('hidden');
@@ -3423,7 +3038,7 @@ RULES:
         const boughtListEl = document.getElementById('bought-items-list');
         boughtListEl.classList.toggle('hidden', state.boughtCollapsed);
         boughtListEl.innerHTML = bought.map(item => {
-          const lineFils = getItemLineFils(item);
+          const fils = getItemFils(item);
           return `
             <div class="elevated rounded-2xl p-2.5 flex items-center gap-2.5 opacity-85">
               <button type="button" data-action="toggle-bought" data-id="${escapeHtml(item.id)}" aria-label="إلغاء الشراء"
@@ -3433,7 +3048,7 @@ RULES:
                 <div class="text-[11px] text-sec font-semibold flex items-center gap-2 flex-wrap">
                   <span>${escapeHtml(item.qty || 1)} ${escapeHtml(item.unit || 'حبة')}</span>
                   <span>• ${escapeHtml(genderBought(item.boughtBy || state.role))}</span>
-                  ${lineFils > 0 ? `<span class="accent-text font-black tabular-nums">• ${formatBHD(lineFils)}</span>` : ''}
+                  ${fils > 0 ? `<span class="accent-text font-black tabular-nums">• ${formatBHD(fils)}</span>` : ''}
                 </div>
               </div>
               <button type="button" data-action="open-edit-item" data-id="${escapeHtml(item.id)}" aria-label="تعديل السعر"
@@ -3446,18 +3061,14 @@ RULES:
       } else {
         boughtSec.classList.add('hidden');
       }
-
-      renderFrequentSuggestionsUI();
       syncSettingsUI();
     }
 
     function renderItemRow(item) {
       const addedBadgeColor = item.addedBy === 'هدى' ? 'text-pink-600 dark:text-pink-400' : 'text-emerald-600 dark:text-emerald-400';
-      const unitFils = getItemUnitFils(item);
-      const lineFils = getItemLineFils(item);
-      const mem = unitFils > 0 ? null : findLearnedPriceEntry(item.name);
-      const memLineFils = mem ? Math.round(getMemoryFils(mem) * (Number(item.qty) || 1)) : 0;
-
+      const fils = getItemFils(item);
+      const mem = fils > 0 ? null : getRememberedEntry(item.name);
+      const memFils = mem ? getMemoryFils(mem) : 0;
       return `
         <div class="item-row-card ${item.urgent && !item.bought ? 'urgent-card' : 'surface'} rounded-2xl flex items-center gap-2.5 transition ${item.bought ? 'opacity-65' : ''}">
           <button type="button" data-action="toggle-bought" data-id="${escapeHtml(item.id)}" aria-label="تحديد كمشتراة"
@@ -3470,8 +3081,8 @@ RULES:
               <span class="item-title-text text-sm font-extrabold leading-snug ${item.bought ? 'line-through' : ''}">${escapeHtml(item.name)}</span>
               <span class="px-2 py-0.5 rounded-lg elevated text-[11px] font-black tabular-nums">${escapeHtml(item.qty || 1)} ${escapeHtml(item.unit || 'حبة')}</span>
               ${item.urgent && !item.bought ? `<span class="px-1.5 py-0.5 rounded-lg bg-rose-500/15 text-rose-500 text-[10px] font-black">⚡ مستعجل</span>` : ''}
-              ${lineFils > 0 ? `<span class="px-2 py-0.5 rounded-lg accent-soft text-[11px] font-black tabular-nums">${item.priceAutoFilled ? '🧠 ' : ''}${formatBHD(lineFils)}</span>` : ''}
-              ${memLineFils > 0 ? `<span class="px-2 py-0.5 rounded-lg elevated text-sec text-[11px] font-black tabular-nums">🧠 ${formatBHD(memLineFils)}</span>` : ''}
+              ${fils > 0 ? `<span class="px-2 py-0.5 rounded-lg accent-soft text-[11px] font-black tabular-nums">${formatBHD(fils)}</span>` : ''}
+              ${memFils > 0 ? `<span data-sb="hist" data-name="${escapeHtml(item.name)}" class="px-2 py-0.5 rounded-lg elevated text-sec text-[11px] font-black tabular-nums">🧠 ${formatBHD(memFils)}</span>` : ''}
             </div>
             <div class="text-[11px] font-bold mt-1 flex items-center gap-2 flex-wrap">
               <span class="${addedBadgeColor}">${escapeHtml(item.bought ? genderBought(item.boughtBy || state.role) : genderAdded(item.addedBy))}</span>
@@ -3490,7 +3101,6 @@ RULES:
     }
 
     function renderEssentials() {
-      renderFrequentSuggestionsUI();
       const allEss = getAllEssentials();
       const pills = [
         { id: 'all', label: `الكل (${allEss.length})` },
@@ -3510,15 +3120,10 @@ RULES:
       const activeNames = new Set(state.items.filter(i => !i.bought).map(i => i.name.trim()));
       document.getElementById('essentials-grid').innerHTML = list.map(e => {
         const inList = activeNames.has(e.name);
-        const mem = findLearnedPriceEntry(e.name);
-        const mFils = mem ? getMemoryFils(mem) : 0;
         return `
           <button type="button" data-action="toggle-essential" data-name="${escapeHtml(e.name)}" data-cat="${escapeHtml(e.cat)}"
             class="touch-btn min-h-[54px] rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2 text-right transition active:scale-95 ${inList ? 'accent-bg shadow-sm' : 'surface'}">
-            <div class="min-w-0 flex-1">
-              <div class="text-xs font-extrabold truncate">${e.icon} ${escapeHtml(e.name)}</div>
-              ${mFils > 0 ? `<div class="text-[10px] font-bold tabular-nums ${inList ? 'text-white/80' : 'text-sec'}">${formatBHD(mFils)}</div>` : ''}
-            </div>
+            <span class="text-xs font-extrabold truncate">${e.icon} ${escapeHtml(e.name)}</span>
             <span class="text-sm font-black shrink-0">${inList ? '✓' : '+'}</span>
           </button>
         `;
@@ -3548,6 +3153,7 @@ RULES:
         if (e.date === today) todayFils += fils;
         if (e.payer === 'هدى') hudaFils += fils; else baqerFils += fils;
 
+        // Accurately sum individual item categories inside grouped invoices
         if (e.isInvoice && Array.isArray(e.items) && e.items.length) {
           e.items.forEach(it => {
             const cid = it.cat || 'other';
@@ -3617,6 +3223,7 @@ RULES:
           const fils = getExpenseFils(e);
           const payerCls = e.payer === 'هدى' ? 'text-pink-600 dark:text-pink-400' : 'text-emerald-600 dark:text-emerald-400';
 
+          // Expandable Grouped Invoice Card
           if (e.isInvoice && Array.isArray(e.items)) {
             const isOpen = !!state.expandedInvoices[e.id];
             return `
@@ -3663,6 +3270,7 @@ RULES:
             `;
           }
 
+          // Standalone Expense Card
           const c = getExpCat(e.cat);
           return `
             <div class="surface rounded-2xl p-3 flex items-center gap-2.5">
@@ -3704,7 +3312,7 @@ RULES:
     function openEditItemModal(id) {
       const item = state.items.find(i => i.id === id);
       if (!item) return;
-      const fils = getItemUnitFils(item);
+      const fils = getItemFils(item);
       document.getElementById('edit-item-id').value = item.id;
       document.getElementById('edit-item-name').value = item.name;
       document.getElementById('edit-item-qty').textContent = item.qty || 1;
@@ -3716,11 +3324,11 @@ RULES:
       syncEditUrgentUI();
 
       const hintBox = document.getElementById('edit-price-hint-box');
-      const mem = findLearnedPriceEntry(item.name);
+      const mem = getRememberedEntry(item.name);
       const memFils = mem ? getMemoryFils(mem) : 0;
       if (memFils > 0) {
         state.editHintFils = memFils;
-        document.getElementById('edit-price-hint-text').textContent = `🧠 آخر سعر محفوظ: ${formatBHD(memFils)}${mem.lastDate ? ` (${mem.lastDate})` : ''}`;
+        document.getElementById('edit-price-hint-text').textContent = `🧠 آخر سعر محفوظ: ${formatBHD(memFils)}`;
         hintBox.classList.remove('hidden');
       } else {
         state.editHintFils = 0;
@@ -3742,94 +3350,35 @@ RULES:
     }
 
     function renderPriceMemoryModal() {
-      document.getElementById('pm-tab-prices').classList.toggle('active', state.pmTab === 'prices');
-      document.getElementById('pm-tab-dict').classList.toggle('active', state.pmTab === 'dict');
-      const container = document.getElementById('pm-list-container');
+      const entries = Object.entries(state.priceMemory);
+      document.getElementById('pm-count-badge').textContent = entries.length;
       const q = normalizeItemKey(state.pmSearch);
+      const filtered = entries
+        .filter(([k, v]) => !q || k.includes(q) || normalizeItemKey(v.name).includes(q))
+        .sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0));
 
-      if (state.pmTab === 'prices') {
-        const entries = Object.entries(state.priceMemory);
-        document.getElementById('pm-count-badge').textContent = entries.length;
-        const filtered = entries
-          .filter(([k, v]) => !q || k.includes(q) || normalizeItemKey(v.name).includes(q))
-          .sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0));
-
-        if (!filtered.length) {
-          container.innerHTML = `<div class="py-10 text-center text-xs font-bold text-sec">لا توجد أسعار محفوظة بعد.<br/>استورد فاتورة أو أدخل سعر أي غرض وسيُحفظ هنا مع تاريخه تلقائياً.</div>`;
-          return;
-        }
-        container.innerHTML = filtered.map(([key, entry]) => {
-          const hist = Array.isArray(entry.history) ? entry.history : [];
-          let trendHtml = '';
-          if (hist.length >= 2) {
-            const diff = hist[0].priceFils - hist[1].priceFils;
-            if (diff < 0) trendHtml = `<span class="px-1.5 py-0.5 rounded-md bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 text-[10px] font-black">📉 -${formatFilsDiff(-diff)}</span>`;
-            else if (diff > 0) trendHtml = `<span class="px-1.5 py-0.5 rounded-md bg-rose-500/15 text-rose-500 text-[10px] font-black">📈 +${formatFilsDiff(diff)}</span>`;
-          }
-          const histChips = hist.length > 1
-            ? `<div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pt-1.5 border-t border-[var(--border)]">
-                ${hist.slice(0, 6).map(h => `<span class="px-2 py-0.5 rounded-lg surface text-[10px] font-bold text-sec whitespace-nowrap tabular-nums">${escapeHtml(h.date || '')}: <b class="text-[var(--text-primary)]">${formatBHD(h.priceFils)}</b></span>`).join('')}
-              </div>`
-            : '';
-
-          return `
-            <div class="elevated rounded-2xl p-3 space-y-2">
-              <div class="flex items-center justify-between gap-2">
-                <div class="min-w-0 flex-1">
-                  <div class="flex items-center gap-1.5 flex-wrap">
-                    <span class="text-sm font-extrabold truncate">${escapeHtml(entry.name)}</span>
-                    ${trendHtml}
-                  </div>
-                  <div class="text-[11px] text-sec font-bold tabular-nums">
-                    ${entry.lastDate ? `${escapeHtml(entry.lastDate)} • ` : ''}${entry.updatedBy ? `بواسطة ${escapeHtml(entry.updatedBy)}` : 'محفوظ تلقائياً'}
-                  </div>
-                </div>
-                <div class="flex items-center gap-1.5 shrink-0">
-                  <input type="text" inputmode="decimal" value="${fromFils(getMemoryFils(entry))}"
-                    data-pm-edit-key="${escapeHtml(key)}"
-                    class="w-24 h-11 px-2 rounded-xl surface text-center font-black tabular-nums focus:outline-none" />
-                  <button type="button" data-action="save-pm-inline" data-key="${escapeHtml(key)}" aria-label="حفظ"
-                    class="touch-btn w-11 h-11 rounded-xl accent-soft font-black text-sm active:scale-90">✓</button>
-                  <button type="button" data-action="delete-pm-entry" data-key="${escapeHtml(key)}" aria-label="حذف"
-                    class="touch-btn w-11 h-11 rounded-xl bg-rose-500/12 text-rose-500 text-sm active:scale-90">🗑️</button>
-                </div>
-              </div>
-              ${histChips}
-            </div>
-          `;
-        }).join('');
-      } else {
-        const entries = Object.entries(state.productDict);
-        document.getElementById('pm-count-badge').textContent = entries.length;
-        const filtered = entries
-          .filter(([k, v]) => !q || k.includes(q) || normalizeItemKey(v.nameAr).includes(q) || normalizeItemKey(v.originalName).includes(q) || String(v.barcode || '').includes(state.pmSearch.trim()))
-          .sort((a, b) => (b[1].updatedAt || 0) - (a[1].updatedAt || 0));
-
-        if (!filtered.length) {
-          container.innerHTML = `<div class="py-10 text-center text-xs font-bold text-sec">قاموس الباركود فارغ حالياً.<br/>عند استيراد أي فاتورة وتعديل أسماء الأصناف أو أقسامها، ستُحفظ هنا تلقائياً لتعمل في الفواتير القادمة بدون Gemini API.</div>`;
-          return;
-        }
-        const catOpts = (sel) => CATEGORIES.map(c => `<option value="${c.id}" ${c.id === sel ? 'selected' : ''}>${c.icon} ${escapeHtml(c.name)}</option>`).join('');
-        container.innerHTML = filtered.map(([key, entry]) => `
-          <div class="elevated rounded-2xl p-3 space-y-2">
-            <div class="flex items-center justify-between gap-2 text-[10px] text-sec font-bold">
-              <span class="truncate" dir="ltr">${entry.barcode ? `#${escapeHtml(entry.barcode)}` : ''} ${escapeHtml(entry.originalName || '')}</span>
-              <span class="shrink-0">${key.startsWith('bc_') ? '🏷️ باركود' : '🔤 وصف'}</span>
-            </div>
-            <div class="flex items-center gap-1.5">
-              <input type="text" value="${escapeHtml(entry.nameAr)}" data-dict-name-key="${escapeHtml(key)}"
-                class="flex-1 h-10 px-2.5 rounded-xl surface font-extrabold focus:outline-none min-w-0" />
-              <select data-dict-cat-key="${escapeHtml(key)}" class="h-10 px-2 rounded-xl surface text-xs font-bold focus:outline-none">
-                ${catOpts(entry.cat)}
-              </select>
-              <button type="button" data-action="save-dict-inline" data-key="${escapeHtml(key)}" aria-label="حفظ"
-                class="touch-btn w-10 h-10 rounded-xl accent-soft font-black text-sm shrink-0">✓</button>
-              <button type="button" data-action="delete-dict-entry" data-key="${escapeHtml(key)}" aria-label="حذف"
-                class="touch-btn w-10 h-10 rounded-xl bg-rose-500/12 text-rose-500 text-sm shrink-0">🗑️</button>
-            </div>
-          </div>
-        `).join('');
+      const container = document.getElementById('pm-list-container');
+      if (!filtered.length) {
+        container.innerHTML = `<div class="py-10 text-center text-xs font-bold text-sec">لا توجد أسعار محفوظة بعد.<br/>استورد فاتورة أو أدخل سعر أي غرض وسيُحفظ هنا تلقائياً.</div>`;
+        return;
       }
+      container.innerHTML = filtered.map(([key, entry]) => `
+        <div class="elevated rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div class="min-w-0 flex-1">
+            <div class="text-sm font-extrabold truncate">${escapeHtml(entry.name)}</div>
+            <div class="text-[11px] text-sec font-bold">${entry.updatedBy ? `آخر تحديث: ${escapeHtml(entry.updatedBy)}` : 'محفوظ تلقائياً'}</div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <input type="text" inputmode="decimal" value="${fromFils(getMemoryFils(entry))}"
+              data-pm-edit-key="${escapeHtml(key)}"
+              class="w-24 h-11 px-2 rounded-xl surface text-center font-black tabular-nums focus:outline-none" />
+            <button type="button" data-action="save-pm-inline" data-key="${escapeHtml(key)}" aria-label="حفظ"
+              class="touch-btn w-11 h-11 rounded-xl accent-soft font-black text-sm active:scale-90">✓</button>
+            <button type="button" data-action="delete-pm-entry" data-key="${escapeHtml(key)}" aria-label="حذف"
+              class="touch-btn w-11 h-11 rounded-xl bg-rose-500/12 text-rose-500 text-sm active:scale-90">🗑️</button>
+          </div>
+        </div>
+      `).join('');
     }
 
     function openExpenseModal(prefill = null) {
@@ -3917,13 +3466,13 @@ RULES:
 
     function exportJSONBackup() {
       const payload = {
-        version: '3.4',
+        version: '4.5',
         exportedAt: new Date().toISOString(),
         pin: state.pin,
         items: state.items,
         expenses: state.expenses,
         priceMemory: state.priceMemory,
-        productDict: state.productDict,
+        dictionary: storageGet('sb_dict', {}),
         customEssentials: state.customEssentials,
         prefs: state.prefs
       };
@@ -4096,6 +3645,7 @@ RULES:
           showToast(`تعذر الاتصال: ${err.message || 'خطأ غير معروف'}`, [], 6500);
         }
       }
+      // Invoice Importer Actions
       else if (action === 'open-invoice-modal') { resetInvoiceModal(); openModal('invoice-modal'); }
       else if (action === 'reset-inv-modal') resetInvoiceModal();
       else if (action === 'trigger-inv-file') document.getElementById('inv-file-input').click();
@@ -4103,7 +3653,7 @@ RULES:
       else if (action === 'run-inv-gemini') await runInvoiceEngine('gemini');
       else if (action === 'select-inv-payer') { state.invDraft.payer = btn.dataset.payer; syncInvPayerUI(); }
       else if (action === 'add-inv-row') {
-        state.invDraft.items.push({ barcode: '', originalName: '', name: 'صنف جديد', unit: 'حبة', qty: 1, unitPriceFils: 0, totalFils: 0, cat: 'other' });
+        state.invDraft.items.push({ name: 'صنف جديد', unit: 'حبة', qty: 1, unitPriceFils: 0, totalFils: 0, cat: 'other' });
         renderInvoiceRows();
       }
       else if (action === 'del-inv-row') {
@@ -4117,48 +3667,9 @@ RULES:
         state.expandedInvoices[id] = !state.expandedInvoices[id];
         renderExpenses();
       }
-      else if (action === 'quick-add-frequent') {
-        triggerHaptic(12);
-        const name = btn.dataset.name;
-        const cat = btn.dataset.cat || guessCategory(name);
-        const unit = btn.dataset.unit || 'حبة';
-        const price = Number(btn.dataset.price) || 0;
-        await addParsedItem({ name, qty: 1, unit, urgent: false, cat, suggestedUnitFils: price });
-        showToast(`تمت إضافة "${name}" إلى القائمة ✓`);
-      }
-      else if (action === 'promote-frequent-essential') {
-        triggerHaptic(12);
-        await saveCustomEssential(btn.dataset.name, btn.dataset.cat);
-      }
+      // Sync & Other Modals
       else if (action === 'open-sync-modal') { renderSyncDiagnostics(); openModal('sync-modal'); }
-      else if (action === 'toggle-fb-apikey-vis') {
-        const inp = document.getElementById('fb-apikey-input');
-        inp.type = inp.type === 'password' ? 'text' : 'password';
-      }
-      else if (action === 'save-fb-apikey') {
-        const apiKey = document.getElementById('fb-apikey-input').value.replace(/\s+/g, '').trim();
-        if (!apiKey) {
-          state.firebaseConfig = { ...state.firebaseConfig, apiKey: '' };
-          storageSet('sb_fb_config', state.firebaseConfig);
-          detachFirestoreListeners();
-          state.fbApp = null; state.fbAuth = null; state.fbDb = null;
-          setSyncStatus('local');
-          showToast('تم مسح مفتاح Firebase — التطبيق يعمل محلياً');
-          return;
-        }
-        state.firebaseConfig = { ...state.firebaseConfig, apiKey };
-        storageSet('sb_fb_config', state.firebaseConfig);
-        detachFirestoreListeners();
-        state.fbApp = null; state.fbAuth = null; state.fbDb = null;
-        showToast('تم حفظ المفتاح، جاري الاتصال بالسحابة...');
-        await initFirebaseBackground(true);
-        if (state.fbStatus === 'connected') showToast('تم الربط والمزامنة السحابية بنجاح 🟢');
-      }
       else if (action === 'retry-sync-now') {
-        if (!hasValidFirebaseApiKey()) {
-          showToast('أدخل مفتاح Firebase API أولاً في الأعلى');
-          return;
-        }
         showToast('جاري إعادة الاتصال والمزامنة...');
         await initFirebaseBackground(true);
         if (state.fbStatus === 'connected') showToast('تم الاتصال والمزامنة بنجاح 🟢');
@@ -4166,16 +3677,11 @@ RULES:
       else if (action === 'save-fb-config') {
         try {
           const parsed = JSON.parse(document.getElementById('fb-config-textarea').value.trim());
-          if (!parsed.projectId) throw new Error('Missing projectId');
+          if (!parsed.apiKey || !parsed.projectId) throw new Error('Missing apiKey or projectId');
           state.firebaseConfig = parsed;
           storageSet('sb_fb_config', parsed);
           detachFirestoreListeners();
           state.fbApp = null; state.fbAuth = null; state.fbDb = null;
-          if (!hasValidFirebaseApiKey()) {
-            setSyncStatus('local');
-            showToast('تم حفظ الإعدادات بدون مفتاح API (وضع محلي)');
-            return;
-          }
           showToast('تم حفظ إعدادات Firebase، جاري الاتصال...');
           await initFirebaseBackground(true);
         } catch (err) { showToast('صيغة JSON غير صحيحة'); }
@@ -4183,71 +3689,32 @@ RULES:
       else if (action === 'reset-fb-config') {
         state.firebaseConfig = { ...DEFAULT_FIREBASE_CONFIG };
         storageSet('sb_fb_config', state.firebaseConfig);
-        detachFirestoreListeners();
-        state.fbApp = null; state.fbAuth = null; state.fbDb = null;
-        setSyncStatus('local');
+        renderSyncDiagnostics();
         showToast('تمت استعادة الإعدادات الافتراضية');
       }
       else if (action === 'open-price-memory') {
-        state.pmTab = btn.dataset.pmTab === 'dict' ? 'dict' : 'prices';
         state.pmSearch = '';
         document.getElementById('pm-search-input').value = '';
         renderPriceMemoryModal();
         openModal('price-memory-modal');
       }
-      else if (action === 'switch-pm-tab') {
-        state.pmTab = btn.dataset.tab === 'dict' ? 'dict' : 'prices';
-        renderPriceMemoryModal();
-      }
       else if (action === 'save-pm-inline') {
         const key = btn.dataset.key;
         const inp = document.querySelector(`[data-pm-edit-key="${CSS.escape(key)}"]`);
         if (inp && state.priceMemory[key]) {
-          await savePriceMemory(state.priceMemory[key].name, toFils(inp.value), {
-            date: todayISO(),
-            cat: state.priceMemory[key].cat,
-            unit: state.priceMemory[key].lastUnit
-          });
-          renderPriceMemoryModal();
+          await savePriceMemory(state.priceMemory[key].name, toFils(inp.value));
           renderList();
           showToast('تم تحديث السعر المحفوظ ✓');
         }
       }
       else if (action === 'delete-pm-entry') await deletePriceMemory(btn.dataset.key);
-      else if (action === 'save-dict-inline') {
-        const key = btn.dataset.key;
-        const nameInp = document.querySelector(`[data-dict-name-key="${CSS.escape(key)}"]`);
-        const catSel = document.querySelector(`[data-dict-cat-key="${CSS.escape(key)}"]`);
-        if (nameInp && state.productDict[key]) {
-          const old = state.productDict[key];
-          await saveProductDictEntry({
-            barcode: old.barcode || '',
-            originalName: old.originalName || '',
-            nameAr: nameInp.value.trim() || old.nameAr,
-            cat: catSel ? catSel.value : old.cat,
-            unit: old.unit || 'حبة'
-          });
-          renderPriceMemoryModal();
-          showToast('تم تحديث القاموس ✓');
-        }
-      }
-      else if (action === 'delete-dict-entry') await deleteProductDictEntry(btn.dataset.key);
       else if (action === 'close-modal') closeModal(btn.dataset.modal);
       else if (action === 'submit-omni') submitOmniInput();
       else if (action === 'voice-input') startVoiceInput();
       else if (action === 'pick-autocomplete') {
-        const mem = findLearnedPriceEntry(btn.dataset.name);
-        await addParsedItem({
-          name: btn.dataset.name,
-          qty: 1,
-          unit: mem?.lastUnit || 'حبة',
-          urgent: false,
-          cat: mem?.cat || guessCategory(btn.dataset.name),
-          suggestedUnitFils: mem ? getMemoryFils(mem) : 0
-        });
+        await addParsedItem({ name: btn.dataset.name, qty: 1, unit: 'حبة', urgent: false, cat: guessCategory(btn.dataset.name) });
         document.getElementById('omni-input').value = '';
         document.getElementById('autocomplete-box').classList.add('hidden');
-        document.getElementById('omni-price-preview').classList.add('hidden');
       }
       else if (action === 'set-list-filter') { state.listFilter = btn.dataset.filter; renderList(); }
       else if (action === 'toggle-bought') {
@@ -4258,14 +3725,10 @@ RULES:
         let autoFilledFils = 0;
         const updated = { ...item, bought: nowBought, boughtBy: nowBought ? state.role : '' };
 
-        if (nowBought && state.prefs.autoFillPrice && getItemUnitFils(item) === 0) {
-          const mem = findLearnedPriceEntry(item.name);
+        if (nowBought && state.prefs.autoFillPrice && getItemFils(item) === 0) {
+          const mem = getRememberedEntry(item.name);
           const memFils = mem ? getMemoryFils(mem) : 0;
-          if (memFils > 0) {
-            autoFilledFils = memFils;
-            updated.priceFils = autoFilledFils;
-            updated.priceAutoFilled = true;
-          }
+          if (memFils > 0) { autoFilledFils = memFils; autoFilledFils = Math.round(memFils * (item.qty || 1)); updated.priceFils = autoFilledFils; }
         }
 
         await upsertItem(updated);
@@ -4279,7 +3742,7 @@ RULES:
               { label: 'تعديل السعر', onClick: () => openEditItemModal(id) },
               { label: 'تراجع', cls: 'min-h-[36px] px-3 rounded-xl bg-slate-700 text-white font-bold text-xs', onClick: () => upsertItem(item) }
             ], 5000);
-          } else if (state.prefs.promptPrice && getItemUnitFils(updated) === 0) {
+          } else if (state.prefs.promptPrice && getItemFils(updated) === 0) {
             openEditItemModal(id);
           } else {
             showToast('تم الشراء ✓', [
@@ -4306,20 +3769,18 @@ RULES:
         const name = document.getElementById('edit-item-name').value.trim();
         if (!name) return;
         const parsedFils = toFils(document.getElementById('edit-item-price').value);
-        const unit = document.getElementById('edit-item-unit').value;
-        const cat = document.getElementById('edit-item-cat').value;
         await upsertItem({
           ...item, name,
           qty: parseInt(document.getElementById('edit-item-qty').textContent, 10) || 1,
-          unit, cat,
+          unit: document.getElementById('edit-item-unit').value,
+          cat: document.getElementById('edit-item-cat').value,
           priceFils: parsedFils,
-          priceAutoFilled: false,
           note: document.getElementById('edit-item-note').value.trim(),
           urgent: state.editUrgent
         });
-        if (parsedFils > 0) await savePriceMemory(name, parsedFils, { date: todayISO(), unit, cat });
+        if (parsedFils > 0) await savePriceMemory(name, parsedFils);
         closeModal('edit-item-modal');
-        showToast(parsedFils > 0 ? `تم الحفظ في القائمة وسجل الأسعار (${formatBHD(parsedFils)}) ✓` : 'تم حفظ التعديلات ✓');
+        showToast(parsedFils > 0 ? `تم الحفظ في القائمة وذاكرة الأسعار (${formatBHD(parsedFils)}) ✓` : 'تم حفظ التعديلات ✓');
       }
       else if (action === 'delete-from-edit') {
         const id = document.getElementById('edit-item-id').value;
@@ -4330,7 +3791,7 @@ RULES:
       else if (action === 'open-transfer-expense') {
         const bought = state.items.filter(i => i.bought);
         if (!bought.length) return;
-        const sumFils = bought.reduce((s, i) => s + getItemLineFils(i), 0);
+        const sumFils = bought.reduce((s, i) => s + getItemFils(i), 0);
         const names = bought.slice(0, 4).map(i => i.name).join('، ') + (bought.length > 4 ? ` و${bought.length - 4} أخرى` : '');
         openExpenseModal({ title: `مشتريات البيت (${bought.length} أغراض)`, amountFils: sumFils, cat: 'general', payer: state.role, date: todayISO(), note: names });
       }
@@ -4363,19 +3824,18 @@ RULES:
       else if (action === 'save-custom-essential') {
         const name = document.getElementById('custom-ess-name').value.trim();
         if (!name) { showToast('الرجاء كتابة اسم الغرض'); return; }
-        await saveCustomEssential(name, document.getElementById('custom-ess-cat').value);
+        state.customEssentials.unshift({ name, cat: document.getElementById('custom-ess-cat').value });
+        saveLocal();
         closeModal('custom-essential-modal');
+        renderEssentials();
+        showToast(`تمت إضافة "${name}" إلى الأساسيات ✓`);
       }
       else if (action === 'toggle-essential') {
         triggerHaptic(10);
         const name = btn.dataset.name;
         const existing = state.items.find(i => !i.bought && i.name.trim() === name);
         if (existing) { await removeItemById(existing.id, false); showToast(`تمت إزالة "${name}"`); }
-        else {
-          const mem = findLearnedPriceEntry(name);
-          await addParsedItem({ name, qty: 1, unit: mem?.lastUnit || 'حبة', urgent: false, cat: btn.dataset.cat, suggestedUnitFils: mem ? getMemoryFils(mem) : 0 });
-          showToast(`تمت إضافة "${name}" ✓`);
-        }
+        else { await addParsedItem({ name, qty: 1, unit: 'حبة', urgent: false, cat: btn.dataset.cat }); showToast(`تمت إضافة "${name}" ✓`); }
         renderEssentials();
       }
       else if (action === 'apply-bundle') {
@@ -4383,8 +3843,7 @@ RULES:
         if (!b) return;
         for (const name of b.items) {
           if (!state.items.some(i => !i.bought && i.name.trim() === name)) {
-            const mem = findLearnedPriceEntry(name);
-            await addParsedItem({ name, qty: 1, unit: mem?.lastUnit || 'حبة', urgent: false, cat: guessCategory(name), suggestedUnitFils: mem ? getMemoryFils(mem) : 0 });
+            await addParsedItem({ name, qty: 1, unit: 'حبة', urgent: false, cat: guessCategory(name) });
           }
         }
         showToast(`تمت إضافة ${b.title} ✓`);
@@ -4476,10 +3935,7 @@ RULES:
       const item = state.invDraft.items[idx];
       if (!item) return;
 
-      if (field === 'name') {
-        item.name = e.target.value.trim();
-        renderInvoiceRows();
-      }
+      if (field === 'name') item.name = e.target.value.trim();
       else if (field === 'cat') item.cat = e.target.value;
       else if (field === 'unit') item.unit = e.target.value;
       else if (field === 'qty') {
@@ -4498,7 +3954,7 @@ RULES:
     });
 
     // Standard Input Listeners
-    document.getElementById('omni-input').addEventListener('input', updateAutocompleteAndPricePreview);
+    document.getElementById('omni-input').addEventListener('input', updateAutocomplete);
     document.getElementById('omni-input').addEventListener('keydown', (e) => {
       if (e.key === 'Enter') { e.preventDefault(); submitOmniInput(); }
     });
@@ -4527,8 +3983,8 @@ RULES:
           askConfirm('استعادة النسخة الاحتياطية', 'سيتم استبدال البيانات الحالية بالبيانات الموجودة في ملف النسخة الاحتياطية.', async () => {
             if (Array.isArray(data.items)) state.items = data.items;
             if (Array.isArray(data.expenses)) state.expenses = data.expenses;
-            if (data.priceMemory && typeof data.priceMemory === 'object') state.priceMemory = data.priceMemory;
-            if (data.productDict && typeof data.productDict === 'object') state.productDict = data.productDict;
+            if (data.dictionary) storageSet('sb_dict', { ...storageGet('sb_dict', {}), ...data.dictionary });
+          if (data.priceMemory && typeof data.priceMemory === 'object') state.priceMemory = data.priceMemory;
             if (Array.isArray(data.customEssentials)) state.customEssentials = data.customEssentials;
             if (data.prefs && typeof data.prefs === 'object') {
               state.prefs = { ...DEFAULT_PREFS, ...data.prefs };
@@ -4555,6 +4011,147 @@ RULES:
     });
 
     // ==================== INSTANT LOCAL-FIRST BOOTSTRAP ====================
+
+    // ==================== القاموس وسجل الأسعار والمتكرر ====================
+    function dictKeys(it) {
+      const d = normalizeItemKey(it.originalName || '');
+      return [it.barcode ? 'b' + it.barcode : '', d ? 'd' + d : ''].filter(Boolean);
+    }
+    function applyDictionary(items) {
+      const dict = storageGet('sb_dict', {});
+      items.forEach(it => {
+        const hit = dictKeys(it).map(k => dict[k]).find(Boolean);
+        if (hit) { it.name = hit.ar; it.cat = hit.cat; it.learned = true; }
+      });
+    }
+    async function learnDictionary(items) {
+      const add = {};
+      items.forEach(it => dictKeys(it).forEach(k => { add[k] = { ar: it.name.trim(), cat: it.cat }; }));
+      if (!Object.keys(add).length) return;
+      storageSet('sb_dict', { ...storageGet('sb_dict', {}), ...add });
+      if (state.fbReady && state.fbDb && fbMod) {
+        try { await fbMod.fsMod.setDoc(householdDoc('dictionary'), add, { merge: true }); } catch (e) {}
+      }
+    }
+    function allHistory() {
+      const map = {};
+      const put = (name, d, f, u) => {
+        const k = normalizeItemKey(name);
+        if (!k || !d || !(f > 0)) return;
+        const e = map[k] || (map[k] = { name, list: [] });
+        if (!e.list.some(h => h.d === d && h.f === f)) e.list.push({ d, f, u: u || '' });
+      };
+      state.expenses.forEach(x => (x.items || []).forEach(i => put(i.name, x.date, i.unitPriceFils, i.unit)));
+      Object.values(state.priceMemory).forEach(m => (m.hist || []).forEach(h => put(m.name, h.d, h.f, h.u)));
+      Object.values(map).forEach(e => e.list.sort((a, b) => a.d.localeCompare(b.d)));
+      return map;
+    }
+    function priceBadge(it, hist, date) {
+      const list = (hist[normalizeItemKey(it.name)]?.list || []).filter(h => h.d <= date && (!h.u || h.u === it.unit));
+      const prev = list[list.length - 1];
+      if (!prev) return '<span class="text-sec">صنف جديد</span>';
+      const diff = it.unitPriceFils - prev.f;
+      const txt = diff < 0 ? `📉 أرخص ${-diff} فلس` : diff > 0 ? `📈 أغلى ${diff} فلس` : 'نفس السعر';
+      const color = diff < 0 ? 'text-emerald-500' : diff > 0 ? 'text-rose-500' : 'text-sec';
+      return `<button type="button" class="${color}" data-sb="hist" data-name="${escapeHtml(it.name)}">${txt} (${prev.d})</button>`;
+    }
+    const baseInvRows = renderInvoiceRows;
+    renderInvoiceRows = function () {
+      baseInvRows();
+      const hist = allHistory();
+      const date = document.getElementById('inv-date-input').value || todayISO();
+      document.querySelectorAll('[data-inv-row]').forEach(row => {
+        const it = state.invDraft.items[row.dataset.invRow];
+        row.insertAdjacentHTML('beforeend', `<div class="text-xs font-extrabold flex justify-between gap-2">${priceBadge(it, hist, date)}${it.learned ? '<span class="accent-text">من قاموسك ✓</span>' : ''}</div>`);
+      });
+    };
+    function frequentItems() {
+      const open = new Set(state.items.filter(i => !i.bought).map(i => normalizeItemKey(i.name)));
+      return Object.entries(allHistory())
+        .map(([k, e]) => ({ k, name: e.name, n: new Set(e.list.map(h => h.d)).size }))
+        .filter(x => x.n >= 2 && !open.has(x.k))
+        .sort((a, b) => b.n - a.n).slice(0, 8);
+    }
+    function renderFrequent(beforeId) {
+      const anchor = document.getElementById(beforeId);
+      const id = 'freq-' + beforeId;
+      document.getElementById(id)?.remove();
+      const list = frequentItems();
+      if (!list.length || state.shoppingMode) return;
+      anchor.insertAdjacentHTML('beforebegin', `<div id="${id}" class="space-y-1.5"><div class="text-xs font-extrabold text-sec">تشترونها كثير</div>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar">${list.map(x => `<span class="surface rounded-full flex items-center shrink-0 text-xs font-extrabold">
+          <button type="button" class="touch-btn px-3" data-sb="add" data-name="${escapeHtml(x.name)}">+ ${escapeHtml(x.name)} <span class="text-sec">×${x.n}</span></button>
+          <button type="button" class="touch-btn" aria-label="إضافة للأساسيات" data-sb="star" data-name="${escapeHtml(x.name)}">⭐</button></span>`).join('')}</div></div>`);
+    }
+    const baseList = renderList;
+    renderList = function () { baseList(); renderFrequent('active-items-container'); };
+    const baseEss = renderEssentials;
+    renderEssentials = function () { baseEss(); renderFrequent('essentials-grid'); };
+    document.addEventListener('click', async (ev) => {
+      const b = ev.target.closest('[data-sb]');
+      if (!b) return;
+      if (b.dataset.sb === 'past') return;
+      ev.stopPropagation();
+      const name = b.dataset.name;
+      if (b.dataset.sb === 'add') {
+        await addParsedItem({ name, qty: 1, unit: 'حبة', cat: guessCategory(name) });
+        renderList(); renderEssentials();
+      } else if (b.dataset.sb === 'star') {
+        if (!getAllEssentials().some(e => e.name === name)) {
+          state.customEssentials.push({ name, cat: guessCategory(name) });
+          saveLocal(); renderEssentials();
+        }
+        showToast(`"${name}" في الأساسيات ✓`);
+      } else {
+        const e = allHistory()[normalizeItemKey(name)] || allHistory()[normalizeItemKey(getRememberedEntry(name)?.name)];
+        showToast(e ? e.list.slice(-5).reverse().map(h => `${h.d}: ${formatBHD(h.f)}`).join(' | ') : 'ما فيه سجل بعد', [], 6000);
+      }
+    }, true);
+
+    async function factoryReset() {
+      if (prompt('سيتم مسح القائمة والفواتير والأسعار والقاموس من هذا الجهاز ومن السحابة (لكل من يستخدم رمز البيت). اكتب: مسح') !== 'مسح') return;
+      if (!(state.fbReady && state.fbDb && fbMod)) { showToast('لازم تكون المزامنة متصلة عشان تنمسح السحابة'); return; }
+      try {
+        detachFirestoreListeners();
+        const wipe = Promise.all(['items', 'expenses', 'priceMemory', 'dictionary'].map(n => fbMod.fsMod.setDoc(householdDoc(n), {})));
+        await Promise.race([wipe, new Promise((_, no) => setTimeout(() => no(new Error('انتهت المهلة')), 15000))]);
+        Object.keys(localStorage).filter(k => k.startsWith('sb_')).forEach(k => localStorage.removeItem(k));
+        location.reload();
+      } catch (err) {
+        attachFirestoreListeners();
+        showToast('ما تم المسح: ' + (err.code || err.message), [], 8000);
+      }
+    }
+    document.getElementById('factory-reset-btn').addEventListener('click', factoryReset);
+
+    function openPast() {
+      const box = document.createElement('div');
+      box.id = 'past-screen';
+      box.innerHTML = `<div class="past-head"><button type="button" class="touch-btn px-4 rounded-2xl elevated font-black">إغلاق</button><h2 class="text-lg font-black">مشترياتي السابقة</h2></div>
+        <input type="search" placeholder="ابحث: موز، زيت، رز..." class="w-full h-12 px-4 rounded-2xl elevated font-bold"><div id="past-list"></div>`;
+      document.body.appendChild(box);
+      const items = Object.values(allHistory()).sort((a, b) => b.list[b.list.length - 1].d.localeCompare(a.list[a.list.length - 1].d));
+      const draw = q => {
+        const shown = items.filter(x => !q || x.name.includes(q) || sameItem(q, x.name));
+        box.querySelector('#past-list').innerHTML = shown.map(x => {
+          const last = x.list[x.list.length - 1];
+          return `<button type="button" class="surface past-row" data-name="${escapeHtml(x.name)}" data-unit="${escapeHtml(last.u || 'حبة')}">
+            <span><b>${escapeHtml(x.name)}</b><small class="text-sec">${last.d}</small></span><span class="accent-text font-black">${formatBHD(last.f)} +</span></button>`;
+        }).join('') || '<p class="text-center text-sec py-8">ما فيه مشتريات محفوظة</p>';
+      };
+      draw('');
+      box.querySelector('input').addEventListener('input', e => draw(e.target.value.trim()));
+      box.addEventListener('click', async e => {
+        if (e.target.closest('.past-head button')) return box.remove();
+        const row = e.target.closest('.past-row');
+        if (!row) return;
+        const name = row.dataset.name;
+        await addParsedItem({ name, qty: 1, unit: row.dataset.unit, cat: guessCategory(name) });
+        showToast(`انضاف "${name}" للقائمة ✓`);
+      });
+    }
+    document.addEventListener('click', e => { if (e.target.closest('[data-sb="past"]')) openPast(); });
+
     function populateSelects() {
       const catOpts = CATEGORIES.map(c => `<option value="${escapeHtml(c.id)}">${c.icon} ${escapeHtml(c.name)}</option>`).join('');
       document.getElementById('edit-item-cat').innerHTML = catOpts;
