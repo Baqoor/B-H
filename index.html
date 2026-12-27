@@ -1188,6 +1188,7 @@
             </div>
           </button>
 
+          <button type="button" id="factory-reset-btn" class="touch-btn w-full rounded-2xl bg-rose-600 text-white text-sm font-black">ضبط المصنع (مسح كل شيء)</button>
           <button type="button" data-action="confirm-reset-settings"
             class="settings-row touch-btn w-full px-3.5 py-3.5 flex items-center justify-between gap-3 text-right active:bg-[var(--bg-elevated)] transition"
             data-keywords="إعادة ضبط الإعدادات الافتراضية تصفير">
@@ -2071,6 +2072,7 @@
       const { onSnapshot } = fbMod.fsMod;
 
       try {
+        Object.values(storageGet('sb_pending_exp', {})).forEach(pushExpense);
         state.unsubs.push(onSnapshot(householdDoc('items'), snap => {
           setSyncStatus('connected');
           const data = snap.exists() ? (snap.data() || {}) : {};
@@ -2083,7 +2085,7 @@
 
         state.unsubs.push(onSnapshot(householdDoc('expenses'), snap => {
           const data = snap.exists() ? (snap.data() || {}) : {};
-          const list = Object.values(data).filter(v => v && v.id);
+          const list = mergeCloudExpenses(data);
           list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
           state.expenses = list;
           saveLocal();
@@ -2091,7 +2093,7 @@
         }, () => {}));
 
         state.unsubs.push(onSnapshot(householdDoc('dictionary'), snap => {
-          if (snap.exists()) storageSet('sb_dict', { ...storageGet('sb_dict', {}), ...snap.data() });
+          if (snap.exists()) storageSet('sb_dict', snap.data() || {});
         }, () => {}));
 
         state.unsubs.push(onSnapshot(householdDoc('priceMemory'), snap => {
@@ -2210,19 +2212,37 @@
       promise.catch(err => showToast('تعذرت المزامنة: ' + (err.code || err.message), [], 8000));
     }
 
+    function dropPending(id) {
+      const p = storageGet('sb_pending_exp', {}); delete p[id]; storageSet('sb_pending_exp', p);
+    }
+    function pushExpense(exp) {
+      if (!(state.fbReady && state.fbDb && fbMod)) return;
+      try {
+        fbMod.fsMod.setDoc(householdDoc('expenses'), { [exp.id]: exp }, { merge: true })
+          .then(() => dropPending(exp.id))
+          .catch(err => showToast('الفاتورة محفوظة في هذا الجهاز فقط: ' + (err.code || err.message), [], 8000));
+      } catch (err) { showToast('تعذرت المزامنة: ' + err.message, [], 8000); }
+    }
+    function mergeCloudExpenses(cloud) {
+      const pending = storageGet('sb_pending_exp', {});
+      const map = { ...cloud };
+      Object.values(pending).forEach(e => { map[e.id] = e; });
+      return Object.values(map).filter(v => v && v.id);
+    }
+
     async function upsertExpense(exp) {
+      storageSet('sb_pending_exp', { ...storageGet('sb_pending_exp', {}), [exp.id]: exp });
       const idx = state.expenses.findIndex(e => e.id === exp.id);
       if (idx >= 0) state.expenses[idx] = exp;
       else state.expenses.unshift(exp);
       state.expenses.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
       saveLocal();
       renderExpenses();
-      if (state.fbReady && state.fbDb && fbMod) {
-        cloudWrite(fbMod.fsMod.setDoc(householdDoc('expenses'), { [exp.id]: exp }, { merge: true }));
-      }
+      pushExpense(exp);
     }
 
     async function removeExpenseById(id) {
+      dropPending(id);
       const target = state.expenses.find(e => e.id === id);
       if (!target) return;
       state.expenses = state.expenses.filter(e => e.id !== id);
@@ -2650,6 +2670,11 @@ RULES:
       const updateMem = document.getElementById('inv-opt-memory').checked;
       const checkOffList = document.getElementById('inv-opt-checkoff').checked;
 
+      const sum = items.reduce((t, it) => t + it.totalFils, 0);
+      if (invoiceNo && state.expenses.some(e => e.invoiceNo === invoiceNo && e.date === date && (!saveGrouped || e.amountFils === sum))) {
+        showToast('هذه الفاتورة مسجلة مسبقاً، ما انحفظت مرة ثانية', [], 6000);
+        return;
+      }
       learnDictionary(items);
 
       // 1. Save to Expenses (history badge reads these)
@@ -4007,6 +4032,22 @@ RULES:
         showToast(e ? e.list.slice(-5).reverse().map(h => `${h.d}: ${formatBHD(h.f)}`).join(' | ') : 'ما فيه سجل بعد', [], 6000);
       }
     }, true);
+
+    async function factoryReset() {
+      if (prompt('سيتم مسح القائمة والفواتير والأسعار والقاموس من هذا الجهاز ومن السحابة (لكل من يستخدم رمز البيت). اكتب: مسح') !== 'مسح') return;
+      if (!(state.fbReady && state.fbDb && fbMod)) { showToast('لازم تكون المزامنة متصلة عشان تنمسح السحابة'); return; }
+      try {
+        detachFirestoreListeners();
+        const wipe = Promise.all(['items', 'expenses', 'priceMemory', 'dictionary'].map(n => fbMod.fsMod.setDoc(householdDoc(n), {})));
+        await Promise.race([wipe, new Promise((_, no) => setTimeout(() => no(new Error('انتهت المهلة')), 15000))]);
+        Object.keys(localStorage).filter(k => k.startsWith('sb_')).forEach(k => localStorage.removeItem(k));
+        location.reload();
+      } catch (err) {
+        attachFirestoreListeners();
+        showToast('ما تم المسح: ' + (err.code || err.message), [], 8000);
+      }
+    }
+    document.getElementById('factory-reset-btn').addEventListener('click', factoryReset);
 
     function populateSelects() {
       const catOpts = CATEGORIES.map(c => `<option value="${escapeHtml(c.id)}">${c.icon} ${escapeHtml(c.name)}</option>`).join('');
