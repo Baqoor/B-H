@@ -2156,7 +2156,7 @@
       saveLocal();
       renderAll();
       if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('items'), { [item.id]: item }, { merge: true }); } catch (e) {}
+        cloudWrite(fbMod.fsMod.setDoc(householdDoc('items'), { [item.id]: item }, { merge: true }));
       }
     }
 
@@ -2167,7 +2167,7 @@
       saveLocal();
       renderAll();
       if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('items'), { [id]: fbMod.fsMod.deleteField() }, { merge: true }); } catch (e) {}
+        cloudWrite(fbMod.fsMod.setDoc(householdDoc('items'), { [id]: fbMod.fsMod.deleteField() }, { merge: true }));
       }
       if (withUndo) {
         showToast(`تم حذف "${target.name}"`, [{ label: 'تراجع', onClick: () => upsertItem(target) }], 5000);
@@ -2188,7 +2188,7 @@
       saveLocal();
       syncSettingsUI();
       if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('priceMemory'), { [key]: entry }, { merge: true }); } catch (e) {}
+        cloudWrite(fbMod.fsMod.setDoc(householdDoc('priceMemory'), { [key]: entry }, { merge: true }));
       }
     }
 
@@ -2201,9 +2201,13 @@
       renderList();
       syncSettingsUI();
       if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('priceMemory'), { [key]: fbMod.fsMod.deleteField() }, { merge: true }); } catch (e) {}
+        cloudWrite(fbMod.fsMod.setDoc(householdDoc('priceMemory'), { [key]: fbMod.fsMod.deleteField() }, { merge: true }));
       }
       showToast(`تم حذف سعر "${backup.name}"`, [{ label: 'تراجع', onClick: () => savePriceMemory(backup.name, getMemoryFils(backup)) }], 5000);
+    }
+
+    function cloudWrite(promise) {
+      promise.catch(err => showToast('تعذرت المزامنة: ' + (err.code || err.message), [], 8000));
     }
 
     async function upsertExpense(exp) {
@@ -2214,7 +2218,7 @@
       saveLocal();
       renderExpenses();
       if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('expenses'), { [exp.id]: exp }, { merge: true }); } catch (e) {}
+        cloudWrite(fbMod.fsMod.setDoc(householdDoc('expenses'), { [exp.id]: exp }, { merge: true }));
       }
     }
 
@@ -2225,7 +2229,7 @@
       saveLocal();
       renderExpenses();
       if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('expenses'), { [id]: fbMod.fsMod.deleteField() }, { merge: true }); } catch (e) {}
+        cloudWrite(fbMod.fsMod.setDoc(householdDoc('expenses'), { [id]: fbMod.fsMod.deleteField() }, { merge: true }));
       }
       showToast(`تم حذف المصروف (${formatBHD(getExpenseFils(target))})`, [{ label: 'تراجع', onClick: () => upsertExpense(target) }], 5000);
     }
@@ -2472,6 +2476,7 @@ RULES:
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: AbortSignal.timeout(90000),
             body: JSON.stringify({
               contents: [{ parts: [{ text: prompt }, { inlineData }] }],
               generationConfig: { responseMimeType: 'application/json', temperature: 0.1 }
@@ -2704,7 +2709,10 @@ RULES:
       }
 
       closeModal('invoice-modal');
+      const [y, m] = date.split('-').map(Number);
+      state.expYear = y; state.expMonth = m - 1; state.expShowAll = false;
       switchTab('expenses');
+      renderExpenses();
       triggerHaptic(22);
       playChime();
       const totalFils = items.reduce((s, it) => s + it.totalFils, 0);
