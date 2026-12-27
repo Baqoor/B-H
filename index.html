@@ -18,7 +18,7 @@
   <!-- Google Font: Tajawal -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -225,6 +225,49 @@
     body.shopping-mode .hide-in-shopping { display: none !important; }
     body.shopping-mode .item-row-card { padding: 15px 14px !important; }
     body.shopping-mode .item-title-text { font-size: 1.08rem !important; }
+  
+    /* تجديد الشكل: القائمة كإيصال واحد متصل */
+    #active-items-container .space-y-2 > .item-row-card { border-radius: 4px; box-shadow: none; margin-top: 2px; }
+    #active-items-container .space-y-2 > .item-row-card:first-child { border-radius: 18px 18px 4px 4px; }
+    #active-items-container .space-y-2 > .item-row-card:last-child { border-radius: 4px 4px 18px 18px; }
+    #list-progress-card { border: 0; background: var(--accent-soft); padding: 16px; }
+    #list-est-total { font-size: 1.15rem !important; background: none; }
+    button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  
+    /* ===== تصميم «دفتر البيت» ===== */
+    body:not([data-theme]), body[data-theme="light"] { --bg-app:#e8eee9; --bg-surface:#fff; --bg-elevated:#eef3ef; --text-primary:#10241d; --text-secondary:#53675e; --border:#d5dfd8; --bg-glass:rgba(232,238,233,.92); }
+    body[data-theme="dark"] { --bg-app:#0d1613; --bg-surface:#16231e; --bg-elevated:#20312a; --text-primary:#eef6f1; --text-secondary:#9db5a9; --border:#2a3d35; --bg-glass:rgba(13,22,19,.92); }
+    body { background: var(--bg-app); color: var(--text-primary); }
+    * { font-family: 'IBM Plex Sans Arabic', 'Tajawal', sans-serif; }
+
+    /* الرأس */
+    #app-shell { padding-bottom: 13rem; }
+    #app-shell > header { border: 0; }
+    #app-shell > header .grid-cols-4 > button { flex-direction: column; min-height: 56px; border: 0; background: var(--bg-surface); border-radius: 16px; gap: 2px; font-size: 11px; }
+    #app-shell > header .grid-cols-4 > button[data-action="open-invoice-modal"] { background: var(--accent); color: #fff; }
+
+    /* بطاقة السلة: الإجمالي هو العنوان */
+    #list-progress-card { background: #123d31; color: #fff; border: 0; border-radius: 24px; padding: 20px; }
+    #list-progress-card > div:first-child { flex-direction: column; align-items: stretch; gap: 10px; }
+    #list-progress-card > div:first-child > div { flex-direction: column; align-items: flex-start; gap: 4px; order: -1; }
+    #list-progress-card #progress-text { color: #cfe3da; }
+    #list-progress-card #list-est-total { background: none; color: #ffd45c; font-size: 2rem !important; line-height: 1.3; padding: 0; }
+    #list-progress-card #progress-pct { background: none; color: #cfe3da; padding: 0; }
+    #list-progress-card .elevated { background: rgba(255,255,255,.18); height: 6px; }
+    #list-progress-card #progress-bar { background: #ffd45c; }
+
+    /* خانة الإضافة تحت، قريبة من الإبهام */
+    #tab-list > div:first-child { position: fixed; left: 0; right: 0; max-width: 28rem; margin: 0 auto !important; padding: 0 12px; bottom: calc(92px + env(safe-area-inset-bottom, 0px)); z-index: 35; }
+    #tab-list > div:first-child > .surface { border: 2px solid var(--accent); border-radius: 999px; }
+    #autocomplete-box { top: auto !important; bottom: calc(100% + 8px); left: 12px !important; right: 12px !important; max-height: 45vh; overflow-y: auto; }
+
+    /* شريط تنقل عائم */
+    nav.fixed.bottom-0 { bottom: 8px; margin-inline: auto; width: calc(100% - 24px); border: 1px solid var(--border); border-radius: 28px; background: var(--bg-surface); }
+
+    /* الأساسيات والمصروفات */
+    #essentials-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    #essentials-grid > * { border-radius: 18px; }
+    #expenses-list > * { border-radius: 8px 22px 8px 22px; }
   </style>
 </head>
 <body data-theme="dark" data-density="comfortable" class="min-h-screen">
@@ -1145,6 +1188,7 @@
             </div>
           </button>
 
+          <button type="button" id="factory-reset-btn" class="touch-btn w-full rounded-2xl bg-rose-600 text-white text-sm font-black">ضبط المصنع (مسح كل شيء)</button>
           <button type="button" data-action="confirm-reset-settings"
             class="settings-row touch-btn w-full px-3.5 py-3.5 flex items-center justify-between gap-3 text-right active:bg-[var(--bg-elevated)] transition"
             data-keywords="إعادة ضبط الإعدادات الافتراضية تصفير">
@@ -1660,7 +1704,7 @@
     function normalizeUnitAr(u) {
       const low = String(u || '').toUpperCase().trim();
       if (low === 'KG' || low === 'كيلو') return 'كيلو';
-      if (low === 'PKT' || low === 'علبة' || low === 'باكيت') return 'علبة';
+      if (low === 'PKT' || low === 'PAC' || low === 'علبة' || low === 'باكيت') return 'علبة';
       if (low === 'BOX' || low === 'CTN' || low === 'كرتون') return 'كرتون';
       if (low === 'LTR' || low === 'L' || low === 'لتر') return 'لتر';
       return 'حبة';
@@ -1740,7 +1784,12 @@
 
     function getRememberedEntry(name) {
       const key = normalizeItemKey(name);
-      return key ? (state.priceMemory[key] || null) : null;
+      if (!key) return null;
+      if (state.priceMemory[key]) return state.priceMemory[key];
+      const words = key.split('_');
+      return Object.entries(state.priceMemory)
+        .filter(([k]) => words.every(w => k.split('_').includes(w)))
+        .map(e => e[1]).sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0))[0] || null;
     }
 
     function saveLocal() {
@@ -2023,6 +2072,7 @@
       const { onSnapshot } = fbMod.fsMod;
 
       try {
+        Object.values(storageGet('sb_pending_exp', {})).forEach(pushExpense);
         state.unsubs.push(onSnapshot(householdDoc('items'), snap => {
           setSyncStatus('connected');
           const data = snap.exists() ? (snap.data() || {}) : {};
@@ -2035,11 +2085,15 @@
 
         state.unsubs.push(onSnapshot(householdDoc('expenses'), snap => {
           const data = snap.exists() ? (snap.data() || {}) : {};
-          const list = Object.values(data).filter(v => v && v.id);
+          const list = mergeCloudExpenses(data);
           list.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
           state.expenses = list;
           saveLocal();
           renderExpenses();
+        }, () => {}));
+
+        state.unsubs.push(onSnapshot(householdDoc('dictionary'), snap => {
+          if (snap.exists()) storageSet('sb_dict', snap.data() || {});
         }, () => {}));
 
         state.unsubs.push(onSnapshot(householdDoc('priceMemory'), snap => {
@@ -2104,7 +2158,7 @@
       saveLocal();
       renderAll();
       if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('items'), { [item.id]: item }, { merge: true }); } catch (e) {}
+        cloudWrite(fbMod.fsMod.setDoc(householdDoc('items'), { [item.id]: item }, { merge: true }));
       }
     }
 
@@ -2115,23 +2169,28 @@
       saveLocal();
       renderAll();
       if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('items'), { [id]: fbMod.fsMod.deleteField() }, { merge: true }); } catch (e) {}
+        cloudWrite(fbMod.fsMod.setDoc(householdDoc('items'), { [id]: fbMod.fsMod.deleteField() }, { merge: true }));
       }
       if (withUndo) {
         showToast(`تم حذف "${target.name}"`, [{ label: 'تراجع', onClick: () => upsertItem(target) }], 5000);
       }
     }
 
-    async function savePriceMemory(name, fils) {
+    async function savePriceMemory(name, fils, date = todayISO(), unit = '') {
       const key = normalizeItemKey(name);
       const safeFils = Math.round(Number(fils) || 0);
       if (!key || safeFils <= 0) return;
-      const entry = { name: String(name).trim(), priceFils: safeFils, updatedAt: Date.now(), updatedBy: state.role };
+      const old = state.priceMemory[key];
+      const hist = old ? [...(old.hist || [{ d: new Date(old.updatedAt || Date.now()).toISOString().slice(0, 10), f: getMemoryFils(old), u: old.unit || '' }])] : [];
+      if (!hist.some(h => h.d === date && h.f === safeFils)) hist.push({ d: date, f: safeFils, u: unit });
+      hist.sort((a, b) => a.d.localeCompare(b.d));
+      const last = hist[hist.length - 1];
+      const entry = { name: String(name).trim(), priceFils: last.f, unit: last.u || '', hist: hist.slice(-24), updatedAt: Date.now(), updatedBy: state.role };
       state.priceMemory[key] = entry;
       saveLocal();
       syncSettingsUI();
       if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('priceMemory'), { [key]: entry }, { merge: true }); } catch (e) {}
+        cloudWrite(fbMod.fsMod.setDoc(householdDoc('priceMemory'), { [key]: entry }, { merge: true }));
       }
     }
 
@@ -2144,31 +2203,53 @@
       renderList();
       syncSettingsUI();
       if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('priceMemory'), { [key]: fbMod.fsMod.deleteField() }, { merge: true }); } catch (e) {}
+        cloudWrite(fbMod.fsMod.setDoc(householdDoc('priceMemory'), { [key]: fbMod.fsMod.deleteField() }, { merge: true }));
       }
       showToast(`تم حذف سعر "${backup.name}"`, [{ label: 'تراجع', onClick: () => savePriceMemory(backup.name, getMemoryFils(backup)) }], 5000);
     }
 
+    function cloudWrite(promise) {
+      promise.catch(err => showToast('تعذرت المزامنة: ' + (err.code || err.message), [], 8000));
+    }
+
+    function dropPending(id) {
+      const p = storageGet('sb_pending_exp', {}); delete p[id]; storageSet('sb_pending_exp', p);
+    }
+    function pushExpense(exp) {
+      if (!(state.fbReady && state.fbDb && fbMod)) return;
+      try {
+        fbMod.fsMod.setDoc(householdDoc('expenses'), { [exp.id]: exp }, { merge: true })
+          .then(() => dropPending(exp.id))
+          .catch(err => showToast('الفاتورة محفوظة في هذا الجهاز فقط: ' + (err.code || err.message), [], 8000));
+      } catch (err) { showToast('تعذرت المزامنة: ' + err.message, [], 8000); }
+    }
+    function mergeCloudExpenses(cloud) {
+      const pending = storageGet('sb_pending_exp', {});
+      const map = { ...cloud };
+      Object.values(pending).forEach(e => { map[e.id] = e; });
+      return Object.values(map).filter(v => v && v.id);
+    }
+
     async function upsertExpense(exp) {
+      storageSet('sb_pending_exp', { ...storageGet('sb_pending_exp', {}), [exp.id]: exp });
       const idx = state.expenses.findIndex(e => e.id === exp.id);
       if (idx >= 0) state.expenses[idx] = exp;
       else state.expenses.unshift(exp);
       state.expenses.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0));
       saveLocal();
       renderExpenses();
-      if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('expenses'), { [exp.id]: exp }, { merge: true }); } catch (e) {}
-      }
+      pushExpense(exp);
     }
 
     async function removeExpenseById(id) {
+      dropPending(id);
       const target = state.expenses.find(e => e.id === id);
       if (!target) return;
       state.expenses = state.expenses.filter(e => e.id !== id);
       saveLocal();
       renderExpenses();
       if (state.fbReady && state.fbDb && fbMod) {
-        try { await fbMod.fsMod.setDoc(householdDoc('expenses'), { [id]: fbMod.fsMod.deleteField() }, { merge: true }); } catch (e) {}
+        cloudWrite(fbMod.fsMod.setDoc(householdDoc('expenses'), { [id]: fbMod.fsMod.deleteField() }, { merge: true }));
       }
       showToast(`تم حذف المصروف (${formatBHD(getExpenseFils(target))})`, [{ label: 'تراجع', onClick: () => upsertExpense(target) }], 5000);
     }
@@ -2225,7 +2306,7 @@
 
       // Parse AlHelli itemized table lines:
       // Barcode | Description | Unit (KG/PKT/PCS/BOX/EA/CTN) | Qty | Rate | Gross | Disc | VAT% | VATAmt | Total
-      const lineRegex = /^(\d{5,15})\s+(.+?)\s+(KG|PKT|PCS|BOX|EA|CTN)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s*$/i;
+      const lineRegex = /^(\d{3,15})\s+(.+?)\s+(KG|PKT|PCS|PC|PAC|BOX|EA|CTN)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s+(\d+(?:\.\d+)?)\s*$/i;
       const mergedMap = new Map();
 
       for (const line of allLines) {
@@ -2246,6 +2327,7 @@
           prev.unitPriceFils = Math.round(prev.totalFils / (prev.qty || 1));
         } else {
           mergedMap.set(key, {
+            barcode,
             name: translateAlHelliLabel(rawDesc),
             originalName: rawDesc,
             unit,
@@ -2360,6 +2442,13 @@
       return { bestModel, models: state.geminiModels };
     }
 
+    // التاريخ المطبوع (يوم/شهر/سنة) هو المرجع، ونحوله بأنفسنا
+    function invoiceDate(raw, iso) {
+      const m = String(raw || '').match(/(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})/);
+      if (m && +m[2] <= 12 && +m[1] <= 31) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+      return /^\d{4}-\d{2}-\d{2}$/.test(iso) ? iso : todayISO();
+    }
+
     async function parseInvoiceWithGemini(file) {
       const key = cleanGeminiKey(state.geminiKey);
       if (!key) throw new Error('مفتاح Gemini API غير مضاف في الإعدادات');
@@ -2387,11 +2476,13 @@
   "store": "اسم المحل بالعربي (مثلاً: أسواق الحلي)",
   "invoiceNo": "رقم الفاتورة إن وجد أو نص فارغ",
   "date": "YYYY-MM-DD",
+  "rawDate": "التاريخ كما هو مطبوع حرفياً",
   "totalBHD": 0.000,
   "items": [
     {
       "nameAr": "اسم الصنف مترجماً لعربي طبيعي واضح (مثلاً: برتقال مصري أبو سرة، بيض الحلي كبير 30 حبة)",
       "originalName": "Original name from receipt",
+      "barcode": "الباركود إن وجد",
       "unit": "كيلو | حبة | علبة | كرتون | لتر",
       "qty": 1,
       "unitPriceBHD": 0.000,
@@ -2404,6 +2495,7 @@ RULES:
 - Merge duplicate rows (same product appearing multiple times) by summing qty and totalBHD.
 - unitPriceBHD MUST be VAT-inclusive price per 1 unit or 1 KG (totalBHD / qty), rounded to 3 decimals.
 - Unify all BHD amounts to 3 decimal places.
+- Bahrain receipts print dates as DD/MM/YYYY (06/12/2026 is 6 December 2026). Never read them as MM/DD.
 - Return ONLY JSON.`;
 
       let lastErr = null;
@@ -2413,6 +2505,7 @@ RULES:
           const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(key)}`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: AbortSignal.timeout(90000),
             body: JSON.stringify({
               contents: [{ parts: [{ text: prompt }, { inlineData }] }],
               generationConfig: { responseMimeType: 'application/json', temperature: 0.1 }
@@ -2433,6 +2526,7 @@ RULES:
             return {
               name: String(it.nameAr || it.originalName || 'صنف').trim(),
               originalName: String(it.originalName || '').trim(),
+              barcode: String(it.barcode || '').replace(/\D/g, ''),
               unit: normalizeUnitAr(it.unit),
               qty,
               unitPriceFils,
@@ -2452,7 +2546,7 @@ RULES:
           return {
             store: String(parsed.store || 'مشتريات السوبرماركت').trim(),
             invoiceNo: String(parsed.invoiceNo || '').trim(),
-            date: /^\d{4}-\d{2}-\d{2}$/.test(parsed.date) ? parsed.date : todayISO(),
+            date: invoiceDate(parsed.rawDate, parsed.date),
             payer: state.role,
             items
           };
@@ -2564,6 +2658,7 @@ RULES:
           ? await parseInvoiceWithGemini(state.invFile)
           : await parseAlHelliPdfLocally(state.invFile);
         document.getElementById('inv-loading-box').classList.add('hidden');
+        applyDictionary(draft.items);
         openInvoiceReview(draft);
       } catch (err) {
         document.getElementById('inv-loading-box').classList.add('hidden');
@@ -2584,7 +2679,14 @@ RULES:
       const updateMem = document.getElementById('inv-opt-memory').checked;
       const checkOffList = document.getElementById('inv-opt-checkoff').checked;
 
-      // 1. Save to Expenses
+      const sum = items.reduce((t, it) => t + it.totalFils, 0);
+      if (invoiceNo && state.expenses.some(e => e.invoiceNo === invoiceNo && e.date === date && (!saveGrouped || e.amountFils === sum))) {
+        showToast('هذه الفاتورة مسجلة مسبقاً، ما انحفظت مرة ثانية', [], 6000);
+        return;
+      }
+      learnDictionary(items);
+
+      // 1. Save to Expenses (history badge reads these)
       if (saveGrouped) {
         const totalFils = items.reduce((s, it) => s + it.totalFils, 0);
         await upsertExpense({
@@ -2622,7 +2724,7 @@ RULES:
       // 2. Update Smart Price Memory (VAT-inclusive per-unit price)
       if (updateMem) {
         for (const it of items) {
-          if (it.unitPriceFils > 0) await savePriceMemory(it.name, it.unitPriceFils);
+          if (it.unitPriceFils > 0) await savePriceMemory(it.name, it.unitPriceFils, date, it.unit);
         }
       }
 
@@ -2634,14 +2736,17 @@ RULES:
           const liNorm = normalizeItemKey(li.name);
           const match = invKeys.find(k => k.norm.includes(liNorm) || liNorm.includes(k.norm) || (k.orig && (k.orig.includes(liNorm) || liNorm.includes(k.orig))));
           if (match) {
-            await upsertItem({ ...li, bought: true, boughtBy: payer, priceFils: match.fils || getItemFils(li) });
+            await upsertItem({ ...li, bought: true, boughtBy: payer, priceFils: match.fils ? Math.round(match.fils * (li.qty || 1)) : getItemFils(li) });
             checkedCount++;
           }
         }
       }
 
       closeModal('invoice-modal');
+      const [y, m] = date.split('-').map(Number);
+      state.expYear = y; state.expMonth = m - 1; state.expShowAll = false;
       switchTab('expenses');
+      renderExpenses();
       triggerHaptic(22);
       playChime();
       const totalFils = items.reduce((s, it) => s + it.totalFils, 0);
@@ -2710,13 +2815,15 @@ RULES:
       const box = document.getElementById('autocomplete-box');
       const q = input.value.trim();
       if (!q || q.includes('،') || q.includes(',')) { box.classList.add('hidden'); return; }
-      const matches = getAllEssentials().filter(e => e.name.includes(q)).slice(0, 5);
+      const known = getAllEssentials();
+      Object.values(state.priceMemory).forEach(m => { if (!known.some(e => e.name === m.name)) known.push({ name: m.name, icon: '🧾' }); });
+      const matches = known.filter(e => e.name.includes(q)).slice(0, 6);
       if (!matches.length) { box.classList.add('hidden'); return; }
       box.innerHTML = matches.map(m => `
         <button type="button" data-action="pick-autocomplete" data-name="${escapeHtml(m.name)}"
           class="touch-btn w-full px-4 py-3 flex items-center justify-between text-right hover:bg-emerald-500/10 text-sm font-bold">
           <span>${m.icon} ${escapeHtml(m.name)}</span>
-          <span class="text-xs accent-text font-extrabold">+ إضافة</span>
+          <span class="text-xs accent-text font-extrabold">${getRememberedEntry(m.name) ? '≈ ' + formatBHD(getMemoryFils(getRememberedEntry(m.name))) + ' ' : ''}+ إضافة</span>
         </button>
       `).join('');
       box.classList.remove('hidden');
@@ -2794,7 +2901,7 @@ RULES:
           const itemFils = getItemFils(i);
           if (itemFils > 0) return sum + itemFils;
           const mem = getRememberedEntry(i.name);
-          return sum + (mem ? getMemoryFils(mem) : 0);
+          return sum + (mem ? Math.round(getMemoryFils(mem) * (i.qty || 1)) : 0);
         }, 0);
         const estEl = document.getElementById('list-est-total');
         if (state.prefs.showEstTotal && estFils > 0) {
@@ -2910,7 +3017,7 @@ RULES:
               <span class="px-2 py-0.5 rounded-lg elevated text-[11px] font-black tabular-nums">${escapeHtml(item.qty || 1)} ${escapeHtml(item.unit || 'حبة')}</span>
               ${item.urgent && !item.bought ? `<span class="px-1.5 py-0.5 rounded-lg bg-rose-500/15 text-rose-500 text-[10px] font-black">⚡ مستعجل</span>` : ''}
               ${fils > 0 ? `<span class="px-2 py-0.5 rounded-lg accent-soft text-[11px] font-black tabular-nums">${formatBHD(fils)}</span>` : ''}
-              ${memFils > 0 ? `<span class="px-2 py-0.5 rounded-lg elevated text-sec text-[11px] font-black tabular-nums">🧠 ${formatBHD(memFils)}</span>` : ''}
+              ${memFils > 0 ? `<span data-sb="hist" data-name="${escapeHtml(item.name)}" class="px-2 py-0.5 rounded-lg elevated text-sec text-[11px] font-black tabular-nums">🧠 ${formatBHD(memFils)}</span>` : ''}
             </div>
             <div class="text-[11px] font-bold mt-1 flex items-center gap-2 flex-wrap">
               <span class="${addedBadgeColor}">${escapeHtml(item.bought ? genderBought(item.boughtBy || state.role) : genderAdded(item.addedBy))}</span>
@@ -3300,6 +3407,7 @@ RULES:
         items: state.items,
         expenses: state.expenses,
         priceMemory: state.priceMemory,
+        dictionary: storageGet('sb_dict', {}),
         customEssentials: state.customEssentials,
         prefs: state.prefs
       };
@@ -3555,7 +3663,7 @@ RULES:
         if (nowBought && state.prefs.autoFillPrice && getItemFils(item) === 0) {
           const mem = getRememberedEntry(item.name);
           const memFils = mem ? getMemoryFils(mem) : 0;
-          if (memFils > 0) { autoFilledFils = memFils; updated.priceFils = autoFilledFils; }
+          if (memFils > 0) { autoFilledFils = memFils; autoFilledFils = Math.round(memFils * (item.qty || 1)); updated.priceFils = autoFilledFils; }
         }
 
         await upsertItem(updated);
@@ -3810,7 +3918,8 @@ RULES:
           askConfirm('استعادة النسخة الاحتياطية', 'سيتم استبدال البيانات الحالية بالبيانات الموجودة في ملف النسخة الاحتياطية.', async () => {
             if (Array.isArray(data.items)) state.items = data.items;
             if (Array.isArray(data.expenses)) state.expenses = data.expenses;
-            if (data.priceMemory && typeof data.priceMemory === 'object') state.priceMemory = data.priceMemory;
+            if (data.dictionary) storageSet('sb_dict', { ...storageGet('sb_dict', {}), ...data.dictionary });
+          if (data.priceMemory && typeof data.priceMemory === 'object') state.priceMemory = data.priceMemory;
             if (Array.isArray(data.customEssentials)) state.customEssentials = data.customEssentials;
             if (data.prefs && typeof data.prefs === 'object') {
               state.prefs = { ...DEFAULT_PREFS, ...data.prefs };
@@ -3837,6 +3946,118 @@ RULES:
     });
 
     // ==================== INSTANT LOCAL-FIRST BOOTSTRAP ====================
+
+    // ==================== القاموس وسجل الأسعار والمتكرر ====================
+    function dictKeys(it) {
+      const d = normalizeItemKey(it.originalName || '');
+      return [it.barcode ? 'b' + it.barcode : '', d ? 'd' + d : ''].filter(Boolean);
+    }
+    function applyDictionary(items) {
+      const dict = storageGet('sb_dict', {});
+      items.forEach(it => {
+        const hit = dictKeys(it).map(k => dict[k]).find(Boolean);
+        if (hit) { it.name = hit.ar; it.cat = hit.cat; it.learned = true; }
+      });
+    }
+    async function learnDictionary(items) {
+      const add = {};
+      items.forEach(it => dictKeys(it).forEach(k => { add[k] = { ar: it.name.trim(), cat: it.cat }; }));
+      if (!Object.keys(add).length) return;
+      storageSet('sb_dict', { ...storageGet('sb_dict', {}), ...add });
+      if (state.fbReady && state.fbDb && fbMod) {
+        try { await fbMod.fsMod.setDoc(householdDoc('dictionary'), add, { merge: true }); } catch (e) {}
+      }
+    }
+    function allHistory() {
+      const map = {};
+      const put = (name, d, f, u) => {
+        const k = normalizeItemKey(name);
+        if (!k || !d || !(f > 0)) return;
+        const e = map[k] || (map[k] = { name, list: [] });
+        if (!e.list.some(h => h.d === d && h.f === f)) e.list.push({ d, f, u: u || '' });
+      };
+      state.expenses.forEach(x => (x.items || []).forEach(i => put(i.name, x.date, i.unitPriceFils, i.unit)));
+      Object.values(state.priceMemory).forEach(m => (m.hist || []).forEach(h => put(m.name, h.d, h.f, h.u)));
+      Object.values(map).forEach(e => e.list.sort((a, b) => a.d.localeCompare(b.d)));
+      return map;
+    }
+    function priceBadge(it, hist, date) {
+      const list = (hist[normalizeItemKey(it.name)]?.list || []).filter(h => h.d <= date && (!h.u || h.u === it.unit));
+      const prev = list[list.length - 1];
+      if (!prev) return '<span class="text-sec">صنف جديد</span>';
+      const diff = it.unitPriceFils - prev.f;
+      const txt = diff < 0 ? `📉 أرخص ${-diff} فلس` : diff > 0 ? `📈 أغلى ${diff} فلس` : 'نفس السعر';
+      const color = diff < 0 ? 'text-emerald-500' : diff > 0 ? 'text-rose-500' : 'text-sec';
+      return `<button type="button" class="${color}" data-sb="hist" data-name="${escapeHtml(it.name)}">${txt} (${prev.d})</button>`;
+    }
+    const baseInvRows = renderInvoiceRows;
+    renderInvoiceRows = function () {
+      baseInvRows();
+      const hist = allHistory();
+      const date = document.getElementById('inv-date-input').value || todayISO();
+      document.querySelectorAll('[data-inv-row]').forEach(row => {
+        const it = state.invDraft.items[row.dataset.invRow];
+        row.insertAdjacentHTML('beforeend', `<div class="text-xs font-extrabold flex justify-between gap-2">${priceBadge(it, hist, date)}${it.learned ? '<span class="accent-text">من قاموسك ✓</span>' : ''}</div>`);
+      });
+    };
+    function frequentItems() {
+      const open = new Set(state.items.filter(i => !i.bought).map(i => normalizeItemKey(i.name)));
+      return Object.entries(allHistory())
+        .map(([k, e]) => ({ k, name: e.name, n: new Set(e.list.map(h => h.d)).size }))
+        .filter(x => x.n >= 2 && !open.has(x.k))
+        .sort((a, b) => b.n - a.n).slice(0, 8);
+    }
+    function renderFrequent(beforeId) {
+      const anchor = document.getElementById(beforeId);
+      const id = 'freq-' + beforeId;
+      document.getElementById(id)?.remove();
+      const list = frequentItems();
+      if (!list.length || state.shoppingMode) return;
+      anchor.insertAdjacentHTML('beforebegin', `<div id="${id}" class="space-y-1.5"><div class="text-xs font-extrabold text-sec">تشترونها كثير</div>
+        <div class="flex gap-2 overflow-x-auto no-scrollbar">${list.map(x => `<span class="surface rounded-full flex items-center shrink-0 text-xs font-extrabold">
+          <button type="button" class="touch-btn px-3" data-sb="add" data-name="${escapeHtml(x.name)}">+ ${escapeHtml(x.name)} <span class="text-sec">×${x.n}</span></button>
+          <button type="button" class="touch-btn" aria-label="إضافة للأساسيات" data-sb="star" data-name="${escapeHtml(x.name)}">⭐</button></span>`).join('')}</div></div>`);
+    }
+    const baseList = renderList;
+    renderList = function () { baseList(); renderFrequent('active-items-container'); };
+    const baseEss = renderEssentials;
+    renderEssentials = function () { baseEss(); renderFrequent('essentials-grid'); };
+    document.addEventListener('click', async (ev) => {
+      const b = ev.target.closest('[data-sb]');
+      if (!b) return;
+      ev.stopPropagation();
+      const name = b.dataset.name;
+      if (b.dataset.sb === 'add') {
+        await addParsedItem({ name, qty: 1, unit: 'حبة', cat: guessCategory(name) });
+        renderList(); renderEssentials();
+      } else if (b.dataset.sb === 'star') {
+        if (!getAllEssentials().some(e => e.name === name)) {
+          state.customEssentials.push({ name, cat: guessCategory(name) });
+          saveLocal(); renderEssentials();
+        }
+        showToast(`"${name}" في الأساسيات ✓`);
+      } else {
+        const e = allHistory()[normalizeItemKey(name)] || allHistory()[normalizeItemKey(getRememberedEntry(name)?.name)];
+        showToast(e ? e.list.slice(-5).reverse().map(h => `${h.d}: ${formatBHD(h.f)}`).join(' | ') : 'ما فيه سجل بعد', [], 6000);
+      }
+    }, true);
+
+    async function factoryReset() {
+      if (prompt('سيتم مسح القائمة والفواتير والأسعار والقاموس من هذا الجهاز ومن السحابة (لكل من يستخدم رمز البيت). اكتب: مسح') !== 'مسح') return;
+      if (!(state.fbReady && state.fbDb && fbMod)) { showToast('لازم تكون المزامنة متصلة عشان تنمسح السحابة'); return; }
+      try {
+        detachFirestoreListeners();
+        const wipe = Promise.all(['items', 'expenses', 'priceMemory', 'dictionary'].map(n => fbMod.fsMod.setDoc(householdDoc(n), {})));
+        await Promise.race([wipe, new Promise((_, no) => setTimeout(() => no(new Error('انتهت المهلة')), 15000))]);
+        Object.keys(localStorage).filter(k => k.startsWith('sb_')).forEach(k => localStorage.removeItem(k));
+        location.reload();
+      } catch (err) {
+        attachFirestoreListeners();
+        showToast('ما تم المسح: ' + (err.code || err.message), [], 8000);
+      }
+    }
+    document.getElementById('factory-reset-btn').addEventListener('click', factoryReset);
+
     function populateSelects() {
       const catOpts = CATEGORIES.map(c => `<option value="${escapeHtml(c.id)}">${c.icon} ${escapeHtml(c.name)}</option>`).join('');
       document.getElementById('edit-item-cat').innerHTML = catOpts;
