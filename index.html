@@ -1220,7 +1220,7 @@
       </div>
 
       <p class="text-center text-[11px] font-bold text-sec pt-2 pb-4">
-        سلة البيت • الإصدار 4.5 • خاص بباقر وهدى
+        سلة البيت • الإصدار 4.6 • خاص بباقر وهدى
       </p>
     </div>
   </div>
@@ -1986,7 +1986,7 @@
         return 'الدخول السريع (Anonymous) غير مفعّل في Firebase. افتح Authentication ← Sign-in method وفعّل Anonymous.';
       }
       if (c.includes('permission-denied')) {
-        return 'قواعد الحماية (Firestore Rules) تمنع الوصول. تأكد من نشر القاعدة: allow read, write: if request.auth != null;';
+        return 'قواعد الحماية (Firestore Rules) تمنع الوصول. تأكد إن «الحساب الحالي» هو أحد الإيميلات المكتوبة في القواعد.';
       }
       if (c.includes('unauthorized-domain')) {
         return 'نطاق الموقع غير مصرح به في Firebase. أضف رابط GitHub Pages في Authentication ← Settings ← Authorized domains.';
@@ -2179,6 +2179,30 @@
         setSyncStatus('error', err);
       }
     }
+
+    function showAccount() {
+      const box = document.getElementById('fb-config-textarea')?.closest('details');
+      if (!box) return;
+      let row = document.getElementById('account-row');
+      if (!row) {
+        row = document.createElement('div');
+        row.id = 'account-row';
+        row.className = 'elevated rounded-2xl p-3 my-2 text-sm font-black text-center space-y-2';
+        row.innerHTML = '<div></div><button type="button" class="touch-btn w-full rounded-xl bg-rose-600 text-white">تسجيل الخروج</button>';
+        row.querySelector('button').onclick = async () => {
+          try {
+            detachFirestoreListeners();
+            await fbMod.authMod.signOut(state.fbAuth);
+            location.reload();
+          } catch (err) { showToast('تعذر الخروج: ' + (err.code || err.message)); }
+        };
+        box.before(row);
+      }
+      const u = state.fbAuth?.currentUser;
+      row.firstElementChild.textContent = u ? 'الحساب الحالي: ' + (u.email || 'مجهول') : 'ما فيه حساب مسجل';
+      row.querySelector('button').hidden = !u;
+    }
+    document.addEventListener('click', () => setTimeout(showAccount, 50));
 
     function showGoogleLogin(forcePush) {
       document.getElementById('google-login')?.remove();
@@ -3466,7 +3490,7 @@ RULES:
 
     function exportJSONBackup() {
       const payload = {
-        version: '4.5',
+        version: '4.6',
         exportedAt: new Date().toISOString(),
         pin: state.pin,
         items: state.items,
